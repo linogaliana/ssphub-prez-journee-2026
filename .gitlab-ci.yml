@@ -1,0 +1,22 @@
+stages:
+  - deploy
+
+variables:
+  QUARTO_VERSION: "1.10.19" # même version qu'en local
+
+pages:
+  stage: deploy
+  image: ubuntu:24.04
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates
+    - curl -fsSL -o /tmp/quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb"
+    - dpkg -i /tmp/quarto.deb
+    - quarto --version
+  script:
+    - quarto render --to insee-clair-revealjs
+    - mv _output public
+  artifacts:
+    paths:
+      - public
