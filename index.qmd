@@ -1,9 +1,9 @@
 ---
-title: "Retex prod 2026"
+title: "Retour d'expérience sur la campagne 2026"
 subtitle: ""
 institute: Insee
-author: "Lino Galiana"
-date: "2026-11-26"
+author: "Lino Galiana, Aliette Cheptitski"
+date: "2026-11-30"
 slide-tone: false # for blind readers
 chalkboard: false # press the B key to toggle chalkboard
 jump-to-slide: true # press "g" to jump and the number of slide
