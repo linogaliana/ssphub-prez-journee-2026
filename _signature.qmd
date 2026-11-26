@@ -1,0 +1,13 @@
+## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
+
+:::: {.columns .coordonneesFinales}
+
+::: {.column .coordonnees width=50%}
+- Lino GALIANA, Aliette CHEPTITSKI 
+- <siasp@insee.fr>
+:::
+
+::: {.column .droite width=40%}
+:::
+
+::::

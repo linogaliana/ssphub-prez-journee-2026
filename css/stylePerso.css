@@ -1,0 +1,231 @@
+/**********************CSS PERSONNALISE****************************/
+
+/*.reveal section {
+  border: 5px solid black;
+}*/
+
+.border {
+  border: solid 2px black;
+}
+
+.titreAnimeAvant {
+  margin-top: 200px; 
+  font-size: 2.5em; 
+  font-weight: bold;
+  color: #0F417A;
+}
+
+.titreAnimeApres {
+  color: #0F417A;
+  position: absolute;
+  top: -0.5em;
+  left: 20%;
+  text-align: left;
+  font-weight: bold;
+}
+
+.logoPageFin {
+  width: 200px;
+  height: 200px;
+  bottom: 50px;
+  position: relative;
+}
+
+#imageLogoInseeModal{
+  width: 70%;
+  left: 15%;
+  position: relative;
+}
+
+.width70{
+  width: 70%;
+}
+
+.width65{
+  width: 65%;
+}
+/* ---------- Faux ticket user story ---------- */
+.ticket {
+  width: 75%;
+  margin: 80px auto 0 auto;
+  background: #fff;
+  border-left: 18px solid #0F417A;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 40px 60px;
+  font-size: 1.1em;
+  text-align: left;
+}
+.ticket-header {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 0.7em;
+  margin-bottom: 30px;
+}
+.ticket-header p { margin: 0; display: flex; gap: 30px; align-items: center; }
+.ticket-id { font-family: monospace; color: #646363; }
+.ticket-type, .ticket-status {
+  padding: 4px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.ticket-type { background: #5B8ED4; color: #fff; }
+.ticket-status { background: #ffda5a; color: #383d3d; }
+
+/* les 4 stories sont empilées dans la même cellule ; seule .active est visible */
+.ticket-stories { display: grid; }
+.ticket-story {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(20px);
+  line-height: 1.6;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.ticket-story.active { opacity: 1; transform: translateY(0); }
+.ticket-role { color: #0F417A; font-weight: bold; border-bottom: 4px solid #ffda5a; }
+
+.ticket-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  font-size: 0.6em;
+  color: #646363;
+}
+.ticket-nav button {
+  background: #0F417A;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 1em;
+  cursor: pointer;
+}
+.ticket-nav button:hover { background: #5B8ED4; }
+
+.ticket-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px dashed #bebebe;
+  font-size: 0.6em;
+  color: #646363;
+}
+.ticket-prio { color: #c0392b; font-weight: bold; }
+
+/* ---------- Axes : propriétés désirables ---------- */
+.axe-evolutive   { --axe-color: #0F417A; }
+.axe-robuste     { --axe-color: #5B8ED4; }
+.axe-controlable { --axe-color: #1D8F87; }
+.axe-partagee    { --axe-color: #D99A00; }
+
+.axes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 50px;
+  margin-top: 50px;
+}
+.axe {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 30px;
+  align-items: start;
+  background: #fff;
+  border-top: 8px solid var(--axe-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 35px 40px;
+  text-align: left;
+}
+.axe p { margin: 0; }
+.axe > p:first-child { grid-row: 1 / -1; }
+.axe > :not(:first-child) { grid-column: 2; }
+.axe-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--axe-color);
+  color: #fff;
+  font-size: 1.3em;
+}
+.axe-title {
+  display: block;
+  color: var(--axe-color);
+  font-weight: bold;
+  font-size: 1.15em;
+  margin-bottom: 10px;
+}
+.axe > p:nth-child(3) { font-size: 0.8em; line-height: 1.45; color: #383d3d; }
+
+/* Slides "où en est-on ?" */
+.axe-objectif {
+  background: #fff;
+  border-left: 12px solid var(--axe-color);
+  border-radius: 8px;
+  padding: 20px 35px;
+  margin: 20px 0 45px 0;
+  width: fit-content;
+  max-width: 65%; /* s'arrête avant le motif décoratif en haut à droite */
+  box-sizing: border-box;
+  font-size: 0.85em;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.axe-objectif p { margin: 0; }
+.axe-badge {
+  display: inline-block;
+  color: var(--axe-color);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.axe-constats {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 60px;
+  align-items: center;
+  text-align: left;
+}
+.axe-label {
+  display: block;
+  font-size: 0.65em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #646363;
+  margin-bottom: 15px;
+}
+.axe-aujourdhui ul { margin: 0; }
+.axe-aujourdhui li { font-size: 0.85em; line-height: 1.4; margin-bottom: 18px; }
+
+.axe-takeaway {
+  background: color-mix(in srgb, var(--axe-color) 10%, white);
+  border-top: 8px solid var(--axe-color);
+  border-radius: 12px;
+  padding: 30px 35px;
+}
+.axe-takeaway p { margin: 0; font-size: 0.85em; line-height: 1.4; color: #383d3d; }
+.axe-takeaway .axe-label { color: var(--axe-color); font-size: 0.65em; }
+.axe-takeaway p + p { margin-top: 15px; font-size: 0.7em; color: #646363; }
+
+/* Pistes : porteurs */
+.axe-porteurs { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+.axe-porteurs p { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.porteur {
+  font-size: 0.6em;
+  font-weight: bold;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--axe-color);
+  border: 2px solid var(--axe-color);
+}

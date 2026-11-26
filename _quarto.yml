@@ -1,0 +1,74 @@
+project:
+  title: "Retex prod 2026"
+  output-dir: _output
+  resources:
+    - "_extensions/"
+    - "css/"
+    - "img/"
+    - "js/"
+    - "modulesCompl/"
+    - "*.html"
+    - "*_files/"
+  render:
+    - "index.qmd"
+
+format:
+  insee-clair-revealjs: default
+  odt: 
+    prefer-html: true
+    
+header-includes: |
+  <link rel="icon" type="image/png" sizes="32x32" href="_extensions/insee-clair/ressources/insee_embleme_couleurs_RVB.svg">
+include-after-body: ["modulesCompl/footer.html"]
+    
+embed-resources: true
+df-print: paged
+lang: "fr"
+
+slide-number: c/t
+progress: true
+controls-layout: bottom-right
+controls-tutorial: true
+controls-back-arrows: faded
+background-transition: fade
+navigation-mode: linear # linear/grid or vertical
+history: true
+transition-speed: slow
+number-sections: true
+number-depth: 2
+from: markdown+emoji
+
+link-external-newwindow: true
+# link-external-icon: true
+
+code-fold: true
+code-summary: "Code"
+code-copy: true
+
+menu: {
+  side: 'left',
+  width: 'wide',
+  markers: true,
+  transitions: true,
+  custom: [
+      {
+        title: 'Plugins',
+        icon: '<i class="fa-solid fa-circle-info"></i>',
+        src: 'modulesCompl/customMenu.html'
+      }
+    ]
+}
+  
+width: 1920
+height: 1080
+
+theme: css/Insee_Commun.scss
+css: [css/default.css, css/stylePerso.css]
+
+revealjs-plugins:
+  - pointer
+  - confetti
+  - verticator
+  - multimodal
+filters:
+  - roughnotation
