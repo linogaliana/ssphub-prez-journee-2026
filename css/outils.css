@@ -101,3 +101,14 @@
   font-size: 0.55em;
   line-height: 1.35;
 }
+
+/****************Figures des diapositives outils*********************/
+
+.reveal section.outils figcaption {
+  font-size: 0.45em;
+  color: #646363;
+}
+
+.reveal section.outils img {
+  max-height: 700px;
+}
