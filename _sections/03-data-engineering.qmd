@@ -1,0 +1,254 @@
+# Le data engineering : principes {.backgroundTitre_bleu}
+
+::: notes
+Pour cadrer la casquette data engineer, on s'appuie sur un ouvrage de référence : *Fundamentals of Data Engineering* de Joe Reis et Matt Housley (O'Reilly, 2022). On en retient quelques idées directement applicables à une production statistique.
+:::
+
+## Qu'est-ce que le data engineering ? {.backgroundStandard_bleu}
+
+::: {.de-quote}
+> Data engineering is the development, implementation, and maintenance of systems and processes that take in raw data and produce high-quality, consistent information that supports downstream use cases, such as analysis and machine learning.
+
+::: {.de-cite}
+Reis & Housley, *Fundamentals of Data Engineering* (2022)
+:::
+:::
+
+::: {.de-key}
+
+- **systèmes et processus** : pas des scripts isolés
+- **information cohérente et de qualité** : pas seulement des fichiers qui sortent
+- **usages en aval** : la finalité guide la technique
+
+:::
+
+::: notes
+La définition insiste sur trois mots. Des systèmes et des processus, donc pas des scripts isolés. Une information cohérente et de qualité. Et des usages en aval : c'est la finalité qui guide la technique, comme on l'a vu avec les trois usages de SIASP.
+:::
+
+## Le cycle de vie du data engineering {.backgroundStandard_bleu}
+
+::: {.lifecycle}
+
+::: {.lc-stage .lc-generation}
+[{{< fa database >}}]{.lc-icon}
+
+[Génération]{.lc-title}
+
+DSN, paie de l'État
+:::
+
+::: {.lc-stage .lc-ingestion}
+[{{< fa file-import >}}]{.lc-icon}
+
+[Ingestion]{.lc-title}
+
+Réception et contrôles des fichiers
+:::
+
+::: {.lc-stage .lc-stockage}
+[{{< fa box-archive >}}]{.lc-icon}
+
+[Stockage]{.lc-title}
+
+Fichiers Parquet sur stockage objet
+:::
+
+::: {.lc-stage .lc-transformation}
+[{{< fa gears >}}]{.lc-icon}
+
+[Transformation]{.lc-title}
+
+Règles de gestion, statut, EQTP, euros constants
+:::
+
+::: {.lc-stage .lc-serving}
+[{{< fa share-nodes >}}]{.lc-icon}
+
+[Mise à disposition]{.lc-title}
+
+[serving]{.lc-en}
+
+Publications, fichiers CASD, tableaux DGAFP
+:::
+
+:::
+
+::: {.undercurrents}
+
+[Courants sous-jacents]{.uc-title}
+
+::: {.uc-list}
+[Sécurité]{.uc-pill} [Gestion des données]{.uc-pill} [DataOps]{.uc-pill} [Architecture]{.uc-pill} [Orchestration]{.uc-pill} [Génie logiciel]{.uc-pill}
+:::
+
+:::
+
+::: notes
+Le livre décrit un cycle de vie en étapes successives. Les courants sous-jacents, eux, traversent toutes les étapes : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
+:::
+
+## Principes d'une bonne architecture {.backgroundStandard_bleu}
+
+::: {.principles}
+
+::: {.principle}
+::: {.pr-en}
+Plan for failure
+:::
+::: {.pr-fr}
+Prévoir l'échec
+:::
+::: {.pr-desc}
+Une étape qui plante doit pouvoir être relancée sans effet de bord (idempotence).
+:::
+::: {.pr-siasp}
+SIASP : un import DSN interrompu se relance sans créer de doublons.
+:::
+:::
+
+::: {.principle}
+::: {.pr-en}
+Build loosely coupled systems
+:::
+::: {.pr-fr}
+Découpler
+:::
+::: {.pr-desc}
+Des étapes indépendantes, reliées par des formats d'échange stables.
+:::
+::: {.pr-siasp}
+SIASP : imputations et publications lisent le même fichier, sans dépendre du code l'une de l'autre.
+:::
+:::
+
+::: {.principle}
+::: {.pr-en}
+Make reversible decisions
+:::
+::: {.pr-fr}
+Décisions réversibles
+:::
+::: {.pr-desc}
+Formats ouverts (Parquet) et SQL standard, pas d'enfermement dans un outil.
+:::
+::: {.pr-siasp}
+SIASP : le millésime reste lisible si l'on change d'outil de traitement.
+:::
+:::
+
+::: {.principle}
+::: {.pr-en}
+Choose common components wisely
+:::
+::: {.pr-fr}
+Composants communs
+:::
+::: {.pr-desc}
+Le SQL comme langue partagée entre métier et informatique.
+:::
+::: {.pr-siasp}
+SIASP : les règles de gestion s'écrivent en SQL, relisibles par les statisticiens comme par les développeurs.
+:::
+:::
+
+::: {.principle}
+::: {.pr-en}
+Always be architecting
+:::
+::: {.pr-fr}
+Toujours architecturer
+:::
+::: {.pr-desc}
+Améliorer la chaîne entre deux millésimes, pas seulement la faire tourner.
+:::
+::: {.pr-siasp}
+SIASP : chaque campagne laisse une chaîne plus propre que la précédente.
+:::
+:::
+
+:::
+
+::: notes
+Le livre compte neuf principes. On en retient cinq, les plus utiles pour une production statistique. Les quatre autres concernent la scalabilité, le leadership d'architecture, la sécurité et le FinOps.
+:::
+
+## DataOps : tester, observer, versionner {.backgroundStandard_bleu}
+
+::: {.dataops}
+
+::: {.dataops-col .dc-tests}
+[{{< fa vial >}}]{.dc-icon}
+
+[Tests automatisés]{.dc-title}
+
+Contrôles à chaque étape : unicité des identifiants, effectifs par versant, valeurs manquantes.
+:::
+
+::: {.dataops-col .dc-obs}
+[{{< fa eye >}}]{.dc-icon}
+
+[Observabilité]{.dc-title}
+
+Savoir où et pourquoi une étape a échoué, mesurer les volumes à chaque étape.
+:::
+
+::: {.dataops-col .dc-ver}
+[{{< fa code-compare >}}]{.dc-icon}
+
+[Versionnage]{.dc-title}
+
+Code et règles sous Git, revue de code, comparaison entre deux versions de la base.
+:::
+
+:::
+
+::: {.de-takeaway .fragment}
+Détecter les incohérences tôt, pas en fin de phase.
+:::
+
+::: notes
+Le DataOps reprend les pratiques du logiciel pour la donnée. Tester à chaque étape, observer ce qui se passe, versionner le code et les règles. L'objectif : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
+:::
+
+## Des principes aux propriétés d'une chaîne de production {.backgroundStandard_bleu}
+
+::: {.axes}
+
+::: {.axe .axe-evolutive}
+[{{< fa code-branch >}}]{.axe-icon}
+
+[Évolutive]{.axe-title}
+
+Servie par le découplage et les décisions réversibles
+:::
+
+::: {.axe .axe-robuste}
+[{{< fa shield-halved >}}]{.axe-icon}
+
+[Robuste]{.axe-title}
+
+Servie par la prévention des échecs et l'orchestration
+:::
+
+::: {.axe .axe-controlable}
+[{{< fa magnifying-glass >}}]{.axe-icon}
+
+[Contrôlable]{.axe-title}
+
+Servie par le DataOps : tests et observabilité
+:::
+
+::: {.axe .axe-partagee}
+[{{< fa people-group >}}]{.axe-icon}
+
+[Partagée]{.axe-title}
+
+Servie par la gestion des données (documentation, lignage) et Git
+:::
+
+:::
+
+::: notes
+Ces quatre propriétés reprennent la grille de lecture vue plus tôt. Chacune s'appuie sur des principes précis : la chaîne n'est pas évolutive ou robuste par hasard, c'est le résultat de choix d'architecture.
+:::
