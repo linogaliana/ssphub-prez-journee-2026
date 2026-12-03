@@ -1,5 +1,5 @@
 ```{=html}
-<svg viewBox="0 0 1600 720" width="100%" role="img" aria-labelledby="quiz-salaires-titre quiz-salaires-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1600 720" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" aria-labelledby="quiz-salaires-titre quiz-salaires-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="quiz-salaires-titre">Salaire net mensuel moyen dans la fonction publique, 2011-2024</title>
   <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024 : A pour la FPH, B pour la FPE, C pour la FPT. La courbe de la FPH progresse nettement en 2020, avec le Ségur de la santé. Les noms des versants et l'annotation du Ségur apparaissent au clic.</desc>
   <line x1="120" y1="650.0" x2="1380" y2="650.0" stroke="#e0e0e0" stroke-width="1"/>

@@ -187,7 +187,7 @@ def couche_segur() -> list[str]:
 def build_svg() -> str:
     etiquettes = etiquettes_fin()
     lignes = [
-        f'<svg viewBox="0 0 {LARGEUR} {HAUTEUR}" width="100%" role="img" '
+        f'<svg viewBox="0 0 {LARGEUR} {HAUTEUR}" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" '
         'aria-labelledby="quiz-salaires-titre quiz-salaires-desc" '
         'xmlns="http://www.w3.org/2000/svg">',
         '  <title id="quiz-salaires-titre">Salaire net mensuel moyen dans la fonction publique, 2011-2024</title>',

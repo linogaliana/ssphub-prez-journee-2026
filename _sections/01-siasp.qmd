@@ -47,18 +47,14 @@ Piège n° 2 : « fonctionnaires y compris militaires » ≈ 4,1 M (option B).
 
 Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
 
-{{< include _quiz-salaires-svg.qmd >}}
+{{< include _sections/_quiz-salaires-svg.qmd >}}
 
 ::: {.quiz-source}
 Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
 :::
 
-::: {.quiz-answer .fragment data-fragment-index="3"}
-- **A = FPH** : saut de +5,9 % en 2020, accords du Ségur de la santé.
-- **B = FPE** : davantage de cadres (enseignants, catégorie A).
-- **C = FPT** : ≈ 3/4 de catégorie C.
-
-**Euros constants, EQTP, champ hors militaires, niveaux recalculés en chaînant les évolutions annuelles : chaque courbe est un choix de traitement.**
+::: {.quiz-answer .quiz-answer-compact .fragment data-fragment-index="3"}
+**B = FPE** (plus de cadres) · **C = FPT** (≈ 3/4 de catégorie C) · **A = FPH** (Ségur 2020). Euros constants, EQTP, champ, chaînage des évolutions : **chaque courbe est un choix de traitement.**
 :::
 
 ::: notes

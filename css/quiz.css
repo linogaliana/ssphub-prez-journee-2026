@@ -103,3 +103,6 @@
   font-size: 0.85em;
   font-weight: bold;
 }
+
+/* Quiz 2 : réponse sur une ligne pour tenir sous le graphique */
+.quiz-answer.quiz-answer-compact { margin-top: 15px; padding: 15px 30px; font-size: 0.6em; }
