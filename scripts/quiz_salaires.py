@@ -28,9 +28,9 @@ SALAIRES = {
 
 # Lettre affichée, versant, couleur : correspondance fixe (la couleur suit le versant).
 COURBES = [
-    ("A", "FPH", "#0F417A"),
-    ("B", "FPE", "#D99A00"),
-    ("C", "FPT", "#1D8F87"),
+    ("A", "FPH", "#3b4f7d"),
+    ("B", "FPE", "#ec6842"),
+    ("C", "FPT", "#00a08a"),
 ]
 
 # Saut annoté : accords du Ségur de la santé
@@ -47,7 +47,7 @@ Y0, Y1 = MARGE_HAUT, HAUTEUR - MARGE_BAS
 Y_MIN, Y_MAX, Y_PAS = 2200, 3100, 100
 ECART_MIN_ETIQUETTES = 40  # px entre les lettres de fin de courbe
 
-COULEUR_TEXTE = "#383d3d"
+COULEUR_TEXTE = "#373a3c"
 COULEUR_GRADUATIONS = "#646363"
 COULEUR_GRILLE = "#e0e0e0"
 COULEUR_CONTOUR = "#ffffff"

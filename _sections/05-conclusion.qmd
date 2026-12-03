@@ -1,6 +1,6 @@
-# Conclusion {.backgroundTitre_bleu}
+# Conclusion {background-color="#3b4f7d"}
 
-## La finalité guide la technique {.backgroundStandard_bleu}
+## La finalité guide la technique
 
 ::: {.takeaways}
 

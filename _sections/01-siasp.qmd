@@ -1,6 +1,6 @@
-# Une base, trois usages {.backgroundTitre_bleu}
+# Une base, trois usages {background-color="#3b4f7d"}
 
-## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.backgroundStandard_bleu}
+## Quiz 1 · Combien de fonctionnaires fin 2024 ?
 
 ::: {.quiz-source}
 Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024 », 10 février 2026.
@@ -43,7 +43,7 @@ Piège n° 2 : « fonctionnaires y compris militaires » ≈ 4,1 M (option B).
 - Dans Siasp, la définition de « fonctionnaire » est une règle de gestion portée par le statut, pas une évidence : c'est ce qui rend le chiffre reproductible.
 :::
 
-## Quiz 2 · Quelle courbe pour quel versant ? {.backgroundStandard_bleu}
+## Quiz 2 · Quelle courbe pour quel versant ?
 
 Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
 
@@ -83,7 +83,7 @@ Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
 - Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
 :::
 
-## Quiz 3 · Contractuels : quelle part en 2033 ? {.backgroundStandard_bleu}
+## Quiz 3 · Contractuels : quelle part en 2033 ?
 
 ::: {.quiz-source}
 Source : Cour des comptes, rapport public thématique « La montée en puissance des agents contractuels : une fonction publique en mutation (2019-2024) », juin 2026.
@@ -126,7 +126,7 @@ La chaîne de production de l'information est la suivante : même base Siasp, pu
 - Une projection n'est fiable que si les séries sont comparables dans le temps : d'où l'importance des définitions du quiz 1 et des ruptures de série du quiz 2.
 :::
 
-## Une base, trois exigences {.backgroundStandard_bleu}
+## Une base, trois exigences
 
 ::: {.usages}
 

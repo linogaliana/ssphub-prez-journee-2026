@@ -1,10 +1,10 @@
-# Le data engineering : principes {.backgroundTitre_bleu}
+# Le data engineering : principes {background-color="#3b4f7d"}
 
 ::: notes
 Pour cadrer la casquette data engineer, on s'appuie sur un ouvrage de référence : *Fundamentals of Data Engineering* de Joe Reis et Matt Housley (O'Reilly, 2022). On en retient quelques idées directement applicables à une production statistique.
 :::
 
-## Qu'est-ce que le data engineering ? {.backgroundStandard_bleu}
+## Qu'est-ce que le data engineering ?
 
 ::: {.de-quote}
 > Data engineering is the development, implementation, and maintenance of systems and processes that take in raw data and produce high-quality, consistent information that supports downstream use cases, such as analysis and machine learning.
@@ -26,7 +26,7 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 La définition insiste sur trois mots. Des systèmes et des processus, donc pas des scripts isolés. Une information cohérente et de qualité. Et des usages en aval : c'est la finalité qui guide la technique, comme on l'a vu avec les trois usages de SIASP.
 :::
 
-## Le cycle de vie du data engineering {.backgroundStandard_bleu}
+## Le cycle de vie du data engineering
 
 ::: {.lifecycle}
 
@@ -88,7 +88,7 @@ Publications, fichiers CASD, tableaux DGAFP
 Le livre décrit un cycle de vie en étapes successives. Les courants sous-jacents, eux, traversent toutes les étapes : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
 :::
 
-## Principes d'une bonne architecture {.backgroundStandard_bleu}
+## Principes d'une bonne architecture
 
 ::: {.principles}
 
@@ -173,7 +173,7 @@ Pour SIASP : chaque campagne doit laisser une chaîne plus propre que la précé
 Le livre compte neuf principes. On en retient cinq, les plus utiles pour une production statistique. Les quatre autres concernent la scalabilité, le leadership d'architecture, la sécurité et le FinOps.
 :::
 
-## DataOps : tester, observer, versionner {.backgroundStandard_bleu}
+## DataOps : tester, observer, versionner
 
 ::: {.dataops}
 
@@ -211,7 +211,7 @@ Détecter les incohérences tôt, pas en fin de phase.
 Le DataOps reprend les pratiques du logiciel pour la donnée. Tester à chaque étape, observer ce qui se passe, versionner le code et les règles. L'objectif : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
 :::
 
-## Des principes aux propriétés d'une chaîne de production {.backgroundStandard_bleu}
+## Des principes aux propriétés d'une chaîne de production
 
 ::: {.axes}
 

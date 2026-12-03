@@ -12,25 +12,25 @@
 
 .tool-card {
   background: #ffffff;
-  border-top: 8px solid #1D8F87;
+  border-top: 8px solid #00a08a;
   border-radius: 6px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   padding: 25px;
   font-size: 0.65em;
-  color: #383d3d;
+  color: #373a3c;
   text-align: left;
 }
 
 .tool-card i {
   font-size: 1.8em;
-  color: #1D8F87;
+  color: #00a08a;
 }
 
 /****************Tableau avant / après (section 04)*********************/
 
 .avant-apres {
   font-size: 0.65em;
-  color: #383d3d;
+  color: #373a3c;
 }
 
 .avant-apres table {
@@ -39,7 +39,7 @@
 }
 
 .avant-apres thead th {
-  background: #0F417A;
+  background: #3b4f7d;
   color: #ffffff;
   text-align: left;
   padding: 0.6em 0.9em;
@@ -57,7 +57,7 @@
 }
 
 .avant-apres tbody td:last-child {
-  color: #383d3d;
+  color: #373a3c;
   font-weight: bold;
 }
 
@@ -72,12 +72,12 @@
 
 .takeaway {
   background: #ffffff;
-  border-top: 8px solid #5B8ED4;
+  border-top: 8px solid #6886bb;
   border-radius: 6px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   padding: 30px;
   font-size: 0.75em;
-  color: #383d3d;
+  color: #373a3c;
   text-align: left;
 }
 
@@ -89,7 +89,7 @@
   height: 90px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: #0F417A;
+  background: #3b4f7d;
   color: #ffffff;
   font-size: 2.4em;
   font-weight: bold;
