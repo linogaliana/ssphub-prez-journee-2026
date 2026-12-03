@@ -1,0 +1,170 @@
+# Une base, trois usages {.backgroundTitre_bleu}
+
+## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.backgroundStandard_bleu}
+
+::: {.quiz-source}
+Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024 », 10 février 2026.
+:::
+
+::: {.quiz-options}
+
+::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+[A]{.quiz-letter} 5,9 millions
+:::
+
+::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+[B]{.quiz-letter} 4,1 millions
+:::
+
+::: {.quiz-option .fragment .quiz-good data-fragment-index="1"}
+[C]{.quiz-letter} 3,7 millions
+:::
+
+::: {.quiz-option}
+[D]{.quiz-letter} 1,4 million
+:::
+
+:::
+
+::: {.quiz-answer .fragment data-fragment-index="2"}
+**5,9 millions d'agents publics** (5 876 700 fin 2024, y c. contrats aidés) ne sont pas des fonctionnaires.
+
+Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
+
+Piège n° 2 : « fonctionnaires y compris militaires » ≈ 4,1 M (option B).
+
+**Une définition = une règle de gestion dans le code (le statut).**
+:::
+
+::: notes
+- Le piège principal est la confusion entre agent public et fonctionnaire : les 5,9 millions incluent les contractuels et les contrats aidés.
+- Le chiffre de 3,7 millions correspond aux seuls fonctionnaires civils (63,8 %).
+- « Fonctionnaires y compris militaires » est la convention utilisée dans le texte de la publication : elle donne environ 4,1 millions, d'où le second piège (option B).
+- Dans Siasp, la définition de « fonctionnaire » est une règle de gestion portée par le statut, pas une évidence : c'est ce qui rend le chiffre reproductible.
+:::
+
+## Quiz 2 · Quelle courbe pour quel versant ? {.backgroundStandard_bleu}
+
+Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
+
+{{< include _quiz-salaires-svg.qmd >}}
+
+::: {.quiz-source}
+Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
+:::
+
+::: {.quiz-answer .fragment data-fragment-index="3"}
+- **A = FPH** : saut de +5,9 % en 2020, accords du Ségur de la santé.
+- **B = FPE** : davantage de cadres (enseignants, catégorie A).
+- **C = FPT** : ≈ 3/4 de catégorie C.
+
+**Euros constants, EQTP, champ hors militaires, niveaux recalculés en chaînant les évolutions annuelles : chaque courbe est un choix de traitement.**
+:::
+
+::: notes
+Tableau des données (salaire net mensuel moyen en EQTP, euros constants 2024) :
+
+| Année | FPE | FPT | FPH |
+|---|---|---|---|
+| 2011 | 3 027 | 2 284 | 2 700 |
+| 2012 | 3 003 | 2 273 | 2 692 |
+| 2013 | 2 982 | 2 270 | 2 684 |
+| 2014 | 2 976 | 2 289 | 2 687 |
+| 2015 | 2 988 | 2 307 | 2 708 |
+| 2016 | 2 994 | 2 316 | 2 719 |
+| 2017 | 3 024 | 2 339 | 2 727 |
+| 2018 | 2 988 | 2 318 | 2 700 |
+| 2019 | 2 985 | 2 327 | 2 678 |
+| 2020 | 3 014 | 2 346 | 2 836 |
+| 2021 | 3 020 | 2 334 | 2 916 |
+| 2022 | 2 954 | 2 309 | 2 904 |
+| 2023 | 2 941 | 2 287 | 2 877 |
+| 2024 | 3 018 | 2 317 | 2 896 |
+
+Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
+
+- Les niveaux sont exprimés en euros constants 2024 et en équivalent temps plein : les courbes ne sont pas directement comparables aux montants bruts publiés.
+- Le saut de la FPH en 2020 est l'effet des accords du Ségur de la santé, pas une dynamique salariale générale.
+- Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
+:::
+
+## Quiz 3 · Contractuels : quelle part en 2033 ? {.backgroundStandard_bleu}
+
+::: {.quiz-source}
+Source : Cour des comptes, rapport public thématique « La montée en puissance des agents contractuels : une fonction publique en mutation (2019-2024) », juin 2026.
+:::
+
+Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
+
+::: {.quiz-options}
+
+::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+[A]{.quiz-letter} 20 %
+:::
+
+::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+[B]{.quiz-letter} 24 %
+:::
+
+::: {.quiz-option .fragment .quiz-good data-fragment-index="1"}
+[C]{.quiz-letter} au moins un tiers
+:::
+
+::: {.quiz-option}
+[D]{.quiz-letter} la moitié
+:::
+
+:::
+
+::: {.quiz-answer .fragment data-fragment-index="2"}
+24 % de contractuels en 2024 (17 % fin 2011). Entre 2011 et 2022, +36,6 % de contractuels quand le nombre de fonctionnaires baissait de 0,6 %.
+
+La projection de la Cour de 2020 (20 %) est déjà dépassée.
+
+Le rapport s'appuie sur les publications Insee/DGAFP issues de Siasp, dont l'Insee Première du quiz 1.
+:::
+
+::: notes
+La chaîne de production de l'information est la suivante : même base Siasp, puis Insee Première, puis rapport annuel DGAFP, puis Cour des comptes.
+
+- Un même fichier de gestion alimente l'Insee, la DGAFP et la Cour des comptes.
+- Une projection n'est fiable que si les séries sont comparables dans le temps : d'où l'importance des définitions du quiz 1 et des ruptures de série du quiz 2.
+:::
+
+## Une base, trois exigences {.backgroundStandard_bleu}
+
+::: {.usages}
+
+::: {.usage}
+{{< fa chart-column >}}
+
+**Publier**
+
+Insee Première : des **définitions** stables (statut, versant), un **champ** explicite, des niveaux au 31 décembre.
+:::
+
+::: {.usage}
+{{< fa chart-line >}}
+
+**Suivre**
+
+Rapport annuel DGAFP : des **séries longues comparables** (euros constants, EQTP), des ruptures de série neutralisées.
+:::
+
+::: {.usage}
+{{< fa scale-balanced >}}
+
+**Évaluer**
+
+Cour des comptes, chercheurs : des **ventilations fines**, des données **traçables** et reproductibles pour projeter.
+:::
+
+:::
+
+::: {.usages-banner .fragment}
+La finalité guide la technique : chaque usage impose des contraintes au pipeline.
+:::
+
+::: notes
+Les trois usages reposent sur la même base, mais leurs exigences diffèrent : publier suppose des définitions stables, suivre suppose des séries comparables dans le temps, évaluer suppose des données traçables. C'est ce qui justifie les choix techniques de la suite de la présentation.
+:::
