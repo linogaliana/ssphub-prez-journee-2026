@@ -4,7 +4,7 @@
 
 - Années 2010 : les infrastructures Hadoop [**co-localisent**]{.orange} stockage et calcul
 - J. Tigani, [*Big Data is dead*](https://motherduck.com/blog/big-data-is-dead/) : besoins de [***storage***]{.blue2} ≫ besoins de [***compute***]{.blue2}
-- Pour SIASP : des [**dizaines de millions de lignes**]{.orange} de postes, mais des traitements qui [**tiennent sur une machine**]{.blue2}
+- Pour SIASP : des [**millions de lignes**]{.orange} de postes chaque année, mais des traitements qui [**tiennent sur une machine**]{.blue2}
 
 ![Source : J. Tigani, [motherduck.com](https://motherduck.com/blog/big-data-is-dead/)](img/ensae/tigani-compute-storage.png){height="420" fig-align="center" .fragment}
 
@@ -27,7 +27,7 @@ Résultat : [**couplage faible**]{.blue2}, le principe vu plus haut
 ::: notes
 - Chaque brique peut être remplacée ou redimensionnée sans toucher aux autres.
 - Les données survivent aux conteneurs : on peut détruire et recréer le calcul sans perte.
-- C'est le principe de couplage faible vu dans la partie sur la portabilité et l'architecture.
+- C'est le principe de couplage faible vu dans les principes d'architecture.
 :::
 
 ## Une architecture cloud, des clients légers {.outils}

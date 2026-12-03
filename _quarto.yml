@@ -30,9 +30,6 @@ transition-speed: slow
 number-sections: false
 from: markdown+emoji
 
-chalkboard:
-  theme: whiteboard
-
 footer: "Le data engineer en conditions réelles · [ssphub.fr](https://ssphub.fr)"
 
 link-external-newwindow: true
