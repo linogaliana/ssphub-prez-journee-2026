@@ -1,0 +1,37 @@
+# Conclusion {.backgroundTitre_bleu}
+
+## La finalité guide la technique {.backgroundStandard_bleu}
+
+::: {.takeaways}
+
+::: {.takeaway .fragment}
+[1]{.takeaway-num}
+
+**Partir des usages**
+
+Une définition, une série longue ou une projection imposent chacune leurs contraintes au pipeline.
+:::
+
+::: {.takeaway .fragment}
+[2]{.takeaway-num}
+
+**Penser cycle de vie**
+
+Des étapes découplées, relançables, testées et documentées.
+:::
+
+::: {.takeaway .fragment}
+[3]{.takeaway-num}
+
+**Outiller simplement**
+
+Stockage objet + Parquet, DuckDB, SQL versionné, un orchestrateur léger en R ou Python.
+:::
+
+:::
+
+::: notes
+- Retour aux trois usages de SIASP : c'est la finalité qui dicte la technique, pas l'inverse.
+- Le cycle de vie et les principes d'ingénierie de données rendent la chaîne reproductible et contrôlable.
+- Merci. Je vous invite maintenant à poser vos questions.
+:::
