@@ -1,10 +1,10 @@
-# Le chargé de production, un métier à plusieurs casquettes {.backgroundTitre_bleu}
+# Le chargé de production, un métier à plusieurs casquettes {background-color="#3b4f7d"}
 
 ::: notes
 Après les trois usages de SIASP, on change de point de vue : qui fait vivre cette base au quotidien, et avec quelles casquettes ?
 :::
 
-## Les casquettes du chargé de production {.backgroundStandard_bleu}
+## Les casquettes du chargé de production
 
 ::: {#ticket-siasp .ticket}
 
@@ -77,7 +77,7 @@ Assigné à : chargé de production · Priorité : [Haute]{.ticket-prio} · Stor
 Quatre rôles, une même base. Le chargé de production les porte tous à la fois : on fait défiler les stories pour les présenter. Le data engineer est le dernier, c'est celui qu'on va zoomer.
 :::
 
-## Zoom sur la casquette data engineer {.backgroundStandard_bleu}
+## Zoom sur la casquette data engineer
 
 ::: {.de-statement}
 Entre des sources administratives qui changent et des usages exigeants, le chargé de production construit et entretient un **pipeline**

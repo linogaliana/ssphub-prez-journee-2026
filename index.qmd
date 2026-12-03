@@ -1,8 +1,7 @@
 ---
 title: "Le data engineer en conditions réelles"
 subtitle: "Dompter un pipeline de production statistique"
-institute: ""
-author: "Lino Galiana, Aliette Cheptitski"
+author: "Lino Galiana"
 date: "2026-12-03"
 slide-tone: false # for blind readers
 chalkboard: false # press the B key to toggle chalkboard
@@ -11,7 +10,6 @@ mouse-wheel: false
 transition: slide
 fig-cap-location: bottom
 embed-resources: false
-custom-toc: true
 ---
 
 {{< include _sections/01-siasp.qmd >}}

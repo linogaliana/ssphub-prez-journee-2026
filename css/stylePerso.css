@@ -8,35 +8,6 @@
   border: solid 2px black;
 }
 
-.titreAnimeAvant {
-  margin-top: 200px; 
-  font-size: 2.5em; 
-  font-weight: bold;
-  color: #0F417A;
-}
-
-.titreAnimeApres {
-  color: #0F417A;
-  position: absolute;
-  top: -0.5em;
-  left: 20%;
-  text-align: left;
-  font-weight: bold;
-}
-
-.logoPageFin {
-  width: 200px;
-  height: 200px;
-  bottom: 50px;
-  position: relative;
-}
-
-#imageLogoInseeModal{
-  width: 70%;
-  left: 15%;
-  position: relative;
-}
-
 .width70{
   width: 70%;
 }
@@ -49,7 +20,7 @@
   width: 75%;
   margin: 80px auto 0 auto;
   background: #fff;
-  border-left: 18px solid #0F417A;
+  border-left: 18px solid #3b4f7d;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   padding: 40px 60px;
@@ -70,8 +41,8 @@
   border-radius: 6px;
   font-weight: bold;
 }
-.ticket-type { background: #5B8ED4; color: #fff; }
-.ticket-status { background: #ffda5a; color: #383d3d; }
+.ticket-type { background: #6886bb; color: #fff; }
+.ticket-status { background: #7fe3d3; color: #373a3c; }
 
 /* les 4 stories sont empilées dans la même cellule ; seule .active est visible */
 .ticket-stories { display: grid; }
@@ -83,7 +54,7 @@
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .ticket-story.active { opacity: 1; transform: translateY(0); }
-.ticket-role { color: #0F417A; font-weight: bold; border-bottom: 4px solid #ffda5a; }
+.ticket-role { color: #3b4f7d; font-weight: bold; border-bottom: 4px solid #7fe3d3; }
 
 .ticket-nav {
   display: flex;
@@ -95,7 +66,7 @@
   color: #646363;
 }
 .ticket-nav button {
-  background: #0F417A;
+  background: #3b4f7d;
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -104,7 +75,7 @@
   font-size: 1em;
   cursor: pointer;
 }
-.ticket-nav button:hover { background: #5B8ED4; }
+.ticket-nav button:hover { background: #6886bb; }
 
 .ticket-footer {
   margin-top: 30px;
@@ -116,10 +87,10 @@
 .ticket-prio { color: #c0392b; font-weight: bold; }
 
 /* ---------- Axes : propriétés désirables ---------- */
-.axe-evolutive   { --axe-color: #0F417A; }
-.axe-robuste     { --axe-color: #5B8ED4; }
-.axe-controlable { --axe-color: #1D8F87; }
-.axe-partagee    { --axe-color: #D99A00; }
+.axe-evolutive   { --axe-color: #3b4f7d; }
+.axe-robuste     { --axe-color: #6886bb; }
+.axe-controlable { --axe-color: #00a08a; }
+.axe-partagee    { --axe-color: #ec6842; }
 
 .axes {
   display: grid;
@@ -161,7 +132,7 @@
   font-size: 1.15em;
   margin-bottom: 10px;
 }
-.axe > p:nth-child(3) { font-size: 0.8em; line-height: 1.45; color: #383d3d; }
+.axe > p:nth-child(3) { font-size: 0.8em; line-height: 1.45; color: #373a3c; }
 
 /* Slides "où en est-on ?" */
 .axe-objectif {
@@ -213,7 +184,7 @@
   border-radius: 12px;
   padding: 30px 35px;
 }
-.axe-takeaway p { margin: 0; font-size: 0.85em; line-height: 1.4; color: #383d3d; }
+.axe-takeaway p { margin: 0; font-size: 0.85em; line-height: 1.4; color: #373a3c; }
 .axe-takeaway .axe-label { color: var(--axe-color); font-size: 0.65em; }
 .axe-takeaway p + p { margin-top: 15px; font-size: 0.7em; color: #646363; }
 
