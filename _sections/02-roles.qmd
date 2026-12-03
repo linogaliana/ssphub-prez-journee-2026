@@ -1,0 +1,110 @@
+# Le chargé de production, un métier à plusieurs casquettes {.backgroundTitre_bleu}
+
+::: notes
+Après les trois usages de SIASP, on change de point de vue : qui fait vivre cette base au quotidien, et avec quelles casquettes ?
+:::
+
+## Les casquettes du chargé de production {.backgroundStandard_bleu}
+
+::: {#ticket-siasp .ticket}
+
+::: {.ticket-header}
+[SIASP-2026]{.ticket-id} [User story]{.ticket-type} [En cours]{.ticket-status}
+:::
+
+::: {.ticket-stories}
+
+::: {.ticket-story}
+**En tant que** [product owner]{.ticket-role},<br>
+**je veux** prioriser les évolutions du millésime<br>
+**afin de** répondre aux besoins des utilisateurs (Insee, DGAFP, SSM, chercheurs…).
+:::
+
+::: {.ticket-story}
+**En tant que** [product manager]{.ticket-role},<br>
+**je veux** piloter le calendrier de production<br>
+**afin de** livrer dans les temps.
+:::
+
+::: {.ticket-story}
+**En tant que** [data scientist]{.ticket-role},<br>
+**je veux** expertiser les données<br>
+**afin de** garantir la qualité des résultats.
+:::
+
+::: {.ticket-story}
+**En tant que** [data engineer]{.ticket-role},<br>
+**je veux** fiabiliser la chaîne de traitement<br>
+**afin de** produire des données reproductibles, contrôlables et évolutives.
+:::
+
+:::
+
+```{=html}
+<div class="ticket-nav">
+  <button class="ticket-prev" title="Rôle précédent">◀</button>
+  <span class="ticket-counter"></span>
+  <button class="ticket-next" title="Rôle suivant">▶</button>
+</div>
+<script>
+(() => {
+  const ticket = document.getElementById('ticket-siasp');
+  if (!ticket || ticket.dataset.navInit) return;
+  ticket.dataset.navInit = '1';
+  const stories = ticket.querySelectorAll('.ticket-story');
+  const counter = ticket.querySelector('.ticket-counter');
+  const n = stories.length;
+  let i = 0;
+  const show = k => {
+    i = (k + n) % n;
+    stories.forEach((s, j) => s.classList.toggle('active', j === i));
+    counter.textContent = `${i + 1} / ${n}`;
+  };
+  ticket.querySelector('.ticket-prev').addEventListener('click', e => { e.stopPropagation(); show(i - 1); });
+  ticket.querySelector('.ticket-next').addEventListener('click', e => { e.stopPropagation(); show(i + 1); });
+  show(0);
+})();
+</script>
+```
+
+::: {.ticket-footer}
+Assigné à : chargé de production · Priorité : [Haute]{.ticket-prio} · Story points : ∞
+:::
+
+:::
+
+::: notes
+Quatre rôles, une même base. Le chargé de production les porte tous à la fois : on fait défiler les stories pour les présenter. Le data engineer est le dernier, c'est celui qu'on va zoomer.
+:::
+
+## Zoom sur la casquette data engineer {.backgroundStandard_bleu}
+
+::: {.de-statement}
+Entre des sources administratives qui changent et des usages exigeants, le chargé de production construit et entretient un **pipeline**
+:::
+
+::: {.de-flow}
+
+::: {.de-step .de-step-sources}
+[Sources]{.de-step-title}
+
+DSN, fichiers de paie de l'État, données des armées
+:::
+
+::: {.de-step .de-step-pipeline}
+[Pipeline]{.de-step-title}
+
+Règles de gestion, imputations, EQTP
+:::
+
+::: {.de-step .de-step-usages}
+[Usages]{.de-step-title}
+
+Insee Première, rapport annuel DGAFP, fichiers chercheurs
+:::
+
+:::
+
+::: notes
+C'est ici qu'intervient le data engineering : entre les sources qui changent et les usages exigeants, il faut un pipeline fiable. C'est cette casquette que l'on détaille dans la suite.
+:::
