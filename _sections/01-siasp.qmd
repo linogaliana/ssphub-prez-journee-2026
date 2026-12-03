@@ -27,7 +27,7 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 :::
 
 ::: {.quiz-answer .fragment data-fragment-index="2"}
-**5,9 millions d'agents publics** (5 876 700 fin 2024, y c. contrats aidés) ne sont pas des fonctionnaires.
+**5,9 millions d'agents publics** (5 876 700 fin 2024, y c. contrats aidés), mais tous ne sont pas fonctionnaires.
 
 Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
 
@@ -83,7 +83,6 @@ Tableau des données (salaire net mensuel moyen en EQTP, euros constants 2024) :
 
 Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
 
-- Les niveaux sont exprimés en euros constants 2024 et en équivalent temps plein : les courbes ne sont pas directement comparables aux montants bruts publiés.
 - Le saut de la FPH en 2020 est l'effet des accords du Ségur de la santé, pas une dynamique salariale générale.
 - Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
 :::

@@ -103,7 +103,7 @@ Prévoir l'échec
 Une étape qui plante doit pouvoir être relancée sans effet de bord (idempotence).
 :::
 ::: {.pr-siasp}
-SIASP : un import DSN interrompu se relance sans créer de doublons.
+Pour SIASP : un import interrompu doit pouvoir se relancer sans créer de doublons.
 :::
 :::
 
@@ -118,7 +118,7 @@ Découpler
 Des étapes indépendantes, reliées par des formats d'échange stables.
 :::
 ::: {.pr-siasp}
-SIASP : imputations et publications lisent le même fichier, sans dépendre du code l'une de l'autre.
+Pour SIASP : imputations et exploitations lisent une même table intermédiaire, sans dépendre du code l'une de l'autre.
 :::
 :::
 
@@ -133,7 +133,7 @@ Décisions réversibles
 Formats ouverts (Parquet) et SQL standard, pas d'enfermement dans un outil.
 :::
 ::: {.pr-siasp}
-SIASP : le millésime reste lisible si l'on change d'outil de traitement.
+Pour SIASP : un millésime doit rester lisible si l'on change d'outil de traitement.
 :::
 :::
 
@@ -148,7 +148,7 @@ Composants communs
 Le SQL comme langue partagée entre métier et informatique.
 :::
 ::: {.pr-siasp}
-SIASP : les règles de gestion s'écrivent en SQL, relisibles par les statisticiens comme par les développeurs.
+Pour SIASP : des règles de gestion en SQL, relisibles par les statisticiens comme par les développeurs.
 :::
 :::
 
@@ -163,7 +163,7 @@ Toujours architecturer
 Améliorer la chaîne entre deux millésimes, pas seulement la faire tourner.
 :::
 ::: {.pr-siasp}
-SIASP : chaque campagne laisse une chaîne plus propre que la précédente.
+Pour SIASP : chaque campagne doit laisser une chaîne plus propre que la précédente.
 :::
 :::
 
