@@ -1,5 +1,5 @@
 project:
-  title: "Retex prod 2026"
+  title: "Le data engineer en conditions réelles"
   output-dir: _output
   resources:
     - "_extensions/"
@@ -63,7 +63,7 @@ width: 1920
 height: 1080
 
 theme: css/Insee_Commun.scss
-css: [css/default.css, css/stylePerso.css]
+css: [css/default.css, css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css]
 
 revealjs-plugins:
   - pointer

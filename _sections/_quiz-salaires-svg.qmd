@@ -1,0 +1,95 @@
+```{=html}
+<svg viewBox="0 0 1600 720" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" aria-labelledby="quiz-salaires-titre quiz-salaires-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="quiz-salaires-titre">Salaire net mensuel moyen dans la fonction publique, 2011-2024</title>
+  <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024 : A pour la FPH, B pour la FPE, C pour la FPT. La courbe de la FPH progresse nettement en 2020, avec le Ségur de la santé. Les noms des versants et l'annotation du Ségur apparaissent au clic.</desc>
+  <line x1="120" y1="650.0" x2="1380" y2="650.0" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="659.0" text-anchor="end" font-size="26" fill="#646363">2 200 €</text>
+  <line x1="120" y1="581.1" x2="1380" y2="581.1" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="590.1" text-anchor="end" font-size="26" fill="#646363">2 300 €</text>
+  <line x1="120" y1="512.2" x2="1380" y2="512.2" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="521.2" text-anchor="end" font-size="26" fill="#646363">2 400 €</text>
+  <line x1="120" y1="443.3" x2="1380" y2="443.3" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="452.3" text-anchor="end" font-size="26" fill="#646363">2 500 €</text>
+  <line x1="120" y1="374.4" x2="1380" y2="374.4" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="383.4" text-anchor="end" font-size="26" fill="#646363">2 600 €</text>
+  <line x1="120" y1="305.6" x2="1380" y2="305.6" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="314.6" text-anchor="end" font-size="26" fill="#646363">2 700 €</text>
+  <line x1="120" y1="236.7" x2="1380" y2="236.7" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="245.7" text-anchor="end" font-size="26" fill="#646363">2 800 €</text>
+  <line x1="120" y1="167.8" x2="1380" y2="167.8" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="176.8" text-anchor="end" font-size="26" fill="#646363">2 900 €</text>
+  <line x1="120" y1="98.9" x2="1380" y2="98.9" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="107.9" text-anchor="end" font-size="26" fill="#646363">3 000 €</text>
+  <line x1="120" y1="30.0" x2="1380" y2="30.0" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="104" y="39.0" text-anchor="end" font-size="26" fill="#646363">3 100 €</text>
+  <text x="120.0" y="690" text-anchor="middle" font-size="26" fill="#646363">2011</text>
+  <text x="313.8" y="690" text-anchor="middle" font-size="26" fill="#646363">2013</text>
+  <text x="507.7" y="690" text-anchor="middle" font-size="26" fill="#646363">2015</text>
+  <text x="701.5" y="690" text-anchor="middle" font-size="26" fill="#646363">2017</text>
+  <text x="895.4" y="690" text-anchor="middle" font-size="26" fill="#646363">2019</text>
+  <text x="1089.2" y="690" text-anchor="middle" font-size="26" fill="#646363">2021</text>
+  <text x="1283.1" y="690" text-anchor="middle" font-size="26" fill="#646363">2023</text>
+  <text x="1380.0" y="690" text-anchor="middle" font-size="26" fill="#646363">2024</text>
+  <polyline points="120.0,305.6 216.9,311.1 313.8,316.6 410.8,314.5 507.7,300.0 604.6,292.5 701.5,287.0 798.5,305.6 895.4,320.7 992.3,211.9 1089.2,156.8 1186.2,165.0 1283.1,183.6 1380.0,170.5" fill="none" stroke="#0F417A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="120.0" cy="305.6" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="216.9" cy="311.1" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="313.8" cy="316.6" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="410.8" cy="314.5" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="507.7" cy="300.0" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="604.6" cy="292.5" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="701.5" cy="287.0" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="798.5" cy="305.6" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="895.4" cy="320.7" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="992.3" cy="211.9" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1089.2" cy="156.8" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1186.2" cy="165.0" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1283.1" cy="183.6" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1380.0" cy="170.5" r="7" fill="#0F417A" stroke="#ffffff" stroke-width="3"/>
+  <polyline points="120.0,80.3 216.9,96.8 313.8,111.3 410.8,115.4 507.7,107.2 604.6,103.0 701.5,82.4 798.5,107.2 895.4,109.2 992.3,89.2 1089.2,85.1 1186.2,130.6 1283.1,139.5 1380.0,86.5" fill="none" stroke="#D99A00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="120.0" cy="80.3" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="216.9" cy="96.8" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="313.8" cy="111.3" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="410.8" cy="115.4" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="507.7" cy="107.2" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="604.6" cy="103.0" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="701.5" cy="82.4" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="798.5" cy="107.2" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="895.4" cy="109.2" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="992.3" cy="89.2" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1089.2" cy="85.1" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1186.2" cy="130.6" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1283.1" cy="139.5" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1380.0" cy="86.5" r="7" fill="#D99A00" stroke="#ffffff" stroke-width="3"/>
+  <polyline points="120.0,592.1 216.9,599.7 313.8,601.8 410.8,588.7 507.7,576.3 604.6,570.1 701.5,554.2 798.5,568.7 895.4,562.5 992.3,549.4 1089.2,557.7 1186.2,574.9 1283.1,590.1 1380.0,569.4" fill="none" stroke="#1D8F87" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="120.0" cy="592.1" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="216.9" cy="599.7" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="313.8" cy="601.8" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="410.8" cy="588.7" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="507.7" cy="576.3" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="604.6" cy="570.1" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="701.5" cy="554.2" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="798.5" cy="568.7" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="895.4" cy="562.5" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="992.3" cy="549.4" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1089.2" cy="557.7" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1186.2" cy="574.9" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1283.1" cy="590.1" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1380.0" cy="569.4" r="7" fill="#1D8F87" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="1410" cy="86.5" r="12" fill="#D99A00"/>
+  <text x="1436" y="98.5" font-size="34" font-weight="bold" fill="#383d3d">B</text>
+  <circle cx="1410" cy="170.5" r="12" fill="#0F417A"/>
+  <text x="1436" y="182.5" font-size="34" font-weight="bold" fill="#383d3d">A</text>
+  <circle cx="1410" cy="569.4" r="12" fill="#1D8F87"/>
+  <text x="1436" y="581.4" font-size="34" font-weight="bold" fill="#383d3d">C</text>
+  <g class="fragment" data-fragment-index="1">
+    <text x="1476" y="96.5" font-size="30" fill="#383d3d">FPE</text>
+    <text x="1476" y="180.5" font-size="30" fill="#383d3d">FPH</text>
+    <text x="1476" y="579.4" font-size="30" fill="#383d3d">FPT</text>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+    <line x1="992.3" y1="30" x2="992.3" y2="650" stroke="#646363" stroke-width="2" stroke-dasharray="8 8"/>
+    <line x1="790.0" y1="486.4" x2="968.1" y2="239.1" stroke="#383d3d" stroke-width="2"/>
+    <text x="362.3" y="498.4" font-size="28" fill="#383d3d">Ségur de la santé (+5,9 %)</text>
+  </g>
+</svg>
+```
