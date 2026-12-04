@@ -167,10 +167,10 @@ Plan for failure
 Prévoir l'échec
 :::
 ::: {.pr-desc}
-Une étape qui plante doit pouvoir être relancée sans effet de bord (idempotence).
+Une étape qui plante doit pouvoir être relancée sans effet de bord.
 :::
 ::: {.pr-siasp}
-Pour SIASP : un import interrompu doit pouvoir se relancer sans créer de doublons.
+Pour SIASP : Un échec de processus (erreur, ressources dépassées...) doit pouvoir se relancer sans créer de problèmes potentiels de doublons par raboutage.
 :::
 :::
 
@@ -185,7 +185,7 @@ Découpler
 Des étapes indépendantes, reliées par des formats d'échange stables.
 :::
 ::: {.pr-siasp}
-Pour SIASP : imputations et exploitations lisent une même table intermédiaire, sans dépendre du code l'une de l'autre.
+Pour SIASP : Exports en BDD ou Parquet (mieux!) permettent de développer / recetter sans dépendre de la bonne exécution des étapes antérieures.
 :::
 :::
 
