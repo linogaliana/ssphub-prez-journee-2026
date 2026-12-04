@@ -1,0 +1,1 @@
+![](img/pipeline-siasp.excalidraw.json){height="760" alt="Chaîne de production de Siasp : sources externes, intégration de la gestion, agrégation, enrichissement, puis évaluation (avec retour en arrière possible) et diffusion, avec les acteurs de chaque étape."}
