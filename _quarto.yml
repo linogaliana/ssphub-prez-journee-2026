@@ -50,3 +50,8 @@ include-after-body:
 
 revealjs-plugins:
   - pointer
+
+filters:
+  # Schémas Excalidraw interactifs (extension reprise du cours ENSAE de mise en production)
+  - path: _extensions/linogaliana/excalidraw/excalidraw.lua
+    at: post-quarto
