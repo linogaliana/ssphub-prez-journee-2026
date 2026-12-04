@@ -138,19 +138,38 @@
   text-align: left;
 }
 
+/* Code : police lisible (le thème réduit déjà pre à .55em, on ne la réduit pas une 2e fois) */
 .reveal section.dataops-slide pre {
-  max-height: 780px;
+  font-size: 0.6em;
+  line-height: 1.4;
   margin: 0;
+  background: #f5f7fb;
+  border-left: 8px solid #3b4f7d;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 .reveal section.dataops-slide pre code {
-  max-height: 780px;
-  font-size: 0.42em;
-  line-height: 1.35;
+  font-size: inherit;
+  max-height: 800px;
+  padding: 24px 28px;
+  background: transparent;
 }
 
+/* Captures : grandes, et agrandies au clic */
 .reveal img.do-screenshot {
-  max-height: 780px;
+  max-height: 800px;
   margin: 0;
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.reveal img.do-zoom { cursor: zoom-in; }
+.reveal img.do-zoom.is-zoomed {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 96%;
+  max-height: 96%;
+  z-index: 100;
+  cursor: zoom-out;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
 }
