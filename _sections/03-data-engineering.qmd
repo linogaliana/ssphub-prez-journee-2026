@@ -7,6 +7,8 @@ Pour cadrer la casquette data engineer, on s'appuie sur un ouvrage de référenc
 ## Qu'est-ce que le data engineering ?
 
 ::: {.de-quote}
+![](img/fundamentals-data-engineering.jpg){.de-cover alt="Couverture de Fundamentals of Data Engineering (O'Reilly)"}
+
 > Data engineering is the development, implementation, and maintenance of systems and processes that take in raw data and produce high-quality, consistent information that supports downstream use cases, such as analysis and machine learning.
 
 ::: {.de-cite}
@@ -21,6 +23,24 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 - **usages en aval** : produire des données stables à l'usage des *data scientists* et *data analysts*
 
 :::
+
+<!-- Bandeau ETL / ELT, masqué pour le moment
+::: {.de-etl}
+
+::: {.etl-row}
+[ETL]{.etl-name}
+[Extract]{.etl-step .etl-e}[Transform]{.etl-step .etl-t}[Load]{.etl-step .etl-l}
+[on transforme avant de stocker : seul le résultat final est conservé]{.etl-desc}
+:::
+
+::: {.etl-row}
+[ELT]{.etl-name}
+[Extract]{.etl-step .etl-e}[Load]{.etl-step .etl-l}[Transform]{.etl-step .etl-t}
+[on stocke le brut, on transforme ensuite : la chaîne se rejoue quand les règles changent]{.etl-desc}
+:::
+
+:::
+-->
 
 
 
