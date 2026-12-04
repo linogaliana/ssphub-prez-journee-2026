@@ -1,9 +1,9 @@
 ## Que produit-on ? {.prod-def-slide}
 
 ::: {.pd-quote}
-La mise en production est entendue, de manière abstraite, comme une manière de [faire vivre]{.pd-t1} [une application]{.pd-t2} [dans l'espace]{.pd-t3} [de ses utilisateurs]{.pd-t4}.
+*"La mise en production est entendue, de manière abstraite, comme une manière de [faire vivre]{.pd-t1} [une application]{.pd-t2} [dans l'espace]{.pd-t3} [de ses utilisateurs]{.pd-t4}"*.
 
-[Cours ENSAE *Mise en production des projets de data science*](https://ensae-reproductibilite.github.io/website/chapters/introduction.html){.pd-source}
+[*Mise en production des projets de data science*, cours à l'ENSAE et l'ENSAI](https://ensae-reproductibilite.github.io/website/chapters/introduction.html){.pd-source}
 :::
 
 :::: {.pd-terms}
@@ -11,19 +11,21 @@ La mise en production est entendue, de manière abstraite, comme une manière de
 ::: {.pd-term .pd-t1 .fragment}
 **Faire vivre**
 
-Métadonnées et documentation. Une chaîne qui évolue en continu avec ses sources.
+Concilier évolution en continu des sources, des outils, des besoins...
+
+Exemple: enjeu des métadonnées, de la documentation...
 :::
 
 ::: {.pd-term .pd-t2 .fragment}
 **Une application**
 
-La mise à disposition : quel type d'output, quel format (publication, tables, séries) ?
+La mise à disposition : quel type d'output, quel format (publication stat, données mises à dispo, dataviz, etc.) ?
 :::
 
 ::: {.pd-term .pd-t3 .fragment}
 **Dans l'espace**
 
-Recueillir les retours, anticiper les besoins quand on ne rencontre qu'une partie de ses utilisateurs.
+Recueillir les retours, anticiper les besoins et les problèmes quand on ne rencontre qu'une partie de ses utilisateurs.
 :::
 
 ::: {.pd-term .pd-t4 .fragment}
@@ -38,11 +40,6 @@ Des attentes différentes en précision, en calendrier, en niveau de détail.
 **Data product** · Reis & Housley, *Fundamentals of Data Engineering* (2022) : le data engineer sert des données à des utilisateurs en aval. Traiter un jeu de données comme un produit, c'est lui donner des utilisateurs identifiés, un contrat, un responsable et un cycle de vie.
 :::
 
-::: notes
-- Définition reprise du cours ENSAE de mise en production : volontairement abstraite, elle rappelle que la technique répond à un besoin.
-- Chaque terme pose un enjeu : faire vivre (métadonnées, documentation, évolution continue avec les sources), une application (mise à disposition, type et format d'output), dans l'espace (retours et besoins, alors qu'on ne rencontre qu'une partie des utilisateurs), de ses utilisateurs (attentes différentes en précision et en calendrier).
-- Le cours parle de l'environnement de production comme d'un environnement conçu pour délivrer des « data products » : d'où le détour par la notion de data product.
-:::
 
 ## Enjeux d'une chaîne de production {.data-product-slide}
 
