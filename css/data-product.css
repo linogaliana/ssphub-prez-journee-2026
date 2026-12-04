@@ -4,7 +4,7 @@
 .reveal .data-product-slide .dp-lead {
   font-size: 0.8em;
   color: #646363;
-  margin: 0 0 34px;
+  margin: 0 0 48px;
   text-align: left;
 }
 
@@ -12,7 +12,7 @@
 .reveal .data-product-slide .dp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px 32px;
+  gap: 40px 40px;
 }
 
 /* Carte : fond blanc, bordure fine, ombre légère */
@@ -85,7 +85,7 @@
 
 /* Bandeau de conclusion */
 .reveal .data-product-slide .dp-banner {
-  margin-top: 36px;
+  margin-top: 50px;
   text-align: center;
   background: #3b4f7d;
   color: #fff;
@@ -105,7 +105,7 @@
   color: #373a3c;
   border-left: 8px solid #3b4f7d;
   padding: 10px 0 10px 36px;
-  margin: 10px 0 36px;
+  margin: 20px 0 56px;
 }
 
 .reveal .prod-def-slide .pd-quote > p:first-child {
@@ -154,7 +154,7 @@
 .reveal .prod-def-slide .pd-terms {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  gap: 40px;
 }
 
 .reveal .prod-def-slide .pd-term {
@@ -217,7 +217,7 @@
   grid-template-columns: 1fr auto;
   gap: 36px;
   align-items: center;
-  margin-top: 32px;
+  margin-top: 56px;
   text-align: left;
   background: #f3f5fa;
   border-left: 8px solid #1f2a4d;
