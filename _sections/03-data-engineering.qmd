@@ -24,6 +24,7 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 :::
 
+<!-- Bandeau ETL / ELT, masqué pour le moment
 ::: {.de-etl}
 
 ::: {.etl-row}
@@ -39,6 +40,7 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 :::
 
 :::
+-->
 
 
 
