@@ -208,38 +208,44 @@ Les différents jalons sont gérés par un versionnage associé du code, avec de
 
 [← Quatre pratiques](#dataops){.dataops-back}
 
-:::: {.columns}
-
-::: {.column width="38%"}
-
-::: {.do-card .dc-doc}
-[Une seule source : les métadonnées]{.do-card-title}
-
-Elles décrivent chaque variable et servent à tout le reste.
+::: {.do-lead}
+Une seule source, les **métadonnées**, pilote les variables diffusées, les formats et la documentation, générée automatiquement.
 :::
 
-::: {.do-card .dc-doc}
-[Ce qu'elles pilotent]{.do-card-title}
+```{=html}
+<div class="do-dico">
+<script type="application/json" class="do-dico-data">
+{{< include _sections/_dico-exemple.json >}}
+</script>
+<div class="do-dico-pane do-dico-meta">
+<div class="do-dico-head">Métadonnées <span>extrait du dictionnaire, en JSON</span></div>
+<div class="do-dico-tabs"></div>
+<pre class="do-dico-json"></pre>
+</div>
+<div class="do-dico-arrow">→</div>
+<div class="do-dico-pane do-dico-doc">
+<div class="do-dico-head">Documentation générée</div>
+<div class="do-dico-fiche"></div>
+</div>
+</div>
+```
 
-- les variables diffusées
-- les formats
-- la documentation, générée automatiquement
+::: notes
+Les métadonnées sont au cœur du processus. À gauche, un extrait du dictionnaire des variables tel qu'il est stocké. À droite, la fiche de documentation qui en est générée automatiquement. Les mêmes métadonnées servent à gérer les variables diffusées et les formats.
 :::
 
-:::
+## Documenter : la documentation en ligne {.dataops-slide}
 
-::: {.column width="62%"}
+[← Quatre pratiques](#dataops){.dataops-back}
 
+::: {.do-online}
 [Exemple : la documentation technique de SIASP · cliquer pour agrandir]{.do-example}
 
 ![](img/dataops/documentation-siasp.png){.do-screenshot .do-zoom alt="Documentation technique de SIASP : dictionnaire des variables, guide utilisateur, release notes et outil de recherche"}
-
 :::
 
-::::
-
 ::: notes
-Les métadonnées sont au cœur du processus. Elles servent à gérer les variables diffusées, les formats, et la documentation est générée automatiquement à partir d'elles : dictionnaire des variables, guide utilisateur, outil de recherche.
+Le résultat en ligne : dictionnaire des variables, guide utilisateur, release notes et un outil de recherche, tous construits à partir des mêmes métadonnées.
 :::
 
 ```{=html}
@@ -255,5 +261,74 @@ document.addEventListener('keydown', function (e) {
     img.classList.remove('is-zoomed');
   });
 }, true);
+</script>
+```
+
+```{=html}
+<script>
+// Documenter : la fiche de droite est générée à partir des métadonnées JSON de gauche
+(function () {
+  var bloc = document.querySelector('.do-dico');
+  if (!bloc) return;
+  var dico = JSON.parse(bloc.querySelector('.do-dico-data').textContent);
+  var noms = Object.keys(dico);
+  var onglets = bloc.querySelector('.do-dico-tabs');
+  var vueJson = bloc.querySelector('.do-dico-json');
+  var fiche = bloc.querySelector('.do-dico-fiche');
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // JSON indenté, clés et valeurs colorées
+  function jsonColore(obj) {
+    return esc(JSON.stringify(obj, null, 2))
+      .replace(/^(\s*)"([^"]+)":/gm, '$1<span class="j-key">"$2"</span>:')
+      .replace(/: "(.*)"(,?)$/gm, ': <span class="j-str">"$1"</span>$2')
+      .replace(/: (true|false|null)(,?)$/gm, ': <span class="j-lit">$1</span>$2');
+  }
+
+  function afficher(nom) {
+    var v = dico[nom];
+    onglets.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.nom === nom);
+    });
+    var o = {}; o[nom] = v;
+    vueJson.innerHTML = jsonColore(o);
+
+    var html = '<div class="f-titre"><code>' + esc(nom) + '</code> ' + esc(v.libelle) + '</div>';
+    html += '<div class="f-badges">' +
+      '<span>' + esc(v.type) + '</span>' +
+      '<span>' + esc(v.origine) + '</span>' +
+      '<span>' + esc(v.format) + '</span>' +
+      '<span class="' + (v.diffusion ? 'f-ok' : 'f-ko') + '">' +
+      (v.diffusion ? '✅ diffusée' : '⛔ non diffusée') + '</span></div>';
+    html += v.description.split(/\n\n+/).map(function (p) {
+      return '<p class="f-desc">' + esc(p) + '</p>';
+    }).join('');
+    if (v.modalites) {
+      html += '<table class="f-modalites"><tbody>' +
+        Object.keys(v.modalites).map(function (k) {
+          return '<tr><td><code>' + esc(k) + '</code></td><td>' + esc(v.modalites[k]) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    var pied = [];
+    if (v.reference) pied.push('Rubrique DSN : <code>' + esc(v.reference) + '</code>');
+    if (v.nomenclature) pied.push('Nomenclature : ' + esc(v.nomenclature));
+    if (v.publication) pied.push('Publication : ' + esc(v.publication));
+    if (pied.length) html += '<div class="f-pied">' + pied.join(' · ') + '</div>';
+    fiche.innerHTML = html;
+  }
+
+  noms.forEach(function (nom) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = nom;
+    b.dataset.nom = nom;
+    b.addEventListener('click', function () { afficher(nom); });
+    onglets.appendChild(b);
+  });
+  afficher(noms[noms.length - 1]);
+})();
 </script>
 ```

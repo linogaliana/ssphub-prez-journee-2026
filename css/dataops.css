@@ -173,3 +173,109 @@
   cursor: zoom-out;
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
 }
+
+/* ---------- Documenter : métadonnées JSON → fiche générée ---------- */
+.do-lead {
+  max-width: 90%;
+  margin: 10px auto 30px auto;
+  font-size: 0.65em;
+  color: #373a3c;
+  text-align: center;
+}
+.do-lead p { margin: 0; }
+.do-dico {
+  display: grid;
+  grid-template-columns: 44fr 60px 56fr;
+  align-items: stretch;
+  text-align: left;
+}
+.do-dico-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 740px;
+  background: #fff;
+  border-radius: 12px;
+  border-top: 8px solid var(--dc-color, #ec6842);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px 26px;
+}
+.do-dico-meta { --dc-color: #3b4f7d; background: #f5f7fb; }
+.do-dico-doc  { --dc-color: #ec6842; }
+.do-dico-head {
+  font-size: 0.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dc-color);
+  margin-bottom: 12px;
+}
+.do-dico-head span {
+  margin-left: 8px;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #646363;
+}
+.do-dico-arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 1.4em;
+  color: #bebebe;
+}
+.do-dico-tabs { display: flex; gap: 10px; margin-bottom: 12px; }
+.do-dico-tabs button {
+  font-family: var(--r-code-font);
+  font-size: 0.42em;
+  padding: 6px 14px;
+  border: 2px solid #3b4f7d;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b4f7d;
+  cursor: pointer;
+}
+.do-dico-tabs button.is-active { background: #3b4f7d; color: #fff; }
+.reveal .do-dico pre.do-dico-json {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  overflow: auto;
+  box-shadow: none;
+  background: transparent;
+  font-size: 0.36em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  color: #373a3c;
+}
+.do-dico-json .j-key { color: #3b4f7d; font-weight: bold; }
+.do-dico-json .j-str { color: #00806e; }
+.do-dico-json .j-lit { color: #ec6842; }
+
+.do-dico-fiche { flex: 1; overflow: auto; font-size: 0.45em; line-height: 1.4; color: #373a3c; }
+.do-dico-fiche .f-titre { font-size: 1.25em; font-weight: bold; color: #3b4f7d; }
+.do-dico-fiche code {
+  background: #fff3b0;
+  color: #373a3c;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.do-dico-fiche .f-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px 0; }
+.do-dico-fiche .f-badges span {
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #6886bb;
+  color: #3b4f7d;
+  font-size: 0.85em;
+}
+.do-dico-fiche .f-badges .f-ok { border-color: #00a08a; color: #00806e; }
+.do-dico-fiche .f-badges .f-ko { border-color: #ec6842; color: #ec6842; }
+.do-dico-fiche .f-desc { margin: 0 0 8px 0; }
+.do-dico-fiche table.f-modalites { width: 100%; margin: 6px 0 0 0; border-collapse: collapse; font-size: 0.9em; }
+.do-dico-fiche .f-modalites td { padding: 3px 8px; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+.do-dico-fiche .f-modalites td:first-child { width: 1%; white-space: nowrap; }
+.do-dico-fiche .f-pied { margin-top: 12px; font-size: 0.85em; color: #646363; }
+
+/* Documentation en ligne : capture centrée */
+.do-online { text-align: center; }
+.do-online .do-example { text-align: center; }
