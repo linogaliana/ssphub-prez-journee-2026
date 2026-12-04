@@ -95,9 +95,27 @@ Lit de nombreux formats (Parquet, CSV, Excel, bases PostgreSQL...)
 - Le SQL reste lisible et portable d'un outil à l'autre.
 :::
 
-## DuckDB dans un pipeline sans data engineer {.outils}
+## On a pas de data engineer dans l'équipe mais on a des idées {.outils}
 
-Une approche à la [**dbt**]{.orange} : des [**fichiers SQL ordonnancés**]{.blue2} comme étapes d'un pipeline
+Une philosophie proche de [**dbt**]{.orange}
+
+::: {.avant-apres}
+
+| dbt | Notre pipeline |
+|:--|:--|
+| Un modèle = un `SELECT` dans un fichier `.sql` | Une sous-étape = un fichier `.sql` |
+| `ref()` et le DAG fixent l'ordre | Le préfixe numéroté fixe l'ordre |
+| Modèles matérialisés en tables | Sous-étapes en tables DuckDB, étapes en Parquet |
+| Macros Jinja | Macros DuckDB (`CREATE MACRO`) |
+| `var()` | Paramètres `{point_indice}`, `{table_source}` |
+
+:::
+
+* Des [**règles métier lisibles**]{.blue2}, relues et validées par les statisticiens
+* Des [**points de reprise**]{.blue2} : chaque étape écrite en Parquet s'inspecte ou se relance seule
+* Les [**traitements dissociés du moteur**]{.blue2} qui les applique : le SQL décrit la règle, l'orchestrateur décide où et comment l'exécuter
+
+## Un exemple : la quotité incohérente {.outils}
 
 :::: {.columns .sql-pipeline}
 
@@ -161,14 +179,6 @@ FROM base_flag;
 
 ::::
 
-::: notes
-- La macro porte la règle métier : traitement indiciaire théorique contre traitement observé, tolérance de ±20 %.
-- Une macro se réutilise d'une étape à l'autre du pipeline.
-- Le préfixe numéroté donne l'ordre d'exécution.
-- `{temp_base_name}`, `{table_source}` et `{point_indice}` sont renseignés par l'orchestrateur en R.
-- L'étape neutralise la quotité incohérente et trace la règle dans `ind_regles_metier`.
-- `* EXCLUDE` illustre la syntaxe SQL modernisée de DuckDB.
-:::
 
 # OLD
 
