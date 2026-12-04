@@ -94,3 +94,132 @@
   font-size: 0.8em;
   font-weight: 700;
 }
+
+/* Diapositive « Que produit-on ? » : définition et enjeux par terme */
+
+/* Citation de définition, avec un terme souligné par couleur */
+.reveal .prod-def-slide .pd-quote {
+  text-align: left;
+  font-size: 1em;
+  line-height: 1.4;
+  color: #373a3c;
+  border-left: 8px solid #3b4f7d;
+  padding: 10px 0 10px 36px;
+  margin: 10px 0 40px;
+}
+
+.reveal .prod-def-slide .pd-quote > p:first-child {
+  font-style: normal;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t1 {
+  font-weight: 700;
+  color: #3b4f7d;
+  border-bottom: 4px solid #3b4f7d;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t2 {
+  font-weight: 700;
+  color: #00a08a;
+  border-bottom: 4px solid #00a08a;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t3 {
+  font-weight: 700;
+  color: #ec6842;
+  border-bottom: 4px solid #ec6842;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t4 {
+  font-weight: 700;
+  color: #8a5a00;
+  border-bottom: 4px solid #8a5a00;
+  padding-bottom: 2px;
+}
+
+/* Source de la définition */
+.reveal .prod-def-slide .pd-quote a.pd-source,
+.reveal .prod-def-slide .pd-quote .pd-source {
+  display: block;
+  font-size: 0.5em;
+  color: #646363;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+/* Grille de quatre termes */
+.reveal .prod-def-slide .pd-terms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.reveal .prod-def-slide .pd-term {
+  background: #fff;
+  border: 1px solid #d7dbe8;
+  border-top: 6px solid;
+  border-radius: 6px;
+  padding: 22px 24px;
+  text-align: left;
+  font-size: 0.55em;
+  line-height: 1.35;
+  color: #373a3c;
+  box-shadow: 0 10px 26px rgba(20, 30, 80, 0.08);
+}
+
+.reveal .prod-def-slide .pd-term.pd-t1 {
+  border-top-color: #3b4f7d;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t2 {
+  border-top-color: #00a08a;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t3 {
+  border-top-color: #ec6842;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t4 {
+  border-top-color: #8a5a00;
+}
+
+.reveal .prod-def-slide .pd-term > p:first-child {
+  margin: 0 0 10px;
+  font-size: 1.35em;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t1 > p:first-child strong {
+  color: #3b4f7d;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t2 > p:first-child strong {
+  color: #00a08a;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t3 > p:first-child strong {
+  color: #ec6842;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t4 > p:first-child strong {
+  color: #8a5a00;
+}
+
+.reveal .prod-def-slide .pd-term > p:last-child {
+  margin: 0;
+}
+
+/* Encadré data product en pied de diapositive */
+.reveal .prod-def-slide .pd-dataproduct {
+  margin-top: 36px;
+  text-align: left;
+  background: #f3f5fa;
+  border-left: 8px solid #1f2a4d;
+  border-radius: 6px;
+  padding: 18px 28px;
+  font-size: 0.6em;
+  color: #373a3c;
+  line-height: 1.4;
+}
