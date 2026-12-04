@@ -47,6 +47,7 @@ css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-pro
 include-after-body:
   - _quiz-script.html
   - _quiz-audio.html
+  - _excalidraw-detail.html
 
 revealjs-plugins:
   - pointer
