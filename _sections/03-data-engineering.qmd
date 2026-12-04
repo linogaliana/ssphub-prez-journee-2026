@@ -24,6 +24,11 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 :::
 
+
+::: {.dp-banner .fragment}
+*Pipeline* est au coeur de l'approche des *data engineers* (plus par la suite)
+:::
+
 <!-- Bandeau ETL / ELT, masqué pour le moment
 ::: {.de-etl}
 
