@@ -235,6 +235,14 @@
   border: 2px solid #3b4f7d;
 }
 
+/* Source du cycle de vie */
+.lc-source {
+  margin-top: 18px;
+  font-size: 0.45em;
+  color: #646363;
+  text-align: right;
+}
+
 /* ---------- Principes d'architecture : grille de cartes ---------- */
 .principles {
   display: grid;

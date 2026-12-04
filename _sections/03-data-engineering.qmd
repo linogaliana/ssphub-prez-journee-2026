@@ -94,16 +94,20 @@ Publications, fichiers CASD, tableaux DGAFP
 
 ::: {.undercurrents}
 
-[Courants sous-jacents]{.uc-title}
+[Domaines de compétence, à la croisée de toutes les étapes]{.uc-title}
 
 ::: {.uc-list}
-[Sécurité]{.uc-pill} [Gestion des données]{.uc-pill} [DataOps]{.uc-pill} [Architecture]{.uc-pill} [Orchestration]{.uc-pill} [Génie logiciel]{.uc-pill}
+[Sécurité]{.uc-pill} [Gestion des données]{.uc-pill} [DataOps]{.uc-pill} [Architecture]{.uc-pill} [Orchestration]{.uc-pill} [Développement logiciel]{.uc-pill}
 :::
 
+:::
+
+::: {.lc-source}
+D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 2 « The Data Engineering Lifecycle »
 :::
 
 ::: notes
-Le livre décrit un cycle de vie en étapes successives. Les courants sous-jacents, eux, traversent toutes les étapes : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
+Le livre de Reis et Housley décrit un cycle de vie en étapes successives. En dessous, des domaines de compétence se croisent à chaque étape : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
 :::
 
 ## Principes d'une bonne architecture
