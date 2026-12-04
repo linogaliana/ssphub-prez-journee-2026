@@ -306,13 +306,391 @@
   display: none;
 }
 
-/* Encadré de réponse pour fond sombre */
-.reveal .quiz-slide .quiz-answer {
-  background: rgba(10, 18, 60, 0.85);
+/* Carte de verdict façon émission télévisée : verre sombre, filet doré en haut,
+   pas de bordure épaisse. Deux colonnes : résultat (gauche) et chiffres (droite). */
+.reveal .quiz-slide .quiz-answer.verdict {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  column-gap: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 28px 40px;
+  border: 1px solid rgba(160, 180, 230, 0.35);
+  border-radius: 6px;
+  background: rgba(8, 14, 60, 0.75);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  font-size: 0.62em;
+  line-height: 1.35;
+  color: #e8ecf8;
+  text-align: left;
+}
+
+/* Filet doré en haut de la carte, qui s'estompe aux extrémités */
+.reveal .quiz-slide .quiz-answer.verdict::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 3px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(90deg, transparent, #f7a600, transparent);
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-main {
+  grid-column: 1;
+  min-width: 0;
+}
+
+/* Colonne de droite séparée par un trait fin */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side {
+  grid-column: 2;
+  min-width: 0;
+  padding-left: 36px;
+  border-left: 1px solid rgba(160, 180, 230, 0.35);
+}
+
+/* Note de bas de carte : pleine largeur */
+.reveal .quiz-slide .quiz-answer.verdict > p:last-child {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Marges pandoc réduites dans la carte */
+.reveal .quiz-slide .quiz-answer.verdict p {
+  margin: 0 0 14px 0;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-main > :last-child,
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side > :last-child {
+  margin-bottom: 0;
+}
+
+/* Petites capitales dorées : « La réponse », « Enjeu pour la production »… */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-kicker {
+  display: block;
+  font-size: 0.62em;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #f7a600;
+}
+
+/* Phrase de résultat : grand texte blanc, passage en or */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-headline {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 400;
   color: #fff;
-  border-left: 12px solid #f7a600;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-headline strong {
+  color: #f7a600;
+  font-weight: 700;
+}
+
+/* Barre de répartition : segments proportionnels (flex inline) */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar {
+  display: flex;
+  height: 64px;
+  border-radius: 4px;
+  overflow: hidden;
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+  color: #fff;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-label {
+  font-size: 0.7em;
+  opacity: 0.85;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-value {
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+/* Segment 1 : vert, relié à la bonne réponse C */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-1 {
+  background: #3fb950;
+  color: #fff;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-2 {
+  background: #4f7bdc;
+  color: #fff;
+}
+
+/* Segments étroits : texte centré, marges réduites */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-3 {
+  background: #8e99c4;
+  color: #0b1240;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-4 {
+  background: #5a6596;
+  color: #fff;
+  padding: 0 6px;
+  text-align: center;
+}
+
+/* Légende sous la barre : pastilles colorées sur le ::before uniquement */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-legend {
+  display: flex;
+  gap: 28px;
+  margin-top: 10px;
+  font-size: 0.7em;
+  color: rgba(232, 236, 248, 0.75);
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item::before {
+  content: "";
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item.seg-1::before {
+  background: #3fb950;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item.seg-2::before {
+  background: #4f7bdc;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item.seg-3::before {
+  background: #8e99c4;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .legend-item.seg-4::before {
+  background: #5a6596;
+}
+
+/* Échelle : piste horizontale fine, marques posées dessus */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-scale {
+  display: block;
+  position: relative;
+  height: 150px;
+  margin: 10px 20px 0 20px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-scale::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(120, 140, 220, 0.35), #f7a600);
+}
+
+/* Marque : ancrée au centre de la piste (top 50%), son texte est au-dessus ou au-dessous */
+.reveal .quiz-slide .quiz-answer.verdict .mark {
+  position: absolute;
+  top: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Point centré exactement sur la piste (le ::before est positionné par rapport à la marque) */
+.reveal .quiz-slide .quiz-answer.verdict .mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(6, 11, 58, 1);
+}
+
+/* Texte au-dessus : bas de la marque à 18px au-dessus de la piste */
+.reveal .quiz-slide .quiz-answer.verdict .mark-above {
+  top: auto;
+  bottom: 50%;
+  margin-bottom: 18px;
+  justify-content: flex-end;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-above::before {
+  top: calc(100% + 18px);
+}
+
+/* Texte au-dessous : haut de la marque à 18px sous la piste */
+.reveal .quiz-slide .quiz-answer.verdict .mark-below {
+  margin-top: 18px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-below::before {
+  top: -18px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-value {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-label {
+  display: block;
+  font-size: 0.62em;
+  color: rgba(232, 236, 248, 0.7);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Marque muette : point creux, valeur estompée */
+.reveal .quiz-slide .quiz-answer.verdict .mark-muted .mark-value {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-muted::before {
+  box-sizing: border-box;
+  background: transparent;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Marque cible (la bonne réponse) : point or lumineux, valeur mise en avant */
+.reveal .quiz-slide .quiz-answer.verdict .mark-target .mark-value {
+  color: #f7a600;
+  font-size: 1.2em;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .mark-target::before {
+  width: 26px;
+  height: 26px;
+  background: #f7a600;
+  box-shadow: 0 0 0 4px rgba(6, 11, 58, 1), 0 0 18px rgba(247, 166, 0, 0.8);
+}
+
+/* Chiffre clé avec sa variation (hausse en or, baisse estompée) */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .figure-value {
+  font-size: 1.9em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .is-up .figure-value {
+  color: #f7a600;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .is-down .figure-value {
+  color: rgba(232, 236, 248, 0.6);
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .figure-label {
+  font-size: 0.8em;
+}
+
+/* Arguments : losanges dorés en guise de puces */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side li:last-child {
+  margin-bottom: 0;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side li p {
+  margin: 0;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-side li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: #f7a600;
+  transform: rotate(45deg);
+}
+
+/* Note de source : discrète, séparée par un filet */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-footnote {
+  display: block;
+  font-size: 0.6em;
+  font-style: italic;
+  color: rgba(232, 236, 248, 0.55);
+  border-top: 1px solid rgba(160, 180, 230, 0.2);
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+/* Entrées : la carte monte, la barre se remplit, les marques apparaissent en cascade.
+   Ne s'applique qu'une fois le fragment visible (revealjs gère l'état caché). */
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible {
+  animation: verdict-card-in 0.5s ease-out both;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-bar {
+  animation: verdict-bar-grow 0.9s ease-out 0.2s both;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark {
+  animation: verdict-mark-in 0.5s ease-out both;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark:nth-child(4) {
+  animation-delay: 0.9s;
 }
 
 /* Animations */
@@ -332,13 +710,32 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
+/* Carte de verdict : montée, remplissage de la barre, apparition des marques */
+@keyframes verdict-card-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes verdict-bar-grow {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes verdict-mark-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Accessibilité : pas d'animation si l'utilisateur le demande */
 @media (prefers-reduced-motion: reduce) {
   .reveal .quiz-slide .quiz-option,
   .reveal .quiz-slide .quiz-option.selected,
   .reveal .quiz-slide .quiz-option.correct,
   .reveal .quiz-slide .quiz-feedback.is-good .quiz-feedback-good,
-  .reveal .quiz-slide .quiz-feedback.is-bad .quiz-feedback-bad {
+  .reveal .quiz-slide .quiz-feedback.is-bad .quiz-feedback-bad,
+  .reveal .quiz-slide .quiz-answer.verdict.fragment.visible,
+  .reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-bar,
+  .reveal .quiz-slide .quiz-answer.verdict.fragment.visible .verdict-scale .mark {
     animation: none;
     transition: none;
   }
