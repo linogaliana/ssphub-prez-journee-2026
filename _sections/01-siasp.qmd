@@ -33,17 +33,26 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 </div>
 ```
 
-::: {.quiz-answer .fragment}
-**5,9 millions d'agents publics** mais tous ne sont pas fonctionnaires.
+:::: {.quiz-answer .verdict .fragment}
 
-Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
+::: {.verdict-main}
+[La réponse]{.verdict-kicker}
 
-Enjeu pour la production: 
+[**5,9 millions d'agents publics** mais tous ne sont pas fonctionnaires.]{.verdict-headline}
 
-* Pouvoir facilement définir le périmètre de *"statuts"* qui n'existent pas tels quels dans la source brute
-* Anticiper les besoins de regroupement utiles au débat public 
+[[[Fonctionnaires civils]{.seg-label}[63,8 % · ≈ 3,75 M]{.seg-value}]{.seg .seg-1 style="flex: 63.8"}[[Contractuels]{.seg-label}[24 % · ≈ 1,4 M]{.seg-value}]{.seg .seg-2 style="flex: 24"}[[5,3 %]{.seg-value}]{.seg .seg-3 style="flex: 5.3"}[[6,5 %]{.seg-value}]{.seg .seg-4 style="flex: 6.5"}]{.verdict-bar}
 
+[[Militaires]{.legend-item .seg-3} [Autres statuts]{.legend-item .seg-4}]{.verdict-legend}
 :::
+
+::: {.verdict-side}
+[Enjeu pour la production]{.verdict-kicker}
+
+* Pouvoir facilement définir le périmètre de *« statuts »* qui n'existent pas tels quels dans la source brute
+* Anticiper les besoins de regroupement utiles au débat public
+:::
+
+::::
 
 ## Quiz 2 · Quelle courbe pour quel versant ?
 
@@ -122,13 +131,27 @@ Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
 </div>
 ```
 
-::: {.quiz-answer .fragment}
-24 % de contractuels en 2024 (17 % fin 2011). Entre 2011 et 2022, +36,6 % de contractuels quand le nombre de fonctionnaires baissait de 0,6 %.
+:::: {.quiz-answer .verdict .fragment}
 
-La projection de la Cour de 2020 (20 %) est déjà dépassée.
+::: {.verdict-main}
+[La réponse]{.verdict-kicker}
 
-Le rapport s'appuie sur les publications Insee/DGAFP issues de Siasp, dont l'Insee Première du quiz 1.
+[**Au moins un tiers** de contractuels en 2033, au rythme actuel.]{.verdict-headline}
+
+[[[17 %]{.mark-value}[fin 2011]{.mark-label}]{.mark .mark-below style="left: 23.3%"}[[20 %]{.mark-value}[projection Cour 2020, déjà dépassée]{.mark-label}]{.mark .mark-above .mark-muted style="left: 33.3%"}[[24 %]{.mark-value}[2024]{.mark-label}]{.mark .mark-below style="left: 46.7%"}[[≥ 33 %]{.mark-value}[2033]{.mark-label}]{.mark .mark-above .mark-target style="left: 76.7%"}]{.verdict-scale}
 :::
+
+::: {.verdict-side}
+[Entre 2011 et 2022]{.verdict-kicker}
+
+[[+36,6 %]{.figure-value}[contractuels]{.figure-label}]{.verdict-figure .is-up}
+
+[[−0,6 %]{.figure-value}[fonctionnaires]{.figure-label}]{.verdict-figure .is-down}
+:::
+
+[Le rapport s'appuie sur les publications Insee/DGAFP issues de Siasp, dont l'Insee Première du quiz 1.]{.verdict-footnote}
+
+::::
 
 ::: notes
 La chaîne de production de l'information est la suivante : même base Siasp, puis Insee Première, puis rapport annuel DGAFP, puis Cour des comptes.
