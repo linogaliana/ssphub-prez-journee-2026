@@ -346,6 +346,26 @@
 }
 .de-takeaway p { margin: 0; }
 
+/* Bandeau de conclusion sous les mots-clés */
+.de-banner {
+  max-width: 85%;
+  margin: 30px auto 0 auto;
+  padding: 18px 30px;
+  border-radius: 12px;
+  background: #3b4f7d;
+  color: #fff;
+  font-size: 0.65em;
+  font-weight: 700;
+  text-align: center;
+}
+.de-banner p { margin: 0; }
+.de-banner em { color: #7fe3d3; }
+.de-banner-note {
+  font-weight: 400;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
 /* ETL / ELT : deux ordres possibles des mêmes étapes */
 .de-etl {
   max-width: 85%;
