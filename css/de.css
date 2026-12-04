@@ -128,9 +128,12 @@
   display: block;
   color: #3b4f7d;
   font-size: 1.15em;
-  background: linear-gradient(transparent 62%, #7fe3d3 62%);
-  margin-bottom: 10px;
-  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: #7fe3d3;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+  margin-bottom: 14px;
 }
 
 /* ---------- Cycle de vie : 5 étapes sur une ligne ---------- */
@@ -230,6 +233,14 @@
   background: #fff;
   color: #3b4f7d;
   border: 2px solid #3b4f7d;
+}
+
+/* Source du cycle de vie */
+.lc-source {
+  margin-top: 18px;
+  font-size: 0.45em;
+  color: #646363;
+  text-align: right;
 }
 
 /* ---------- Principes d'architecture : grille de cartes ---------- */
