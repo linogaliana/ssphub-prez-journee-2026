@@ -17,7 +17,6 @@ nonces sont tirés d'un générateur à graine fixe (42) afin que la sortie
 soit déterministe.
 """
 
-import base64
 import json
 import random
 from pathlib import Path
@@ -399,7 +398,6 @@ def construire_detail_agregation():
     """Construit la scène détaillée de l'agrégation : six étapes de gauche à droite."""
     bleu = "#3b4f7d"
     bleu_clair = "#e8ecf5"
-    gris = "#646363"
 
     text_el(0, 0, "Agrégation : les étapes", 34, bleu, align="left")
 
@@ -425,29 +423,6 @@ def construire_detail_agregation():
         # Acteur de l'étape, au-dessus de la boîte
         badge(x, 70, acteur)
 
-        if nom == "Imputations":
-            # Étiquette « Libre service R » sous la description (plus large pour le logo R)
-            libelle = "Libre service R"
-            largeur_tag = len(libelle) * 16 * 0.55 + 28 + 50
-            box(x, 300, largeur_tag, 36, libelle, gris, "#ffffff", size=16, text_color=gris)
-            # Le texte lié de l'étiquette vient d'être ajouté en dernier
-            elements[-1]["x"] += 22
-            # Logo R à gauche de l'étiquette, texte décalé vers la droite
-            base(
-                "image",
-                x + 8,
-                304,
-                36,
-                28,
-                fileId="rlogo",
-                status="saved",
-                scale=[1, 1],
-                crop=None,
-                roundness=None,
-                strokeColor="transparent",
-                backgroundColor="transparent",
-            )
-
     # Flèches entre étapes successives
     for gauche, droite in zip(rectangles, rectangles[1:]):
         arrow(gauche, droite, "right", "left")
@@ -456,18 +431,7 @@ def construire_detail_agregation():
 def main():
     ecrire_scene("pipeline-siasp.excalidraw.json", construire_schema)
 
-    # Logo R encodé en base64 pour l'embarquer directement dans la scène
-    logo = Path(__file__).resolve().parent.parent / "img" / "logos" / "Rlogo.svg"
-    b64 = base64.b64encode(logo.read_bytes()).decode("ascii")
-    files = {
-        "rlogo": {
-            "mimeType": "image/svg+xml",
-            "id": "rlogo",
-            "dataURL": "data:image/svg+xml;base64," + b64,
-            "created": 1,
-        }
-    }
-    ecrire_scene("agregation-siasp.excalidraw.json", construire_detail_agregation, files=files)
+    ecrire_scene("agregation-siasp.excalidraw.json", construire_detail_agregation)
 
 
 if __name__ == "__main__":
