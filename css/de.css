@@ -47,6 +47,14 @@
   color: var(--st-color);
   margin-bottom: 16px;
 }
+/* Clic : le résumé laisse place au détail Siasp */
+.lc-stage { cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.lc-stage:hover { transform: translateY(-4px); }
+.lc-detail { display: none; }
+.lc-stage.is-open { background: color-mix(in srgb, var(--lc-color) 8%, white); }
+.lc-stage.is-open .lc-default { display: none; }
+.lc-stage.is-open .lc-detail { display: block; }
+
 /* flèche entre deux étapes */
 .de-step:not(:last-child)::after {
   content: "";
@@ -188,7 +196,7 @@
   font-style: italic;
   color: #646363;
 }
-.lc-stage > p:last-child {
+.lc-default, .lc-detail {
   margin-top: 16px;
   font-size: 0.55em;
   line-height: 1.45;
@@ -235,8 +243,8 @@
   border: 2px solid #3b4f7d;
 }
 
-/* Source du cycle de vie */
-.lc-source {
+/* Source : le livre de Reis & Housley */
+.de-source {
   margin-top: 18px;
   font-size: 0.45em;
   color: #646363;

@@ -58,7 +58,13 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 [Génération]{.lc-title}
 
+::: {.lc-default}
 DSN, paie de l'État
+:::
+
+::: {.lc-detail}
+Gérée par les logiciels de paie et des structurateurs (GIP-MDS et CISIRH). Envois mensuels à l'Insee.
+:::
 :::
 
 ::: {.lc-stage .lc-ingestion}
@@ -66,7 +72,13 @@ DSN, paie de l'État
 
 [Ingestion]{.lc-title}
 
+::: {.lc-default}
 Réception et contrôles des fichiers
+:::
+
+::: {.lc-detail}
+Automatisée par les canaux Insee. Sources brutes (XML ou formats textuels) transformées en base PostgreSQL.
+:::
 :::
 
 ::: {.lc-stage .lc-stockage}
@@ -74,7 +86,13 @@ Réception et contrôles des fichiers
 
 [Stockage]{.lc-title}
 
+::: {.lc-default}
 Fichiers Parquet sur stockage objet (S3)
+:::
+
+::: {.lc-detail}
+Base PostgreSQL ou fichiers Parquet sur stockage objet (S3).
+:::
 :::
 
 ::: {.lc-stage .lc-transformation}
@@ -82,7 +100,13 @@ Fichiers Parquet sur stockage objet (S3)
 
 [Transformation]{.lc-title}
 
+::: {.lc-default}
 Règles de gestion, mise en oeuvre des concepts...
+:::
+
+::: {.lc-detail}
+Mise en œuvre par le métier. Un corpus important de transformations, qui dérive vers un patchwork.
+:::
 :::
 
 ::: {.lc-stage .lc-serving}
@@ -92,7 +116,13 @@ Règles de gestion, mise en oeuvre des concepts...
 
 [serving]{.lc-en}
 
-Publications, fichiers partagés (Insee, SSM, CASD), dataviz... 
+::: {.lc-default}
+Publications, fichiers partagés (Insee, SSM, CASD), dataviz...
+:::
+
+::: {.lc-detail}
+Produits asynchrones. Pas d'API.
+:::
 :::
 
 :::
@@ -107,9 +137,19 @@ Publications, fichiers partagés (Insee, SSM, CASD), dataviz...
 
 :::
 
-::: {.lc-source}
+::: {.de-source}
 D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 2 « The Data Engineering Lifecycle »
 :::
+
+```{=html}
+<script>
+// Un clic sur une étape du cycle de vie bascule entre résumé et détail Siasp
+document.addEventListener('click', function (e) {
+  var etape = e.target.closest('.lc-stage');
+  if (etape) etape.classList.toggle('is-open');
+});
+</script>
+```
 
 ::: notes
 Le livre de Reis et Housley décrit un cycle de vie en étapes successives. En dessous, des domaines de compétence se croisent à chaque étape : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
@@ -194,6 +234,10 @@ Pour SIASP : chaque campagne doit laisser une chaîne plus propre que la précé
 :::
 :::
 
+:::
+
+::: {.de-source}
+D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 3 « Designing Good Data Architecture »
 :::
 
 ::: notes
