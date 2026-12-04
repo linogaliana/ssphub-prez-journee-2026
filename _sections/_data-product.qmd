@@ -1,4 +1,50 @@
-## Que produit-on ? {.data-product-slide}
+## Que produit-on ? {.prod-def-slide}
+
+::: {.pd-quote}
+La mise en production est entendue, de manière abstraite, comme une manière de [faire vivre]{.pd-t1} [une application]{.pd-t2} [dans l'espace]{.pd-t3} [de ses utilisateurs]{.pd-t4}.
+
+[Cours ENSAE *Mise en production des projets de data science*](https://ensae-reproductibilite.github.io/website/chapters/introduction.html){.pd-source}
+:::
+
+:::: {.pd-terms}
+
+::: {.pd-term .pd-t1 .fragment}
+**Faire vivre**
+
+Pas un livrable unique : un millésime chaque année, des révisions, une source brute qui change (2021). Le code doit être maintenu et rejouable.
+:::
+
+::: {.pd-term .pd-t2 .fragment}
+**Une application**
+
+Ici, pas de site web : des tables, des séries, des publications. Un produit avec un schéma, des définitions (statut, versant, EQTP) et une documentation.
+:::
+
+::: {.pd-term .pd-t3 .fragment}
+**Dans l'espace**
+
+Là où sont les utilisateurs : Insee.fr, rapport annuel, accès sécurisé pour les chercheurs. Passer de l'environnement de développement à la production.
+:::
+
+::: {.pd-term .pd-t4 .fragment}
+**De ses utilisateurs**
+
+Des besoins différents : publier, suivre, évaluer. L'approche technique répond d'abord à un besoin.
+:::
+
+::::
+
+::: {.pd-dataproduct .fragment}
+**Data product** · Reis & Housley, *Fundamentals of Data Engineering* (2022) : le data engineer sert des données à des utilisateurs en aval. Traiter un jeu de données comme un produit, c'est lui donner des utilisateurs identifiés, un contrat, un responsable et un cycle de vie.
+:::
+
+::: notes
+- Définition reprise du cours ENSAE de mise en production : volontairement abstraite, elle rappelle que la technique répond à un besoin.
+- Chaque terme pose un enjeu pour Siasp : la durée (faire vivre), la nature du produit (une application), le lieu de diffusion (l'espace), la diversité des usages (les utilisateurs).
+- Le cours parle de l'environnement de production comme d'un environnement conçu pour délivrer des « data products » : d'où le détour par la notion de data product.
+:::
+
+## Enjeux d'une chaîne de production {.data-product-slide}
 
 ::: {.dp-lead}
 Avant le code : définir le produit de données, ses utilisateurs et ses garanties.
