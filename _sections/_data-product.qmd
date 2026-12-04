@@ -80,7 +80,7 @@ Concilier des attentes différentes : précision, calendrier, niveau de détail.
 **Comment ?**
 
 - Quelles règles de gestion, quels contrôles, quels redressements ?
-- Qui peut les relire et les rejouer ?
+- Qui peut les relire, les modifier ou les mettre en oeuvre ?
 :::
 
 ::: {.dp-card}
@@ -113,7 +113,7 @@ Concilier des attentes différentes : précision, calendrier, niveau de détail.
 ::::
 
 ::: {.dp-banner .fragment}
-Le pipeline découle du produit, pas l'inverse.
+La réponse à ces questions va guider les choix techniques.
 :::
 
 ::: notes

@@ -82,34 +82,6 @@ Assigné à : chargé de production · Priorité : [Haute]{.ticket-prio} · Stor
 Cinq rôles, une même base. Le chargé de production les porte tous à la fois : on fait défiler les stories pour les présenter. Le data engineer est le dernier, c'est celui qu'on va zoomer.
 :::
 
-## Zoom sur la casquette data engineer
+## La production de SIASP: organisation actuelle
 
-::: {.de-statement}
-Entre des sources administratives qui changent et des usages exigeants, le chargé de production construit et entretient un **pipeline**
-:::
 
-::: {.de-flow}
-
-::: {.de-step .de-step-sources}
-[Sources]{.de-step-title}
-
-DSN, fichiers de paie de l'État, données des armées
-:::
-
-::: {.de-step .de-step-pipeline}
-[Pipeline]{.de-step-title}
-
-Règles de gestion, imputations, EQTP
-:::
-
-::: {.de-step .de-step-usages}
-[Usages]{.de-step-title}
-
-Insee Première, rapport annuel DGAFP, fichiers chercheurs
-:::
-
-:::
-
-::: notes
-C'est ici qu'intervient le data engineering : entre les sources qui changent et les usages exigeants, il faut un pipeline fiable. C'est cette casquette que l'on détaille dans la suite.
-:::
