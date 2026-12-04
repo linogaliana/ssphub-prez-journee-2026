@@ -1,6 +1,6 @@
 # Contrôle surprise !!! {background-color="#3b4f7d"}
 
-## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.quiz-slide background-color="#060b3a"}
+## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.quiz-slide background-color="#060b3a" data-jingle="audio/jingle.mp3"}
 
 ::: {.quiz-source}
 Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024 », 10 février 2026.

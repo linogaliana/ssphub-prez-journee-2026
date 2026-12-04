@@ -1,0 +1,139 @@
+<script>
+// Musique de fond des diapositives marquées data-jingle (ex. Quiz 1).
+// Sans fichier audio, le bouton reste masqué et rien n'est affiché en console.
+(function () {
+  var audio = null;          // objet Audio, créé paresseusement
+  var button = null;         // bouton de son, créé à la demande
+  var muted = false;         // choix de l'utilisateur, conservé entre diapositives
+  var blocked = false;       // lecture refusée par la politique d'autoplay du navigateur
+  var unavailable = false;   // fichier audio introuvable : on ne montre plus le bouton
+  var activeSlide = null;    // diapositive courante si elle porte data-jingle
+
+  var ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/>' +
+    '<path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '</svg>';
+
+  var ICON_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/>' +
+    '<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    '</svg>';
+
+  // Crée l'objet Audio une seule fois, à la première diapositive concernée
+  function getAudio() {
+    if (!audio) {
+      audio = new Audio();
+      audio.loop = true;
+      audio.volume = 0.6;
+      audio.preload = 'auto';
+      // Fichier absent : on masque le bouton définitivement, sans rien journaliser
+      audio.addEventListener('error', function () {
+        unavailable = true;
+        if (button) button.hidden = true;
+      });
+    }
+    return audio;
+  }
+
+  // Crée le bouton une seule fois, caché par défaut
+  function getButton() {
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'jingle-toggle';
+      button.hidden = true;
+      button.addEventListener('click', onToggleClick);
+      document.body.appendChild(button);
+    }
+    return button;
+  }
+
+  // Met à jour l'icône, les libellés et aria-pressed selon l'état courant
+  function render() {
+    if (!button) return;
+    var off = muted || blocked;
+    var label = off ? 'Remettre la musique' : 'Couper la musique';
+    button.innerHTML = off ? ICON_OFF : ICON_ON;
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-pressed', off ? 'true' : 'false');
+  }
+
+  // Lance la lecture ; si le navigateur la refuse, on passe en état "lecture à lancer"
+  function startPlaying() {
+    var promise = getAudio().play();
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        blocked = true;
+        render();
+      });
+    }
+  }
+
+  function onToggleClick(event) {
+    event.stopPropagation();
+    if (blocked) {
+      // Clic sur un bouton "lecture" après refus d'autoplay : on lance sans changer muted
+      blocked = false;
+    } else {
+      muted = !muted;
+    }
+    if (muted) {
+      getAudio().pause();
+    } else {
+      startPlaying();
+    }
+    render();
+  }
+
+  // Appelée à chaque changement de diapositive
+  function update(slide) {
+    activeSlide = slide && slide.dataset && slide.dataset.jingle ? slide : null;
+
+    if (activeSlide) {
+      if (unavailable) {
+        if (button) button.hidden = true;
+        return;
+      }
+      var src = activeSlide.dataset.jingle;
+      var a = getAudio();
+      if (a.getAttribute('src') !== src) a.src = src;
+      getButton().hidden = false;
+      if (!muted) startPlaying();
+      render();
+    } else {
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+      blocked = false;
+      if (button) button.hidden = true;
+    }
+  }
+
+  // Pause quand l'onglet est masqué, reprise à l'affichage si on est sur la diapositive
+  document.addEventListener('visibilitychange', function () {
+    if (!audio) return;
+    if (document.hidden) {
+      audio.pause();
+    } else if (activeSlide && !muted && !unavailable) {
+      startPlaying();
+    }
+  });
+
+  function init() {
+    Reveal.on('slidechanged', function (e) { update(e.currentSlide); });
+    update(Reveal.getCurrentSlide());
+  }
+
+  // Branchement sur Reveal ; sans Reveal (autre format de sortie), ne rien faire
+  if (window.Reveal && Reveal.isReady && Reveal.isReady()) init();
+  else if (window.Reveal) Reveal.on('ready', init);
+  else window.addEventListener('load', function () {
+    if (!window.Reveal) return;
+    if (Reveal.isReady()) init();
+    else Reveal.on('ready', init);
+  });
+})();
+</script>
