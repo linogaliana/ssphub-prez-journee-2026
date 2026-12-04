@@ -6,6 +6,7 @@
 *xlsx
 *.html
 !_extensions/insee-clair/*.html
+!_quiz-script.html
 *_files/
 *.tex
 *.pdf

@@ -51,12 +51,6 @@
   justify-content: center;
 }
 
-/* Fragments de quiz : visibles avant activation, mis en évidence au clic */
-.reveal .slides section .fragment.quiz-good,
-.reveal .slides section .fragment.quiz-trap { opacity: 1; visibility: inherit; transition: all .4s ease; }
-.reveal .slides section .fragment.quiz-good.visible { border-color: #00a08a; background: #e6f4f2; transform: scale(1.04); }
-.reveal .slides section .fragment.quiz-trap.visible { opacity: .45; }
-
 /* Encadré de réponse */
 .quiz-answer {
   border-left: 12px solid #7fe3d3;
@@ -106,3 +100,252 @@
 
 /* Quiz 2 : réponse sur une ligne pour tenir sous le graphique */
 .quiz-answer.quiz-answer-compact { margin-top: 15px; padding: 15px 30px; font-size: 0.6em; }
+
+/* ------------------------------------------------------------------
+   Quiz façon « Qui veut gagner des millions » (style générique)
+   Toutes les règles ci-dessous sont limitées aux slides .quiz-slide
+   ------------------------------------------------------------------ */
+
+/* Fond bleu nuit avec halo radial (en plus de data-background-color) */
+.reveal .quiz-slide {
+  color: #fff;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(70, 95, 220, 0.55) 0%, rgba(20, 28, 95, 0) 65%),
+    radial-gradient(ellipse at 50% 120%, rgba(40, 60, 170, 0.35) 0%, rgba(6, 11, 58, 0) 60%);
+}
+
+.reveal .quiz-slide h2 {
+  color: #fff;
+  text-shadow: 0 0 18px rgba(247, 166, 0, 0.35);
+}
+
+.reveal .quiz-slide a {
+  color: #8fd3ff;
+}
+
+.reveal .quiz-slide strong {
+  color: #f7a600;
+}
+
+/* Source : version claire pour fond sombre */
+.reveal .quiz-slide .quiz-source {
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0;
+}
+
+/* Question : grand losange large, centré */
+.reveal .quiz-slide .quiz-question {
+  max-width: 80%;
+  margin: 0 auto 35px auto;
+  padding: 22px 100px;
+  font-size: 1.1em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reveal .quiz-slide .quiz-question > p {
+  margin: 0;
+}
+
+/* Options : grille 2 x 2, hauteur fixe pour tenir sur la slide */
+.reveal .quiz-slide .quiz-options {
+  margin-top: 30px;
+  gap: 30px 40px;
+}
+
+/* Lozenge commun : forme hexagonale pointue à gauche et à droite.
+   La bordure claire est le fond extérieur ; le remplissage est le ::before décalé de 3px. */
+.reveal .quiz-slide .quiz-option,
+.reveal .quiz-slide .quiz-question {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #9fb4d8 50%, #e3ecfa 100%);
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  clip-path: polygon(0 50%, 40px 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 40px 100%);
+  transition: opacity 0.5s ease;
+}
+
+.reveal .quiz-slide .quiz-option::before,
+.reveal .quiz-slide .quiz-question::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: linear-gradient(180deg, #22338a 0%, #111c63 100%);
+  clip-path: polygon(0 50%, 37px 0, calc(100% - 37px) 0, 100% 50%, calc(100% - 37px) 100%, 37px 100%);
+  transition: background 0.3s ease;
+}
+
+.reveal .quiz-slide .quiz-option {
+  height: 130px;
+  padding: 0 70px;
+  font-size: 0.85em;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reveal .quiz-slide .quiz-option > p {
+  gap: 14px;
+  justify-content: center;
+  line-height: 1.25;
+}
+
+/* Lettre : « A: » en or, sans pastille */
+.reveal .quiz-slide .quiz-letter {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  border-radius: 0;
+  background: none;
+  color: #f7a600;
+  font-size: 1.1em;
+  transition: color 0.3s ease;
+}
+
+.reveal .quiz-slide .quiz-letter::after {
+  content: ":";
+}
+
+/* Survol (avant réponse) */
+.reveal .quiz-slide .quiz-options:not(.answered) .quiz-option:hover::before {
+  background: linear-gradient(180deg, #3346b0 0%, #1b2a8f 100%);
+}
+
+/* Focus clavier : la bordure devient cyan (outline serait rogné par clip-path) */
+.reveal .quiz-slide .quiz-option:focus-visible {
+  outline: none;
+  background: #7fd1ff;
+}
+
+/* Après clic : pas de curseur pointeur */
+.reveal .quiz-slide .quiz-options.answered .quiz-option {
+  cursor: default;
+}
+
+/* Option choisie : orange, pulsation (suspense) */
+.reveal .quiz-slide .quiz-option.selected {
+  animation: quiz-pulse 0.6s ease-in-out infinite;
+}
+
+.reveal .quiz-slide .quiz-option.selected::before {
+  background: linear-gradient(180deg, #ffc233 0%, #f7a600 100%);
+}
+
+.reveal .quiz-slide .quiz-option.selected .quiz-letter {
+  color: #1a1200;
+}
+
+.reveal .quiz-slide .quiz-option.selected > p {
+  color: #1a1200;
+}
+
+/* Bonne réponse : vert, petit flash */
+.reveal .quiz-slide .quiz-option.correct {
+  animation: quiz-flash 0.6s ease-out 1;
+}
+
+.reveal .quiz-slide .quiz-option.correct::before {
+  background: linear-gradient(180deg, #5be07a 0%, #3fb950 100%);
+}
+
+.reveal .quiz-slide .quiz-option.correct .quiz-letter {
+  color: #fff;
+}
+
+/* Mauvaise réponse choisie : orange-rouge, sans pulsation */
+.reveal .quiz-slide .quiz-option.wrong {
+  animation: none;
+}
+
+.reveal .quiz-slide .quiz-option.wrong::before {
+  background: linear-gradient(180deg, #ef7447 0%, #e0592a 100%);
+}
+
+.reveal .quiz-slide .quiz-option.wrong .quiz-letter {
+  color: #fff;
+}
+
+/* Autres options : estompées après réponse */
+.reveal .quiz-slide .quiz-options.answered .quiz-option:not(.selected):not(.correct) {
+  opacity: 0.35;
+}
+
+/* Retour visuel : images cachées par défaut, sans espace de mise en page */
+.reveal .quiz-slide .quiz-feedback {
+  text-align: center;
+}
+
+.reveal .quiz-slide .quiz-feedback.is-good,
+.reveal .quiz-slide .quiz-feedback.is-bad {
+  margin-top: 20px;
+}
+
+.reveal .quiz-slide .quiz-feedback img {
+  display: none;
+  height: 300px;
+  width: auto;
+  border-radius: 18px;
+}
+
+.reveal .quiz-slide .quiz-feedback.is-good .quiz-feedback-good {
+  display: inline-block;
+  box-shadow: 0 0 40px rgba(63, 185, 80, 0.7);
+  animation: quiz-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.reveal .quiz-slide .quiz-feedback.is-bad .quiz-feedback-bad {
+  display: inline-block;
+  box-shadow: 0 0 40px rgba(224, 89, 42, 0.7);
+  animation: quiz-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+/* Explication affichée : le retour visuel disparaît */
+.reveal .quiz-slide:has(.quiz-answer.visible) .quiz-feedback {
+  display: none;
+}
+
+/* Encadré de réponse pour fond sombre */
+.reveal .quiz-slide .quiz-answer {
+  background: rgba(10, 18, 60, 0.85);
+  color: #fff;
+  border-left: 12px solid #f7a600;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Animations */
+@keyframes quiz-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes quiz-flash {
+  0% { filter: brightness(1); }
+  30% { filter: brightness(1.8); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes quiz-pop {
+  0% { opacity: 0; transform: scale(0.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Accessibilité : pas d'animation si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  .reveal .quiz-slide .quiz-option,
+  .reveal .quiz-slide .quiz-option.selected,
+  .reveal .quiz-slide .quiz-option.correct,
+  .reveal .quiz-slide .quiz-feedback.is-good .quiz-feedback-good,
+  .reveal .quiz-slide .quiz-feedback.is-bad .quiz-feedback-bad {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Texte blanc une fois la réponse révélée, même sur l'option choisie */
+.reveal .quiz-slide .quiz-option.correct > p,
+.reveal .quiz-slide .quiz-option.wrong > p {
+  color: #fff;
+}
