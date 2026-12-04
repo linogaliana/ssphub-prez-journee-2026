@@ -121,37 +121,82 @@ def box(x, y, w, h, label, stroke, fill, size=24, text_color="#1e1e1e", dashed=F
     return rect
 
 
-def actor_color(name):
-    """Couleur associée à un acteur."""
-    if name.startswith("Insee"):
-        return "#3b4f7d"
-    if name.startswith("SSM"):
-        return "#00a08a"
-    if name.startswith("Externe"):
-        return "#646363"
-    if name.startswith("Extérieur"):
-        return "#ec6842"
-    return "#646363"
+# Acteurs : nom -> (couleur, icône)
+ACTEURS = {
+    "Insee (gestion)": ("#6886bb", "🗂️"),
+    "Insee (DSI)": ("#1f2a4d", "💻"),
+    "Insee (métier)": ("#7a4fa0", "📊"),
+    "Insee (externe)": ("#2f7d9b", "🏢"),
+    "SSM": ("#00a08a", "🏛️"),
+    "Externe": ("#646363", "📥"),
+    "Extérieur": ("#ec6842", "👥"),
+}
+
+# Dimensions des badges de type shield
+BADGE_H = 36
+ICON_W = 36
+BADGE_FONT = 16
+BADGE_GAP = 10
+ROW_GAP = 8
 
 
 def badges(shape, names):
-    """Rangée de pastilles d'acteurs, sous la forme donnée."""
-    x = shape["x"]
-    y = shape["y"] + shape["height"] + 12
+    """Badges de type shield (icône + nom) sous la forme, sur plusieurs rangées.
+
+    Retourne l'ordonnée du bas de la dernière rangée.
+    """
+    x0 = shape["x"]
+    y0 = shape["y"] + shape["height"] + 12
+    largeur_max = max(shape["width"], 390)
+    x, y = x0, y0
     for name in names:
-        color = actor_color(name)
-        w = len(name) * 16 * 0.55 + 28
-        pill = base(
+        colour, icon = ACTEURS.get(name, ("#646363", "•"))
+        tw = len(name) * BADGE_FONT * 0.55
+        w = ICON_W + tw + 20
+        # Retour à la ligne si le badge dépasse la largeur max (sauf en début de rangée)
+        if x + w > x0 + largeur_max and x > x0:
+            x = x0
+            y += BADGE_H + ROW_GAP
+        # Identifiant de groupe unique : les deux morceaux du badge sont groupés
+        g = f"badge{next_id()}"
+
+        # a. partie droite : badge complet, nom centré à droite de l'icône
+        fond = base(
             "rectangle",
             x,
             y,
             w,
-            36,
-            strokeColor=color,
-            backgroundColor=color,
+            BADGE_H,
+            strokeColor=colour,
+            backgroundColor="#ffffff",
+            strokeWidth=2,
+            roundness={"type": 3},
+            groupIds=[g],
         )
-        text_el(0, 0, name, 16, "#ffffff", container=pill)
-        x += w + 10
+        texte = text_el(0, 0, name, BADGE_FONT, colour, container=fond)
+        texte["x"] = x + ICON_W + (w - ICON_W - texte["width"]) / 2
+        texte["groupIds"] = [g]
+
+        # b. partie gauche : pastille de l'icône
+        icone_fond = base(
+            "rectangle",
+            x,
+            y,
+            ICON_W,
+            BADGE_H,
+            strokeColor=colour,
+            backgroundColor=colour,
+            strokeWidth=2,
+            roundness={"type": 3},
+            groupIds=[g],
+        )
+        icone = text_el(0, 0, icon, 18, "#ffffff", container=icone_fond)
+        icone["width"] = 20
+        icone["x"] = x + (ICON_W - 20) / 2
+        icone["groupIds"] = [g]
+
+        x += w + BADGE_GAP
+    return y + BADGE_H
 
 
 def side_point(shape, side):
@@ -219,7 +264,7 @@ def construire_schema():
         -30,
         -90,
         380,
-        660,
+        710,
         strokeColor="#646363",
         strokeStyle="dashed",
         backgroundColor="transparent",
@@ -241,13 +286,13 @@ def construire_schema():
         gris,
         gris_clair,
     )
-    badges(bases, ["Insee", "Externe", "SSM"])
+    badges(bases, ["Insee (externe)", "Externe", "SSM"])
 
     # Étapes de la chaîne
     bleu = "#3b4f7d"
     bleu_clair = "#e8ecf5"
     integ = box(440, 170, 320, 120, "Intégration\nde la gestion", bleu, bleu_clair, size=26)
-    badges(integ, ["Insee (gestion)"])
+    badges(integ, ["Insee (gestion)", "Insee (métier)"])
     agreg = box(840, 170, 320, 120, "Agrégation", bleu, bleu_clair, size=26)
     badges(agreg, ["Insee (DSI)", "Insee (métier)"])
     enrich = box(1240, 170, 320, 120, "Enrichissement", bleu, bleu_clair, size=26)
@@ -257,7 +302,7 @@ def construire_schema():
     evalu = box(1680, 0, 320, 120, "Évaluation", "#00a08a", "#e0f4f1", size=26)
     badges(evalu, ["Insee (métier)", "SSM"])
     diff = box(1680, 360, 320, 120, "Diffusion", "#ec6842", "#fdeee9", size=26)
-    badges(diff, ["Insee", "SSM", "Extérieur"])
+    badges(diff, ["Insee (externe)", "Insee (métier)", "SSM", "Extérieur"])
 
     # Flèches principales
     arrow(dsn, integ, "right", "left")
