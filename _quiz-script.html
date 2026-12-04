@@ -146,10 +146,20 @@ document.addEventListener('DOMContentLoaded', function () {
         sendHome(tag);
         return;
       }
+      var prev = tagZone[tags.indexOf(tag)];
       release(tag);
       var other = zoneTag[z];
       if (other !== null && other !== tag) {
-        sendHome(other);
+        if (prev !== null && prev !== z) {
+          // Échange : l'étiquette occupante prend la zone que quittait tag
+          release(other);
+          var pr = rectOf(zones[prev]);
+          setPosition(other, pr.x, pr.y);
+          zoneTag[prev] = other;
+          tagZone[tags.indexOf(other)] = prev;
+        } else {
+          sendHome(other);
+        }
       }
       var r = rectOf(zones[z]);
       setPosition(tag, r.x, r.y);
@@ -180,6 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function resetState() {
       Array.prototype.forEach.call(tags, function (tag) {
         tag.classList.remove('is-correct', 'is-wrong');
+        tag.style.removeProperty('--tag-color');
       });
       if (result) {
         result.textContent = '';
@@ -269,6 +280,10 @@ document.addEventListener('DOMContentLoaded', function () {
           tag.classList.add(ok ? 'is-correct' : 'is-wrong');
           if (ok) {
             good++;
+            var curveLine = svg.querySelector('.quiz-curve[data-curve="' + zones[z].getAttribute('data-curve') + '"] polyline');
+            if (curveLine) {
+              tag.style.setProperty('--tag-color', curveLine.getAttribute('stroke'));
+            }
           }
         });
 
