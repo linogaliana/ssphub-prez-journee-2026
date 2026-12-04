@@ -34,20 +34,15 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 ```
 
 ::: {.quiz-answer .fragment}
-**5,9 millions d'agents publics** (5 876 700 fin 2024, y c. contrats aidés), mais tous ne sont pas fonctionnaires.
+**5,9 millions d'agents publics** mais tous ne sont pas fonctionnaires.
 
 Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
 
-Piège n° 2 : « fonctionnaires y compris militaires » ≈ 4,1 M (option B).
+Enjeu pour la production: 
 
-**Une définition = une règle de gestion dans le code (le statut).**
-:::
+* Pouvoir facilement définir le périmètre de *"statuts"* qui n'existent pas tels quels dans la source brute
+* Anticiper les besoins de regroupement utiles au débat public 
 
-::: notes
-- Le piège principal est la confusion entre agent public et fonctionnaire : les 5,9 millions incluent les contractuels et les contrats aidés.
-- Le chiffre de 3,7 millions correspond aux seuls fonctionnaires civils (63,8 %).
-- « Fonctionnaires y compris militaires » est la convention utilisée dans le texte de la publication : elle donne environ 4,1 millions, d'où le second piège (option B).
-- Dans Siasp, la définition de « fonctionnaire » est une règle de gestion portée par le statut, pas une évidence : c'est ce qui rend le chiffre reproductible.
 :::
 
 ## Quiz 2 · Quelle courbe pour quel versant ?
