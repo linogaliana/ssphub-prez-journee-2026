@@ -1,0 +1,74 @@
+## Que produit-on ? {.data-product-slide}
+
+::: {.dp-lead}
+Avant le code : définir le produit de données, ses utilisateurs et ses garanties.
+:::
+
+:::: {.dp-grid}
+
+::: {.dp-card}
+{{< fa users >}}
+
+**Pour qui ?**
+
+- Quels utilisateurs : statisticiens, ministères, Cour des comptes, chercheurs ?
+- Quels besoins et quel niveau de détail ?
+:::
+
+::: {.dp-card}
+{{< fa database >}}
+
+**À partir de quoi ?**
+
+- Quelles sources brutes, et qui les maîtrise ?
+- Que se passe-t-il quand une source change ?
+:::
+
+::: {.dp-card}
+{{< fa gears >}}
+
+**Comment ?**
+
+- Quelles règles de gestion, quels contrôles, quels redressements ?
+- Qui peut les relire et les rejouer ?
+:::
+
+::: {.dp-card}
+{{< fa cube >}}
+
+**Quoi exactement ?**
+
+- Quelles tables, quel champ, quelle granularité ?
+- Quelles définitions stables (statut, versant, EQTP) ?
+:::
+
+::: {.dp-card}
+{{< fa calendar-days >}}
+
+**Quand ?**
+
+- Quel calendrier de diffusion, quelle fraîcheur ?
+- Quelles révisions, et comment les annoncer ?
+:::
+
+::: {.dp-card}
+{{< fa shield-halved >}}
+
+**Avec quelles garanties ?**
+
+- Quel contrat avec les utilisateurs : schéma, versions, documentation ?
+- Comment tracer chaque chiffre publié ?
+:::
+
+::::
+
+::: {.dp-banner .fragment}
+Le pipeline découle du produit, pas l'inverse.
+:::
+
+::: notes
+- Un jeu de données publié doit être traité comme un produit : des utilisateurs identifiés, un contrat, un cycle de vie et un responsable.
+- Les définitions, par exemple celle de « fonctionnaire », sont des règles de gestion écrites dans le code : elles doivent être décidées et documentées avant d'être codées.
+- Le changement de source en 2021 montre qu'une source brute peut évoluer : il faut anticiper ce cas pour ne pas casser les séries publiées.
+- Une même base alimente plusieurs usages (Insee, DGAFP, Cour des comptes, recherche) : chaque usage a ses besoins, la production doit les satisfaire sans les confondre.
+:::

@@ -1,0 +1,96 @@
+/* Diapositive « Que produit-on ? » : mise en page en grille de cartes */
+
+/* Phrase d'introduction sous le titre */
+.reveal .data-product-slide .dp-lead {
+  font-size: 0.8em;
+  color: #646363;
+  margin: 0 0 34px;
+  text-align: left;
+}
+
+/* Grille de six cartes sur trois colonnes */
+.reveal .data-product-slide .dp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 32px;
+}
+
+/* Carte : fond blanc, bordure fine, ombre légère */
+.reveal .data-product-slide .dp-card {
+  background: #ffffff;
+  border: 1px solid #d7dbe8;
+  border-radius: 6px;
+  padding: 26px 30px;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.35;
+  color: #373a3c;
+  box-shadow: 0 10px 26px rgba(20, 30, 80, 0.08);
+  position: relative;
+}
+
+/* Barre d'accent en haut de carte, colorée par colonne */
+.reveal .data-product-slide .dp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 6px 6px 0 0;
+}
+.reveal .data-product-slide .dp-card:nth-child(3n+1)::before { background: #3b4f7d; }
+.reveal .data-product-slide .dp-card:nth-child(3n+2)::before { background: #00a08a; }
+.reveal .data-product-slide .dp-card:nth-child(3n)::before { background: #ec6842; }
+
+/* Icône : premier paragraphe de la carte, couleur de la colonne */
+.reveal .data-product-slide .dp-card > p:first-child {
+  font-size: 1.6em;
+  color: #3b4f7d;
+  margin: 0 0 6px;
+}
+.reveal .data-product-slide .dp-card:nth-child(3n+2) > p:first-child { color: #00a08a; }
+.reveal .data-product-slide .dp-card:nth-child(3n) > p:first-child { color: #ec6842; }
+
+/* Titre de la question */
+.reveal .data-product-slide .dp-card > p:nth-child(2) {
+  margin: 0 0 10px;
+  font-size: 1.2em;
+}
+.reveal .data-product-slide .dp-card > p:nth-child(2) strong {
+  color: #1f2a4d;
+}
+
+/* Sous-questions : liste sans puces par défaut, puces rondes personnalisées */
+.reveal .data-product-slide .dp-card ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.reveal .data-product-slide .dp-card li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+}
+.reveal .data-product-slide .dp-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c3c9dc;
+}
+
+/* Bandeau de conclusion */
+.reveal .data-product-slide .dp-banner {
+  margin-top: 36px;
+  text-align: center;
+  background: #3b4f7d;
+  color: #fff;
+  border-radius: 6px;
+  padding: 20px 30px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
