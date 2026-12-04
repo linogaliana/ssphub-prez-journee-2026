@@ -106,12 +106,10 @@
    Toutes les règles ci-dessous sont limitées aux slides .quiz-slide
    ------------------------------------------------------------------ */
 
-/* Fond bleu nuit avec halo radial (en plus de data-background-color) */
+/* Texte clair. Le fond bleu nuit et son halo sont portés par background-gradient
+   sur la diapositive (fond plein écran), pour éviter un rectangle visible autour de la slide. */
 .reveal .quiz-slide {
   color: #fff;
-  background-image:
-    radial-gradient(ellipse at 50% 35%, rgba(70, 95, 220, 0.55) 0%, rgba(20, 28, 95, 0) 65%),
-    radial-gradient(ellipse at 50% 120%, rgba(40, 60, 170, 0.35) 0%, rgba(6, 11, 58, 0) 60%);
 }
 
 .reveal .quiz-slide h2 {
