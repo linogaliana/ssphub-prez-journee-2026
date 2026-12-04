@@ -7,6 +7,8 @@ Pour cadrer la casquette data engineer, on s'appuie sur un ouvrage de référenc
 ## Qu'est-ce que le data engineering ?
 
 ::: {.de-quote}
+![](img/fundamentals-data-engineering.jpg){.de-cover alt="Couverture de Fundamentals of Data Engineering (O'Reilly)"}
+
 > Data engineering is the development, implementation, and maintenance of systems and processes that take in raw data and produce high-quality, consistent information that supports downstream use cases, such as analysis and machine learning.
 
 ::: {.de-cite}

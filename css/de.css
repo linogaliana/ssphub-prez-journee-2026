@@ -73,6 +73,21 @@
   color: #373a3c;
   text-align: left;
 }
+/* Couverture du livre à gauche de la citation */
+.de-quote {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 50px;
+  align-items: center;
+}
+.de-quote > :first-child { grid-row: 1 / span 2; margin: 0; }
+.de-quote img.de-cover {
+  height: 260px;
+  width: auto;
+  margin: 0;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
 .de-quote blockquote {
   margin: 0;
   padding: 0;
