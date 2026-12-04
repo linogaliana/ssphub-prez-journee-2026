@@ -4,16 +4,20 @@ Lancer depuis la racine du dépôt :
 
     python3 scripts/excalidraw_pipeline.py
 
-Le script écrit le fichier `img/pipeline-siasp.excalidraw.json`, une scène
-Excalidraw (version 2) décrivant les sources externes, les étapes
-d'intégration, d'agrégation et d'enrichissement, puis les branches
-d'évaluation et de diffusion, avec les acteurs de chaque étape.
+Le script écrit deux fichiers dans `img/`, chacun une scène Excalidraw
+(version 2) :
+
+- `pipeline-siasp.excalidraw.json` décrit les sources externes, les étapes
+  d'intégration, d'agrégation et d'enrichissement, puis les branches
+  d'évaluation et de diffusion, avec les acteurs de chaque étape ;
+- `agregation-siasp.excalidraw.json` détaille les étapes de l'agrégation.
 
 Le script n'utilise que la bibliothèque standard. Les identifiants et les
 nonces sont tirés d'un générateur à graine fixe (42) afin que la sortie
 soit déterministe.
 """
 
+import base64
 import json
 import random
 from pathlib import Path
@@ -214,13 +218,22 @@ def side_point(shape, side):
     raise ValueError(f"Côté inconnu : {side}")
 
 
-def arrow(a, b, side_a, side_b, dashed=False, via=None):
-    """Flèche attachée de la forme `a` à la forme `b`, avec points intermédiaires optionnels."""
+def arrow(a, b, side_a, side_b, dashed=False, via=None, start=None, end=None):
+    """Flèche attachée de la forme `a` à la forme `b`, avec points intermédiaires optionnels.
+
+    `start` et `end`, si donnés, sont des points absolus (x, y) qui remplacent
+    le point milieu du côté, sans écart de 6 unités.
+    """
     (p0x, p0y), (d0x, d0y) = side_point(a, side_a)
     (p1x, p1y), (d1x, d1y) = side_point(b, side_b)
     # Écart de 6 unités vers l'extérieur de chaque forme
     p0x, p0y = p0x + d0x * GAP, p0y + d0y * GAP
     p1x, p1y = p1x + d1x * GAP, p1y + d1y * GAP
+    # Points absolus fournis explicitement : utilisés tels quels
+    if start is not None:
+        p0x, p0y = start
+    if end is not None:
+        p1x, p1y = end
 
     # Points relatifs au point de départ
     points = [[0, 0]]
@@ -259,7 +272,7 @@ def arrow(a, b, side_a, side_b, dashed=False, via=None):
 def construire_schema():
     """Construit l'ensemble des éléments de la chaîne de production."""
     # Colonne des inputs : cadre pointillé, titre, puis trois sources
-    base(
+    cadre = base(
         "rectangle",
         -30,
         -90,
@@ -293,7 +306,12 @@ def construire_schema():
     bleu_clair = "#e8ecf5"
     integ = box(440, 170, 320, 120, "Intégration\nde la gestion", bleu, bleu_clair, size=26)
     badges(integ, ["Insee (gestion)", "Insee (métier)"])
-    agreg = box(840, 170, 320, 120, "Agrégation", bleu, bleu_clair, size=26)
+    agreg = box(840, 170, 320, 120, "Agrégation 🔍", bleu, bleu_clair, size=26)
+    # Lien vers la scène détaillée : sur le rectangle et sur son texte lié
+    agreg["link"] = "#detail-agregation"
+    for lien in agreg["boundElements"]:
+        if lien["type"] == "text":
+            next(el for el in elements if el["id"] == lien["id"])["link"] = "#detail-agregation"
     badges(agreg, ["Insee (DSI)", "Insee (métier)"])
     enrich = box(1240, 170, 320, 120, "Enrichissement", bleu, bleu_clair, size=26)
     badges(enrich, ["Insee (DSI)", "Insee (métier)"])
@@ -325,23 +343,115 @@ def construire_schema():
     retour["strokeColor"] = "#00a08a"
     text_el(1180, -160, "retour en arrière possible", 22, "#00a08a", align="left")
 
+    # Lecture directe des sources : flèche du cadre des inputs vers l'agrégation
+    lecture = arrow(
+        cadre,
+        agreg,
+        "right",
+        "top",
+        start=(356, -60),
+        via=[(880, -60)],
+        end=(880, 164),
+    )
+    lecture["strokeColor"] = "#646363"
+    text_el(420, -100, "lecture directe des sources", 22, "#646363", align="left")
 
-def main():
-    construire_schema()
+
+def ecrire_scene(nom_fichier, construire, files=None):
+    """Vide la liste des éléments, construit la scène puis l'écrit dans img/.
+
+    Le compteur d'identifiants reste global : les ids sont uniques d'une scène à l'autre.
+    """
+    elements.clear()
+    construire()
     scene = {
         "type": "excalidraw",
         "version": 2,
         "source": "scripts/excalidraw_pipeline.py",
         "elements": elements,
         "appState": {"gridSize": None, "viewBackgroundColor": "#ffffff"},
-        "files": {},
+        "files": files or {},
     }
     # Le fichier est écrit à côté du dossier scripts/, dans img/
-    sortie = Path(__file__).resolve().parent.parent / "img" / "pipeline-siasp.excalidraw.json"
+    sortie = Path(__file__).resolve().parent.parent / "img" / nom_fichier
     sortie.parent.mkdir(parents=True, exist_ok=True)
     with open(sortie, "w", encoding="utf-8") as f:
         f.write(json.dumps(scene, ensure_ascii=False, indent=1))
     print(sortie)
+
+
+def construire_detail_agregation():
+    """Construit la scène détaillée de l'agrégation : cinq étapes de gauche à droite."""
+    bleu = "#3b4f7d"
+    bleu_clair = "#e8ecf5"
+    gris = "#646363"
+
+    text_el(0, 0, "Agrégation : les étapes", 34, bleu, align="left")
+
+    # Nom de l'outil, type d'outil (application ou libre service R), description
+    etapes = [
+        ("Diane", "Application", "annualisation et\nrestructuration\ndes données"),
+        ("Arc-CTS", "Application", "standardisation"),
+        ("Thésée", "Application", "déduplication avec\nle secteur privé"),
+        ("Imputations", "Libre service R", "correction des temps\nde travail aberrants"),
+        ("Postprod", "Application", "finalisation de la base\net correctifs aval"),
+    ]
+    rectangles = []
+    for i, (nom, genre, description) in enumerate(etapes):
+        x = i * 380
+        rect = box(x, 120, 300, 90, nom, bleu, bleu_clair, size=28)
+        rectangles.append(rect)
+
+        # Description centrée horizontalement sous la boîte
+        texte = text_el(0, 230, description, 20, "#373a3c", align="center")
+        texte["x"] = x + 150 - texte["width"] / 2
+
+        # Étiquette du type, au-dessus de la boîte (plus large pour le logo R)
+        largeur_tag = len(genre) * 16 * 0.55 + 28
+        if genre == "Libre service R":
+            largeur_tag += 50
+        box(x, 70, largeur_tag, 36, genre, gris, "#ffffff", size=16, text_color=gris)
+        # Le texte lié de l'étiquette vient d'être ajouté en dernier
+        texte_tag = elements[-1]
+
+        if genre == "Libre service R":
+            # Logo R à gauche de l'étiquette, texte décalé vers la droite
+            texte_tag["x"] += 22
+            base(
+                "image",
+                x + 8,
+                74,
+                36,
+                28,
+                fileId="rlogo",
+                status="saved",
+                scale=[1, 1],
+                crop=None,
+                roundness=None,
+                strokeColor="transparent",
+                backgroundColor="transparent",
+            )
+
+    # Flèches entre étapes successives
+    for gauche, droite in zip(rectangles, rectangles[1:]):
+        arrow(gauche, droite, "right", "left")
+
+
+def main():
+    ecrire_scene("pipeline-siasp.excalidraw.json", construire_schema)
+
+    # Logo R encodé en base64 pour l'embarquer directement dans la scène
+    logo = Path(__file__).resolve().parent.parent / "img" / "logos" / "Rlogo.svg"
+    b64 = base64.b64encode(logo.read_bytes()).decode("ascii")
+    files = {
+        "rlogo": {
+            "mimeType": "image/svg+xml",
+            "id": "rlogo",
+            "dataURL": "data:image/svg+xml;base64," + b64,
+            "created": 1,
+        }
+    }
+    ecrire_scene("agregation-siasp.excalidraw.json", construire_detail_agregation, files=files)
 
 
 if __name__ == "__main__":
