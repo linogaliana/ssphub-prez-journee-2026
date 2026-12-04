@@ -783,8 +783,8 @@
 }
 
 .quiz-tag.is-correct > rect {
-  fill: #00a08a;
-  stroke: #00a08a;
+  fill: var(--tag-color, #00a08a);
+  stroke: var(--tag-color, #00a08a);
 }
 
 .quiz-tag.is-correct > text {
