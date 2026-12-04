@@ -157,6 +157,25 @@ document.addEventListener('DOMContentLoaded', function () {
       tagZone[tags.indexOf(tag)] = z;
     }
 
+    // Met en évidence la courbe associée à la zone z (null = retour à la normale)
+    function highlight(z) {
+      Array.prototype.forEach.call(svg.querySelectorAll('.quiz-curve, .quiz-curve-legend, .quiz-drop'), function (el) {
+        el.classList.remove('is-target');
+      });
+      svg.classList.remove('has-target');
+      if (z === null) {
+        return;
+      }
+      var curve = zones[z].getAttribute('data-curve');
+      zones[z].classList.add('is-target');
+      Array.prototype.forEach.call(svg.querySelectorAll('.quiz-curve, .quiz-curve-legend'), function (el) {
+        if (el.getAttribute('data-curve') === curve) {
+          el.classList.add('is-target');
+        }
+      });
+      svg.classList.add('has-target');
+    }
+
     // Toute action de glisser ou de déplacer efface la vérification précédente
     function resetState() {
       Array.prototype.forEach.call(tags, function (tag) {
@@ -210,6 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         var p = svgPoint(event);
         setPosition(tag, p.x - drag.dx, p.y - drag.dy);
+        highlight(findZone(tagCentre(tag)));
       });
 
       function endDrag(event) {
@@ -221,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tag.hasPointerCapture && tag.hasPointerCapture(event.pointerId)) {
           tag.releasePointerCapture(event.pointerId);
         }
+        highlight(null);
         placeTag(tag, findZone(tagCentre(tag)));
       }
 

@@ -834,6 +834,14 @@
   font-weight: bold;
 }
 
+/* Mise en évidence de la courbe dont la zone est visée pendant un glissement */
+.quiz-drag-svg .quiz-curve, .quiz-drag-svg .quiz-curve-legend { transition: opacity 0.15s; }
+.quiz-drag-svg.has-target .quiz-curve:not(.is-target), .quiz-drag-svg.has-target .quiz-curve-legend:not(.is-target) { opacity: 0.25; }
+.quiz-drag-svg .quiz-curve.is-target polyline { stroke-width: 11; }
+.quiz-drag-svg .quiz-curve.is-target circle { stroke-width: 5; }
+.quiz-drag-svg .quiz-curve-legend.is-target text { font-size: 40px; }
+.quiz-drag-svg .quiz-drop.is-target { stroke: #373a3c; stroke-width: 4; stroke-dasharray: none; fill: rgba(59, 79, 125, 0.08); }
+
 /* Bouton de son flottant pour la musique du quiz (taille en pixels écran,
    hors de .reveal .slides donc non mis à l'échelle avec la diapositive) */
 .jingle-toggle {
