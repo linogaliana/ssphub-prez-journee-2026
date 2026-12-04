@@ -213,6 +213,10 @@
 
 /* Encadré data product en pied de diapositive */
 .reveal .prod-def-slide .pd-dataproduct {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
+  align-items: center;
   margin-top: 32px;
   text-align: left;
   background: #f3f5fa;
@@ -223,3 +227,35 @@
   color: #373a3c;
   line-height: 1.4;
 }
+
+/* Texte de l'encart data product et sa source */
+.reveal .prod-def-slide .pd-dp-text > p { margin: 0; }
+.reveal .prod-def-slide .pd-dp-text a.pd-dp-source,
+.reveal .prod-def-slide .pd-dp-text .pd-dp-source {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.75em;
+  color: #646363;
+  text-decoration: none;
+}
+
+/* Principes FAIR : quatre pastilles en grille 2 x 2, initiale en couleur */
+.reveal .prod-def-slide .pd-fair {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 14px;
+}
+.reveal .prod-def-slide .pd-fair > p { margin: 0; }
+.reveal .prod-def-slide .pd-fair-item {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #d7dbe8;
+  border-radius: 999px;
+  padding: 6px 18px;
+  white-space: nowrap;
+}
+.reveal .prod-def-slide .pd-fair > p:nth-child(1) strong { color: #3b4f7d; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(2) strong { color: #00a08a; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(3) strong { color: #ec6842; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(4) strong { color: #8a5a00; }
+.reveal .prod-def-slide .pd-fair strong { font-size: 1.25em; }
