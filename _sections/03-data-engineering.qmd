@@ -22,6 +22,22 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 :::
 
+::: {.de-etl}
+
+::: {.etl-row}
+[ETL]{.etl-name}
+[Extract]{.etl-step .etl-e}[Transform]{.etl-step .etl-t}[Load]{.etl-step .etl-l}
+[on transforme avant de stocker : seul le résultat final est conservé]{.etl-desc}
+:::
+
+::: {.etl-row}
+[ELT]{.etl-name}
+[Extract]{.etl-step .etl-e}[Load]{.etl-step .etl-l}[Transform]{.etl-step .etl-t}
+[on stocke le brut, on transforme ensuite : la chaîne se rejoue quand les règles changent]{.etl-desc}
+:::
+
+:::
+
 
 
 ## Le cycle de vie du data engineering
