@@ -74,7 +74,7 @@ Réception et contrôles des fichiers
 
 [Stockage]{.lc-title}
 
-Fichiers Parquet sur stockage objet
+Fichiers Parquet sur stockage objet (S3)
 :::
 
 ::: {.lc-stage .lc-transformation}
@@ -82,7 +82,7 @@ Fichiers Parquet sur stockage objet
 
 [Transformation]{.lc-title}
 
-Règles de gestion, statut, EQTP, euros constants
+Règles de gestion, mise en oeuvre des concepts...
 :::
 
 ::: {.lc-stage .lc-serving}
@@ -92,7 +92,7 @@ Règles de gestion, statut, EQTP, euros constants
 
 [serving]{.lc-en}
 
-Publications, fichiers CASD, tableaux DGAFP
+Publications, fichiers partagés (Insee, SSM, CASD), dataviz... 
 :::
 
 :::
