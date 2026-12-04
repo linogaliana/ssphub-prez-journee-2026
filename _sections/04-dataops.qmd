@@ -56,7 +56,7 @@ Quatre pratiques : tester, observer, versionner, documenter. Chaque bulle mène 
 
 :::: {.columns}
 
-::: {.column width="42%"}
+::: {.column width="38%"}
 
 ::: {.do-card .dc-tests}
 [Recettage systématique]{.do-card-title}
@@ -79,45 +79,30 @@ Chaque évolution de la chaîne est vérifiée avant d'être livrée.
 
 :::
 
-::: {.column width="58%"}
+::: {.column width="62%"}
 
 [Exemple : pas de doublon sur l'identifiant de chaînage]{.do-example}
 
 ```python
-def check_duplicates(con: duckdb.DuckDBPyConnection, path: str, year: int) -> int:
-    """Vérifie l'absence de doublons sur la colonne de chainage de l'année donnée."""
+def check_duplicates(con, path: str, year: int) -> int:
+    """Vérifie l'absence de doublons sur la colonne de chaînage."""
     col = col_chainage(year)
 
-    query = f"""
-        SELECT COUNT(*) AS nb_doublons
-        FROM (
-            SELECT {col}
-            FROM '{path}'
+    nb_doublons = con.sql(f"""
+        SELECT COUNT(*) FROM (
+            SELECT {col} FROM '{path}'
             WHERE {col} IS NOT NULL
             GROUP BY {col}
             HAVING COUNT(*) > 1
         )
-    """
-    nb_doublons = con.sql(query).fetchone()[0]
+    """).fetchone()[0]
 
     if nb_doublons > 0:
-        logging.error(
-            "Année %s : %s doublon(s) détecté(s) sur %s", year, nb_doublons, col
-        )
-        debug_query = f"""
-            SELECT {col}, COUNT(*) AS nb
-            FROM '{path}'
-            WHERE {col} IS NOT NULL
-            GROUP BY {col}
-            HAVING COUNT(*) > 1
-            LIMIT 10
-        """
-        df_debug = con.sql(debug_query).df()
-        logging.error(
-            "Exemples de doublons (%s) :\n%s", col, df_debug.to_string(index=False)
-        )
+        logging.error("Année %s : %s doublon(s) sur %s",
+                      year, nb_doublons, col)
+        # + 10 exemples de doublons, pour enquêter
     else:
-        logging.info("Année %s : OK, aucun doublon sur %s", year, col)
+        logging.info("Année %s : aucun doublon sur %s", year, col)
 
     return nb_doublons
 ```
@@ -136,7 +121,7 @@ Deux niveaux. Le recettage systématique vérifie chaque évolution de la chaîn
 
 :::: {.columns}
 
-::: {.column width="42%"}
+::: {.column width="38%"}
 
 ::: {.do-card .dc-obs}
 [Du *logging* partout]{.do-card-title}
@@ -154,23 +139,25 @@ Dans toute la chaîne métier : `logger` en R, `logging` en Python.
 
 :::
 
-::: {.column width="58%"}
+::: {.column width="62%"}
 
 [Exemple : tracer les changements de grade d'un correctif]{.do-example}
 
 ```r
-"Changements de fp_grade_3112 (avant -> après):" |>
-    log_info()
+"Changements de fp_grade_3112 (avant -> après) :" |>
+  log_info()
 
-  DBI::dbGetQuery(
-    con,
-    "SELECT _avant.fp_grade_3112 AS avant, fp_grade_3112 AS apres, count(*) AS n
-     FROM post_infirmiers
-     WHERE fp_grade_3112 IS DISTINCT FROM _avant.fp_grade_3112
-     GROUP BY ALL
-     ORDER BY n DESC"
-  ) |>
-    log_debug()
+DBI::dbGetQuery(
+  con,
+  "SELECT _avant.fp_grade_3112 AS avant,
+          fp_grade_3112 AS apres,
+          count(*) AS n
+   FROM post_infirmiers
+   WHERE fp_grade_3112 IS DISTINCT FROM _avant.fp_grade_3112
+   GROUP BY ALL
+   ORDER BY n DESC"
+) |>
+  log_debug()
 ```
 
 :::
@@ -187,7 +174,7 @@ On utilise le logging partout dans la chaîne métier : le package logger en R, 
 
 :::: {.columns}
 
-::: {.column width="42%"}
+::: {.column width="38%"}
 
 ::: {.do-card .dc-ver}
 [Une version = un jalon]{.do-card-title}
@@ -203,11 +190,11 @@ On sait sur quelle version du code et des données s'appuie chaque expertise.
 
 :::
 
-::: {.column width="58%"}
+::: {.column width="62%"}
 
-[Exemple : les *release notes* de la base SIASP]{.do-example}
+[Exemple : les *release notes* de la base SIASP · cliquer pour agrandir]{.do-example}
 
-![](img/dataops/release-notes-siasp.png){.do-screenshot alt="Release notes de la base SIASP : date, version, résumé et liens vers les résultats de chaque version"}
+![](img/dataops/release-notes-siasp.png){.do-screenshot .do-zoom alt="Release notes de la base SIASP : date, version, résumé et liens vers les résultats de chaque version"}
 
 :::
 
@@ -223,7 +210,7 @@ Les différents jalons sont gérés par un versionnage associé du code, avec de
 
 :::: {.columns}
 
-::: {.column width="42%"}
+::: {.column width="38%"}
 
 ::: {.do-card .dc-doc}
 [Une seule source : les métadonnées]{.do-card-title}
@@ -241,11 +228,11 @@ Elles décrivent chaque variable et servent à tout le reste.
 
 :::
 
-::: {.column width="58%"}
+::: {.column width="62%"}
 
-[Exemple : la documentation technique de SIASP]{.do-example}
+[Exemple : la documentation technique de SIASP · cliquer pour agrandir]{.do-example}
 
-![](img/dataops/documentation-siasp.png){.do-screenshot alt="Documentation technique de SIASP : dictionnaire des variables, guide utilisateur, release notes et outil de recherche"}
+![](img/dataops/documentation-siasp.png){.do-screenshot .do-zoom alt="Documentation technique de SIASP : dictionnaire des variables, guide utilisateur, release notes et outil de recherche"}
 
 :::
 
@@ -254,3 +241,19 @@ Elles décrivent chaque variable et servent à tout le reste.
 ::: notes
 Les métadonnées sont au cœur du processus. Elles servent à gérer les variables diffusées, les formats, et la documentation est générée automatiquement à partir d'elles : dictionnaire des variables, guide utilisateur, outil de recherche.
 :::
+
+```{=html}
+<script>
+// Clic sur une capture DataOps : agrandie sur toute la slide ; clic ou Échap pour refermer
+document.addEventListener('click', function (e) {
+  var img = e.target.closest('.do-zoom');
+  if (img) img.classList.toggle('is-zoomed');
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.do-zoom.is-zoomed').forEach(function (img) {
+    img.classList.remove('is-zoomed');
+  });
+}, true);
+</script>
+```
