@@ -1,1 +1,11 @@
 ![](img/pipeline-siasp.excalidraw.json){height="760" alt="Chaîne de production de Siasp : sources externes, intégration de la gestion, agrégation, enrichissement, puis évaluation (avec retour en arrière possible) et diffusion, avec les acteurs de chaque étape."}
+
+::: {#detail-agregation .excalidraw-detail}
+
+```{=html}
+<button type="button" class="excalidraw-detail-close" aria-label="Fermer le détail">×</button>
+```
+
+![](img/agregation-siasp.excalidraw.json){height="640" alt="Étapes de l'agrégation : Diane (annualisation et restructuration), Arc-CTS (standardisation), Thésée (déduplication avec le secteur privé), imputations en libre service R (temps de travail aberrants), Postprod (finalisation et correctifs aval)."}
+
+:::
