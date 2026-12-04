@@ -1,0 +1,156 @@
+/* ==================== Partie DataOps ==================== */
+
+/* ---------- Vue d'ensemble : quatre bulles cliquables ---------- */
+.dataops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  margin-top: 60px;
+}
+.dataops-col {
+  position: relative;
+  background: #fff;
+  border-top: 8px solid var(--dc-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 50px 30px 44px 30px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dataops-col:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+.dataops-col > p { margin: 0; }
+.dc-tests { --dc-color: #00a08a; }
+.dc-obs   { --dc-color: #6886bb; }
+.dc-ver   { --dc-color: #3b4f7d; }
+.dc-doc   { --dc-color: #ec6842; }
+.dc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--dc-color);
+  color: #fff;
+  font-size: 1.8em;
+}
+.dc-title {
+  display: block;
+  margin: 28px 0 16px 0;
+  font-size: 1.05em;
+  font-weight: bold;
+}
+/* Le titre est un lien ; sa zone cliquable couvre toute la bulle */
+.reveal .dc-title a {
+  color: var(--dc-color);
+  text-decoration: none;
+}
+.reveal .dc-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dataops-col > p:last-child {
+  font-size: 0.62em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+
+/* Conclusion de la vue d'ensemble */
+.de-takeaway {
+  width: fit-content;
+  max-width: 85%;
+  margin: 55px auto 0 auto;
+  padding: 24px 40px;
+  background: #fff;
+  border-left: 12px solid #ec6842;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #3b4f7d;
+  text-align: left;
+}
+.de-takeaway p { margin: 0; }
+
+/* ---------- Pages de détail ---------- */
+
+/* Retour vers la vue d'ensemble, en haut à droite */
+.reveal .dataops-back {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 0.5em;
+  color: #646363;
+  text-decoration: none;
+}
+.reveal .dataops-back:hover { color: #3b4f7d; }
+
+.do-card {
+  background: #fff;
+  border-left: 10px solid var(--dc-color);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 24px 30px;
+  margin-bottom: 28px;
+  text-align: left;
+  font-size: 0.65em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+.do-card p { margin: 0; }
+.do-card ul { margin: 8px 0 0 0; padding-left: 1.1em; }
+.do-card li { margin: 4px 0; }
+.do-card-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--dc-color);
+}
+
+/* Constat : encore peu de tests */
+.do-alert {
+  background: color-mix(in srgb, #ec6842 10%, white);
+  border-left: 10px solid #ec6842;
+  border-radius: 10px;
+  padding: 22px 30px;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+.do-alert p { margin: 0; }
+
+/* Légende de l'exemple, au-dessus du code ou de la capture */
+.do-example {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #646363;
+  text-align: left;
+}
+
+.reveal section.dataops-slide pre {
+  max-height: 780px;
+  margin: 0;
+}
+.reveal section.dataops-slide pre code {
+  max-height: 780px;
+  font-size: 0.42em;
+  line-height: 1.35;
+}
+
+.reveal img.do-screenshot {
+  max-height: 780px;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}

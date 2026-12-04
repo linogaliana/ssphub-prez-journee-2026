@@ -244,44 +244,6 @@ D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 3 « D
 Le livre compte neuf principes. On en retient cinq, les plus utiles pour une production statistique. Les quatre autres concernent la scalabilité, le leadership d'architecture, la sécurité et le FinOps.
 :::
 
-## DataOps : tester, observer, versionner
-
-::: {.dataops}
-
-::: {.dataops-col .dc-tests}
-[{{< fa vial >}}]{.dc-icon}
-
-[Tests automatisés]{.dc-title}
-
-Contrôles à chaque étape : unicité des identifiants, effectifs par versant, valeurs manquantes.
-:::
-
-::: {.dataops-col .dc-obs}
-[{{< fa eye >}}]{.dc-icon}
-
-[Observabilité]{.dc-title}
-
-Savoir où et pourquoi une étape a échoué, mesurer les volumes à chaque étape.
-:::
-
-::: {.dataops-col .dc-ver}
-[{{< fa code-compare >}}]{.dc-icon}
-
-[Versionnage]{.dc-title}
-
-Code et règles sous Git, revue de code, comparaison entre deux versions de la base.
-:::
-
-:::
-
-::: {.de-takeaway .fragment}
-Détecter les incohérences tôt, pas en fin de phase.
-:::
-
-::: notes
-Le DataOps reprend les pratiques du logiciel pour la donnée. Tester à chaque étape, observer ce qui se passe, versionner le code et les règles. L'objectif : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
-:::
-
 ## Des principes aux propriétés d'une chaîne de production
 
 ::: {.axes}

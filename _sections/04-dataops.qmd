@@ -1,0 +1,256 @@
+# DataOps : en pratique {background-color="#3b4f7d"}
+
+::: notes
+Après la théorie, la pratique. Le DataOps reprend les pratiques du développement logiciel pour la donnée. On les passe en revue une par une, avec des exemples tirés de la chaîne SIASP.
+:::
+
+## Quatre pratiques DataOps {#dataops .dataops-slide}
+
+::: {.dataops}
+
+::: {.dataops-col .dc-tests}
+[{{< fa vial >}}]{.dc-icon}
+
+[[Tester](#dataops-tests)]{.dc-title}
+
+Vérifier automatiquement les données à chaque étape
+:::
+
+::: {.dataops-col .dc-obs}
+[{{< fa eye >}}]{.dc-icon}
+
+[[Observer](#dataops-observabilite)]{.dc-title}
+
+Savoir ce qui se passe dans la chaîne, et où ça casse
+:::
+
+::: {.dataops-col .dc-ver}
+[{{< fa code-compare >}}]{.dc-icon}
+
+[[Versionner](#dataops-versionnage)]{.dc-title}
+
+Relier chaque version des données à une version du code
+:::
+
+::: {.dataops-col .dc-doc}
+[{{< fa book-open >}}]{.dc-icon}
+
+[[Documenter](#dataops-documentation)]{.dc-title}
+
+Partir des métadonnées pour tout générer
+:::
+
+:::
+
+::: {.de-takeaway .fragment}
+Détecter les incohérences tôt, pas en fin de chaîne.
+:::
+
+::: notes
+Quatre pratiques : tester, observer, versionner, documenter. Chaque bulle mène à un exemple concret. L'objectif commun : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
+:::
+
+## Tester : deux niveaux de tests automatisés {#dataops-tests .dataops-slide}
+
+[← Quatre pratiques](#dataops){.dataops-back}
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+::: {.do-card .dc-tests}
+[Recettage systématique]{.do-card-title}
+
+Chaque évolution de la chaîne est vérifiée avant d'être livrée.
+:::
+
+::: {.do-card .dc-tests}
+[Tests de validation]{.do-card-title}
+
+- unicité des identifiants
+- plage des valeurs
+- présence dans les ontologies attendues
+- champs et variables cohérents avec le produit
+:::
+
+::: {.do-alert}
+**Aujourd'hui**, ces tests sont encore peu présents dans la chaîne. Les incohérences se voient tard, en fin de chaîne, au passage de l'unitaire au système intégré.
+:::
+
+:::
+
+::: {.column width="58%"}
+
+[Exemple : pas de doublon sur l'identifiant de chaînage]{.do-example}
+
+```python
+def check_duplicates(con: duckdb.DuckDBPyConnection, path: str, year: int) -> int:
+    """Vérifie l'absence de doublons sur la colonne de chainage de l'année donnée."""
+    col = col_chainage(year)
+
+    query = f"""
+        SELECT COUNT(*) AS nb_doublons
+        FROM (
+            SELECT {col}
+            FROM '{path}'
+            WHERE {col} IS NOT NULL
+            GROUP BY {col}
+            HAVING COUNT(*) > 1
+        )
+    """
+    nb_doublons = con.sql(query).fetchone()[0]
+
+    if nb_doublons > 0:
+        logging.error(
+            "Année %s : %s doublon(s) détecté(s) sur %s", year, nb_doublons, col
+        )
+        debug_query = f"""
+            SELECT {col}, COUNT(*) AS nb
+            FROM '{path}'
+            WHERE {col} IS NOT NULL
+            GROUP BY {col}
+            HAVING COUNT(*) > 1
+            LIMIT 10
+        """
+        df_debug = con.sql(debug_query).df()
+        logging.error(
+            "Exemples de doublons (%s) :\n%s", col, df_debug.to_string(index=False)
+        )
+    else:
+        logging.info("Année %s : OK, aucun doublon sur %s", year, col)
+
+    return nb_doublons
+```
+
+:::
+
+::::
+
+::: notes
+Deux niveaux. Le recettage systématique vérifie chaque évolution de la chaîne avant livraison. Les tests de validation portent sur les données elles-mêmes : unicité des identifiants, plage des valeurs, présence dans les ontologies attendues, cohérence des variables avec le produit. Ils sont encore peu présents dans la base : on découvre généralement les incohérences trop tard, en fin de chaîne, quand on passe de l'unitaire au système intégré.
+:::
+
+## Observer : journaliser chaque étape {#dataops-observabilite .dataops-slide}
+
+[← Quatre pratiques](#dataops){.dataops-back}
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+::: {.do-card .dc-obs}
+[Du *logging* partout]{.do-card-title}
+
+Dans toute la chaîne métier : `logger` en R, `logging` en Python.
+:::
+
+::: {.do-card .dc-obs}
+[Ce qu'on y gagne]{.do-card-title}
+
+- savoir où et pourquoi une étape a échoué
+- tracer l'effet de chaque correction, avant et après
+- régler le niveau de détail : `info` en routine, `debug` pour enquêter
+:::
+
+:::
+
+::: {.column width="58%"}
+
+[Exemple : tracer les changements de grade d'un correctif]{.do-example}
+
+```r
+"Changements de fp_grade_3112 (avant -> après):" |>
+    log_info()
+
+  DBI::dbGetQuery(
+    con,
+    "SELECT _avant.fp_grade_3112 AS avant, fp_grade_3112 AS apres, count(*) AS n
+     FROM post_infirmiers
+     WHERE fp_grade_3112 IS DISTINCT FROM _avant.fp_grade_3112
+     GROUP BY ALL
+     ORDER BY n DESC"
+  ) |>
+    log_debug()
+```
+
+:::
+
+::::
+
+::: notes
+On utilise le logging partout dans la chaîne métier : le package logger en R, le module logging en Python. Dans l'exemple, un correctif sur les grades des infirmiers écrit dans le journal le nombre de lignes passées de chaque grade à chaque autre.
+:::
+
+## Versionner : le code et les données {#dataops-versionnage .dataops-slide}
+
+[← Quatre pratiques](#dataops){.dataops-back}
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+::: {.do-card .dc-ver}
+[Une version = un jalon]{.do-card-title}
+
+Chaque jalon associe une version du code (un *tag* Git) et une version des données.
+:::
+
+::: {.do-card .dc-ver}
+[Pour le groupe de travail]{.do-card-title}
+
+On sait sur quelle version du code et des données s'appuie chaque expertise.
+:::
+
+:::
+
+::: {.column width="58%"}
+
+[Exemple : les *release notes* de la base SIASP]{.do-example}
+
+![](img/dataops/release-notes-siasp.png){.do-screenshot alt="Release notes de la base SIASP : date, version, résumé et liens vers les résultats de chaque version"}
+
+:::
+
+::::
+
+::: notes
+Les différents jalons sont gérés par un versionnage associé du code, avec des tags, et des données. Les release notes en gardent la trace : chaque version a sa date, son résumé et ses résultats. Le groupe de travail sait ainsi sur quelle version s'appuie chacune de ses expertises.
+:::
+
+## Documenter : les métadonnées au cœur {#dataops-documentation .dataops-slide}
+
+[← Quatre pratiques](#dataops){.dataops-back}
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+::: {.do-card .dc-doc}
+[Une seule source : les métadonnées]{.do-card-title}
+
+Elles décrivent chaque variable et servent à tout le reste.
+:::
+
+::: {.do-card .dc-doc}
+[Ce qu'elles pilotent]{.do-card-title}
+
+- les variables diffusées
+- les formats
+- la documentation, générée automatiquement
+:::
+
+:::
+
+::: {.column width="58%"}
+
+[Exemple : la documentation technique de SIASP]{.do-example}
+
+![](img/dataops/documentation-siasp.png){.do-screenshot alt="Documentation technique de SIASP : dictionnaire des variables, guide utilisateur, release notes et outil de recherche"}
+
+:::
+
+::::
+
+::: notes
+Les métadonnées sont au cœur du processus. Elles servent à gérer les variables diffusées, les formats, et la documentation est générée automatiquement à partir d'elles : dictionnaire des variables, guide utilisateur, outil de recherche.
+:::
