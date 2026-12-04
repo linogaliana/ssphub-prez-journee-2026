@@ -1,6 +1,6 @@
 # Une base, trois usages {background-color="#3b4f7d"}
 
-## Quiz 1 · Combien de fonctionnaires fin 2024 ?
+## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.quiz-slide background-color="#060b3a"}
 
 ::: {.quiz-source}
 Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024 », 10 février 2026.
@@ -8,15 +8,15 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 
 ::: {.quiz-options}
 
-::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+::: {.quiz-option}
 [A]{.quiz-letter} 5,9 millions
 :::
 
-::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+::: {.quiz-option}
 [B]{.quiz-letter} 4,1 millions
 :::
 
-::: {.quiz-option .fragment .quiz-good data-fragment-index="1"}
+::: {.quiz-option data-correct="true"}
 [C]{.quiz-letter} 3,7 millions
 :::
 
@@ -26,7 +26,14 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 
 :::
 
-::: {.quiz-answer .fragment data-fragment-index="2"}
+```{=html}
+<div class="quiz-feedback" aria-live="polite">
+  <img class="quiz-feedback-good" src="img/quiz/dumbledore.png" alt="Dumbledore : 100 points pour le SSPHub">
+  <img class="quiz-feedback-bad" src="img/quiz/rogue.png" alt="Rogue : on n'a pas lu les publications ?">
+</div>
+```
+
+::: {.quiz-answer .fragment}
 **5,9 millions d'agents publics** (5 876 700 fin 2024, y c. contrats aidés), mais tous ne sont pas fonctionnaires.
 
 Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
@@ -83,25 +90,27 @@ Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
 - Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
 :::
 
-## Quiz 3 · Contractuels : quelle part en 2033 ?
+## Quiz 3 · Contractuels : quelle part en 2033 ? {.quiz-slide background-color="#060b3a"}
 
 ::: {.quiz-source}
 Source : Cour des comptes, rapport public thématique « La montée en puissance des agents contractuels : une fonction publique en mutation (2019-2024) », juin 2026.
 :::
 
+::: {.quiz-question}
 Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
+:::
 
 ::: {.quiz-options}
 
-::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+::: {.quiz-option}
 [A]{.quiz-letter} 20 %
 :::
 
-::: {.quiz-option .fragment .quiz-trap data-fragment-index="1"}
+::: {.quiz-option}
 [B]{.quiz-letter} 24 %
 :::
 
-::: {.quiz-option .fragment .quiz-good data-fragment-index="1"}
+::: {.quiz-option data-correct="true"}
 [C]{.quiz-letter} au moins un tiers
 :::
 
@@ -111,7 +120,14 @@ Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
 
 :::
 
-::: {.quiz-answer .fragment data-fragment-index="2"}
+```{=html}
+<div class="quiz-feedback" aria-live="polite">
+  <img class="quiz-feedback-good" src="img/quiz/dumbledore.png" alt="Dumbledore : 100 points pour le SSPHub">
+  <img class="quiz-feedback-bad" src="img/quiz/rogue.png" alt="Rogue : on n'a pas lu les publications ?">
+</div>
+```
+
+::: {.quiz-answer .fragment}
 24 % de contractuels en 2024 (17 % fin 2011). Entre 2011 et 2022, +36,6 % de contractuels quand le nombre de fonctionnaires baissait de 0,6 %.
 
 La projection de la Cour de 2020 (20 %) est déjà dépassée.
