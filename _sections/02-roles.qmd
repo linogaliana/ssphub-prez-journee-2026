@@ -32,6 +32,12 @@
 :::
 
 ::: {.ticket-story}
+**En tant que** [software engineer]{.ticket-role},<br>
+**je veux** structurer, tester et versionner le code de la chaîne<br>
+**afin de** pouvoir le relire, le maintenir et le faire évoluer à plusieurs.
+:::
+
+::: {.ticket-story}
 **En tant que** [data engineer]{.ticket-role},<br>
 **je veux** fiabiliser la chaîne de traitement<br>
 **afin de** produire des données reproductibles, contrôlables et évolutives.
@@ -73,7 +79,7 @@ Assigné à : chargé de production · Priorité : [Haute]{.ticket-prio} · Stor
 :::
 
 ::: notes
-Quatre rôles, une même base. Le chargé de production les porte tous à la fois : on fait défiler les stories pour les présenter. Le data engineer est le dernier, c'est celui qu'on va zoomer.
+Cinq rôles, une même base. Le chargé de production les porte tous à la fois : on fait défiler les stories pour les présenter. Le data engineer est le dernier, c'est celui qu'on va zoomer.
 :::
 
 ## Zoom sur la casquette data engineer
