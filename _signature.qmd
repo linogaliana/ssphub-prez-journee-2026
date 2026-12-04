@@ -1,13 +1,5 @@
-## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
+## Merci ! {.unnumbered}
 
-:::: {.columns .coordonneesFinales}
+Lino Galiana · <siasp@insee.fr>
 
-::: {.column .coordonnees width=50%}
-- Lino GALIANA, Aliette CHEPTITSKI 
-- <siasp@insee.fr>
-:::
-
-::: {.column .droite width=40%}
-:::
-
-::::
+Pour aller plus loin : [ensae-reproductibilite.github.io](https://ensae-reproductibilite.github.io/website/) · [ssphub.fr](https://ssphub.fr)

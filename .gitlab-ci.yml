@@ -15,7 +15,7 @@ pages:
     - dpkg -i /tmp/quarto.deb
     - quarto --version
   script:
-    - quarto render --to insee-clair-revealjs
+    - quarto render
     - mv _output public
   artifacts:
     paths:

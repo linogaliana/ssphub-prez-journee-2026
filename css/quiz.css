@@ -1,0 +1,108 @@
+/* Quiz d'ouverture (SIASP) : sources, options en grille, réponses, usages */
+
+.quiz-source {
+  font-size: 0.55em;
+  font-style: italic;
+  color: #646363;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+/* Options de quiz en grille 2 x 2 */
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.quiz-option {
+  background: #fff;
+  border: 3px solid #bebebe;
+  border-radius: 14px;
+  padding: 25px 35px;
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  text-align: left;
+}
+
+/* Pandoc enveloppe le contenu d'une option dans un paragraphe : on le rend flex */
+.quiz-option > p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.quiz-letter {
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  border-radius: 50%;
+  background: #3b4f7d;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fragments de quiz : visibles avant activation, mis en évidence au clic */
+.reveal .slides section .fragment.quiz-good,
+.reveal .slides section .fragment.quiz-trap { opacity: 1; visibility: inherit; transition: all .4s ease; }
+.reveal .slides section .fragment.quiz-good.visible { border-color: #00a08a; background: #e6f4f2; transform: scale(1.04); }
+.reveal .slides section .fragment.quiz-trap.visible { opacity: .45; }
+
+/* Encadré de réponse */
+.quiz-answer {
+  border-left: 12px solid #7fe3d3;
+  background: #eefaf7;
+  border-radius: 10px;
+  padding: 25px 35px;
+  margin-top: 35px;
+  font-size: 0.7em;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Trois exigences : cartes par usage */
+.usages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.usage {
+  background: #fff;
+  border-top: 10px solid #3b4f7d;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 35px;
+  font-size: 0.75em;
+  text-align: left;
+}
+
+.usage > p:first-child {
+  font-size: 2em;
+  color: #3b4f7d;
+  margin: 0 0 10px 0;
+}
+
+.usages-banner {
+  text-align: center;
+  margin-top: 50px;
+  background: #3b4f7d;
+  color: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+/* Quiz 2 : réponse sur une ligne pour tenir sous le graphique */
+.quiz-answer.quiz-answer-compact { margin-top: 15px; padding: 15px 30px; font-size: 0.6em; }

@@ -1,0 +1,64 @@
+/*-- scss:defaults --*/
+
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+$ssphub-font: 'Source Sans 3', sans-serif;
+$font-family-sans-serif: $ssphub-font !default;
+$presentation-font-family: $ssphub-font !default;
+$presentation-heading-font-family: $ssphub-font !default;
+$presentation-heading-font-weight: bold !default;
+
+// Colors
+$ssphub-blue: #3b4f7d;
+$ssphub-blue-light: #6886bb;
+$ssphub-turquoise: #00a08a;
+$ssphub-orange: #ec6842;
+$ssphub-text: #373a3c;
+$body-bg: #ffffff !default;
+$body-color: $ssphub-text !default;
+$presentation-heading-color: $ssphub-blue !default;
+$presentation-heading-text-shadow: none !default;
+$presentation-h1-text-shadow: none !default;
+$link-color: $ssphub-blue-light !default;
+$light-bg-text-color: $ssphub-text !default;
+$light-bg-link-color: $ssphub-blue-light !default;
+$light-bg-code-color: $ssphub-orange !default;
+$dark-bg-text-color: #ffffff !default;
+$dark-bg-link-color: $ssphub-turquoise !default;
+$dark-bg-code-color: $ssphub-turquoise !default;
+
+/*-- scss:rules --*/
+.orange {
+    color: #ec6842;
+}
+.blue2 {
+    color: #6886bb;
+}
+.turquoise {
+    color: #00a08a;
+}
+
+.reveal h2 {
+    border-bottom: 6px solid #00a08a;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+#title-slide .title {
+    color: #3b4f7d;
+}
+#title-slide .subtitle {
+    color: #6886bb;
+}
+.quarto-title-author-name {
+    color: #ec6842;
+    font-weight: bold;
+}
+
+.reveal .footer {
+    color: #646363;
+    font-size: 0.6em;
+}
+.reveal .slide-number {
+    color: #6886bb;
+}

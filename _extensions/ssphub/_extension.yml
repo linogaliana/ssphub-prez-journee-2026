@@ -1,0 +1,13 @@
+title: SSPHub Presentation
+author: "adapté du thème Onyxia de Romain Lesur (MIT)"
+version: 1.0.0
+contributes:
+  formats:
+    revealjs:
+      theme: [default, ssphub.scss]
+      css: [logo.css]
+      header-includes: |
+        <link rel="icon" type="image/svg+xml" href="logo-insee.svg">
+      email-obfuscation: javascript
+      format-resources:
+        - logo-insee.svg

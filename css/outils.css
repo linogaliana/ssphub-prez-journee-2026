@@ -1,0 +1,114 @@
+/* Styles des sections « outils » et « conclusion » (_sections/04-outils.qmd, 05-conclusion.qmd).
+   Les diapositives de la section outils portent la classe .outils sur leur titre. */
+
+/****************Cartes d'outils (section 04)*********************/
+
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 1em;
+}
+
+.tool-card {
+  background: #ffffff;
+  border-top: 8px solid #00a08a;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  padding: 25px;
+  font-size: 0.65em;
+  color: #373a3c;
+  text-align: left;
+}
+
+.tool-card i {
+  font-size: 1.8em;
+  color: #00a08a;
+}
+
+/****************Tableau avant / après (section 04)*********************/
+
+.avant-apres {
+  font-size: 0.65em;
+  color: #373a3c;
+}
+
+.avant-apres table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.avant-apres thead th {
+  background: #3b4f7d;
+  color: #ffffff;
+  text-align: left;
+  padding: 0.6em 0.9em;
+}
+
+.avant-apres tbody td {
+  padding: 0.5em 0.9em;
+  border-bottom: 1px solid #bebebe;
+  text-align: left;
+  vertical-align: top;
+}
+
+.avant-apres tbody td:first-child {
+  color: #646363;
+}
+
+.avant-apres tbody td:last-child {
+  color: #373a3c;
+  font-weight: bold;
+}
+
+/****************Takeaways (conclusion)*********************/
+
+.takeaways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 1em;
+}
+
+.takeaway {
+  background: #ffffff;
+  border-top: 8px solid #6886bb;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  padding: 30px;
+  font-size: 0.75em;
+  color: #373a3c;
+  text-align: left;
+}
+
+.takeaway-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #3b4f7d;
+  color: #ffffff;
+  font-size: 2.4em;
+  font-weight: bold;
+}
+
+/****************Code des diapositives outils*********************/
+
+.reveal section.outils pre code {
+  font-size: 0.55em;
+  line-height: 1.35;
+}
+
+/****************Figures des diapositives outils*********************/
+
+.reveal section.outils figcaption {
+  font-size: 0.45em;
+  color: #646363;
+}
+
+.reveal section.outils img {
+  max-height: 700px;
+}

@@ -1,0 +1,279 @@
+# Les outils : une pile légère {background-color="#3b4f7d"}
+
+## Le stockage croît plus vite que le calcul {.outils}
+
+- Années 2010 : les infrastructures Hadoop [**co-localisent**]{.orange} stockage et calcul
+- J. Tigani, [*Big Data is dead*](https://motherduck.com/blog/big-data-is-dead/) : besoins de [***storage***]{.blue2} ≫ besoins de [***compute***]{.blue2}
+- Pour SIASP : des [**millions de lignes**]{.orange} de postes chaque année, mais des traitements qui [**tiennent sur une machine**]{.blue2}
+
+![Source : J. Tigani, [motherduck.com](https://motherduck.com/blog/big-data-is-dead/)](img/ensae/tigani-compute-storage.png){height="420" fig-align="center" .fragment}
+
+::: notes
+- Le constat de Tigani : le stockage grossit plus vite que le besoin de calcul.
+- Les architectures Hadoop liaient les deux ; le cloud permet de les séparer.
+- Pour SIASP, le volume de données est réel mais les traitements restent à l'échelle d'une machine.
+:::
+
+## Découpler stockage et calcul {.outils}
+
+- [**Stockage objet**]{.orange} (S3, MinIO) pour la persistance
+- [**Conteneurs**]{.orange} éphémères pour le calcul
+- Un [**dépôt Git**]{.orange} pour le code et la configuration
+
+Résultat : [**couplage faible**]{.blue2}, le principe vu plus haut
+
+![Source : cours ENSAE *Mise en production des projets de data science*](img/ensae/environment_cloud.png){height="330" fig-align="center" .fragment}
+
+::: notes
+- Chaque brique peut être remplacée ou redimensionnée sans toucher aux autres.
+- Les données survivent aux conteneurs : on peut détruire et recréer le calcul sans perte.
+- C'est le principe de couplage faible vu dans les principes d'architecture.
+:::
+
+## Une architecture cloud, des clients légers {.outils}
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+```{mermaid}
+flowchart LR
+  S3["Stockage objet S3<br/>fichiers Parquet"] --> DB["DuckDB<br/>moteur SQL embarqué"]
+  CL["Client léger R ou Python<br/>conteneur datalab"] --> DB
+  GIT["Dépôt Git<br/>règles SQL + orchestrateur"] --> CL
+```
+
+:::
+
+::: {.column width="40%"}
+
+* Le **stockage est séparé du calcul**
+* Pas de **serveur de base de données** à administrer
+* Un **environnement reproductible** (conteneur + Git)
+
+:::
+
+::::
+
+::: notes
+- Le stockage objet S3 contient les fichiers Parquet : sources et sorties de chaque étape.
+- DuckDB tourne dans le client, sans serveur à part : on peut changer de client sans migrer les données.
+- Le dépôt Git fournit les règles et l'orchestrateur ; le conteneur fournit toujours le même environnement.
+:::
+
+## Parquet : un format pensé pour l'analyse {.outils}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+* [**Orienté colonne**]{.orange} : on ne lit que les colonnes utiles
+* [**Compressé**]{.orange} : jusqu'à 87 % d'espace en moins qu'un CSV
+* [**Typé et auto-documenté**]{.orange} : schéma et métadonnées dans le fichier
+* [**Partitionnable**]{.orange} : par millésime, par versant
+
+:::
+
+::: {.column width="50%"}
+
+![Source : cours ENSAE](img/ensae/columnar-storage.png){width="100%" fig-align="center"}
+
+![Source : cours ENSAE](img/ensae/parquet-partition.png){height="300" fig-align="center" .fragment}
+
+:::
+
+::::
+
+::: notes
+- Un format colonne évite de lire les colonnes inutiles à une requête.
+- Le gain de compression (87 % selon le cours ENSAE) réduit l'espace disque et les transferts.
+- Le partitionnement par millésime ou par versant accélère les lectures ciblées.
+:::
+
+## Pourquoi DuckDB ? {.outils}
+
+::: {.tool-cards}
+
+::: {.tool-card}
+{{< fa bolt >}}
+
+**Analytique et colonnaire**
+
+Rapide sur des millions de lignes, sur une seule machine
+:::
+
+::: {.tool-card}
+{{< fa plug >}}
+
+**Embarqué**
+
+Une bibliothèque, pas un serveur : `install.packages("duckdb")` / `pip install duckdb`
+:::
+
+::: {.tool-card}
+{{< fa file >}}
+
+**Parquet natif**
+
+Lit directement les fichiers sur S3
+:::
+
+::: {.tool-card}
+{{< fa code >}}
+
+**SQL standard**
+
+Lisible par le métier, portable
+:::
+
+:::
+
+```sql
+SELECT versant, statut, count(*) AS effectif
+FROM read_parquet('s3://bucket/siasp/postes_2024/*.parquet')
+GROUP BY versant, statut
+ORDER BY versant, effectif DESC;
+```
+
+::: notes
+- DuckDB est un moteur analytique embarqué : rapide en colonnaire, sans administration.
+- Il lit les Parquet sur S3 directement, en lecture seule : l'exemple ne fait qu'un SELECT.
+- Le SQL reste lisible par les métiers et portable d'un outil à l'autre.
+:::
+
+## DuckDB, un connecteur universel {.outils}
+
+![Source : cours ENSAE, d'après MotherDuck](img/ensae/duckdb-intero.png){height="650" fig-align="center"}
+
+Fichiers locaux ou distants, stockage objet, bases SQL, formats de tables ouverts : une seule syntaxe SQL.
+
+::: notes
+- DuckDB joue le rôle de connecteur entre les sources de données sans les déplacer.
+- Le même SQL lit un fichier local, un Parquet sur S3 ou une base distante.
+:::
+
+## Les règles en SQL, l'orchestration en R ou Python {.outils}
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+```
+models/
+├── 10_import_postes.sql
+├── 20_statut.sql
+├── 30_eqtp.sql
+└── 40_salaires_constants.sql
+tests/
+└── 30_eqtp.sql
+run.R
+```
+
+* Une **étape** = un fichier SQL versionné
+* L'ordre d'exécution = l'ordre écrit (préfixes numérotés)
+* Chaque étape **matérialise une table** et a ses tests
+
+:::
+
+::: {.column width="55%"}
+
+::: {.panel-tabset}
+
+### SQL
+
+`models/30_eqtp.sql`
+
+```sql
+CREATE OR REPLACE TABLE postes_eqtp AS
+SELECT id_poste, versant, statut,
+       nb_heures / duree_legale AS eqtp
+FROM postes_statut
+WHERE statut <> 'militaire';
+```
+
+### R
+
+```r
+con <- DBI::dbConnect(duckdb::duckdb())
+fichiers <- sort(list.files("models", pattern = "\\.sql$", full.names = TRUE))
+for (f in fichiers) {
+  message("▶ ", basename(f))
+  DBI::dbExecute(con, paste(readLines(f), collapse = "\n"))
+  test <- file.path("tests", basename(f))
+  if (file.exists(test)) {
+    res <- DBI::dbGetQuery(con, paste(readLines(test), collapse = "\n"))
+    stopifnot(nrow(res) == 0)
+  }
+}
+```
+
+### Python
+
+```python
+import duckdb, pathlib
+
+con = duckdb.connect()
+for f in sorted(pathlib.Path("models").glob("*.sql")):
+    print("▶", f.name)
+    con.execute(f.read_text())
+    test = pathlib.Path("tests") / f.name
+    if test.exists():
+        assert len(con.sql(test.read_text()).fetchall()) == 0
+```
+
+:::
+
+:::
+
+::::
+
+::: notes
+- Un test est une requête qui renvoie les lignes fautives : s'il en renvoie, la chaîne s'arrête.
+- L'orchestrateur est une petite boucle, en R ou en Python : pas de dépendance lourde, un script lisible.
+- Un outil comme dbt existe ; on garde ici un orchestrateur maison minimal, qu'on maîtrise.
+:::
+
+## Un environnement reproductible {.outils}
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+![*It works on my machine* — source : cours ENSAE](img/ensae/IWOMM.jpg){width="90%" fig-align="center"}
+
+:::
+
+::: {.column width="55%"}
+
+* Le même [**conteneur**]{.orange} pour tous : versions de R, Python, DuckDB figées
+* Les [**dépendances déclarées**]{.orange} : `renv.lock`, `requirements.txt` / `uv.lock`
+* La chaîne relancée de bout en bout par l'[**intégration continue**]{.orange} à chaque modification
+
+:::
+
+::::
+
+::: notes
+- Un environnement figé rend les échecs reproductibles, donc diagnostiquables : on rejoue la chaîne au lieu de deviner.
+- Lien avec « prévoir l'échec » : la robustesse vient de la reproductibilité autant que des tests.
+:::
+
+## Ce que ça change {.outils}
+
+::: {.avant-apres}
+
+| Avant | Avec la pile légère |
+|:--|:--|
+| Règles dans une surcouche spécifique et une IHM | Règles en SQL standard, versionnées sous Git |
+| Ordre d'exécution choisi par le moteur | Ordre d'exécution = ordre d'écriture |
+| Incohérences découvertes en fin de phase | Tests à chaque étape, arrêt immédiat |
+| Versions de bases difficiles à comparer | Diff entre versions en une requête SQL (`EXCEPT`) |
+| Transferts manuels entre outils | Une chaîne relançable de bout en bout |
+
+:::
+
+::: notes
+- Ces changements répondent directement aux constats : règles opaques, ordre flou, incohérences tardives.
+- Limites à assumer : DuckDB tient sur un seul noeud ; pour les volumes de SIASP, un gros conteneur suffit.
+- La pile impose de la discipline : écrire les tests et documenter chaque étape, sinon le gain disparaît.
+:::

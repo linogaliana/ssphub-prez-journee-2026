@@ -1,0 +1,313 @@
+/* ---------- Data engineering : styles des sections 02 et 03 ---------- */
+
+/* Palette : #3b4f7d (bleu foncé), #6886bb (bleu), #00a08a (teal), #ec6842 (ambre), #7fe3d3 (jaune), #373a3c (texte), #646363 / #bebebe (gris) */
+
+/* ---------- Casquette data engineer : énoncé + flux ---------- */
+.de-statement {
+  max-width: 1300px;
+  margin: 60px auto 0 auto;
+  font-size: 1.1em;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #3b4f7d;
+  text-align: center;
+}
+.de-statement strong { color: #00a08a; }
+
+.de-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 90px;
+  margin-top: 70px;
+}
+.de-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 480px;
+  background: #fff;
+  border-top: 8px solid var(--st-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 40px 40px;
+  font-size: 0.75em;
+  line-height: 1.45;
+  color: #373a3c;
+  text-align: left;
+}
+.de-step p { margin: 0; }
+.de-step-sources  { --st-color: #6886bb; }
+.de-step-pipeline { --st-color: #3b4f7d; }
+.de-step-usages   { --st-color: #00a08a; }
+.de-step-title {
+  display: block;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--st-color);
+  margin-bottom: 16px;
+}
+/* flèche entre deux étapes */
+.de-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -58px;
+  transform: translateY(-50%);
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-left: 26px solid #bebebe;
+}
+
+/* ---------- Citation de la définition ---------- */
+.de-quote {
+  max-width: 85%;
+  margin: 50px auto 0 auto;
+  background: #fff;
+  border-left: 12px solid #6886bb;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 40px 60px;
+  font-size: 0.8em;
+  line-height: 1.45;
+  color: #373a3c;
+  text-align: left;
+}
+.de-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-style: italic;
+}
+.de-quote blockquote p { margin: 0; }
+.de-cite {
+  margin-top: 20px;
+  font-size: 0.6em;
+  color: #646363;
+  font-style: normal;
+}
+
+/* Clé de lecture en français */
+.de-key { margin: 45px auto 0 auto; max-width: 85%; }
+.de-key ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.de-key li {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-top: 8px solid #ec6842;
+  padding: 30px 32px;
+  font-size: 0.7em;
+  line-height: 1.45;
+  color: #373a3c;
+  text-align: left;
+}
+.de-key strong {
+  display: block;
+  color: #3b4f7d;
+  font-size: 1.15em;
+  background: linear-gradient(transparent 62%, #7fe3d3 62%);
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+/* ---------- Cycle de vie : 5 étapes sur une ligne ---------- */
+.lifecycle {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 50px;
+}
+.lc-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: #fff;
+  border-top: 8px solid var(--lc-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 34px 22px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lc-stage p { margin: 0; }
+.lc-generation     { --lc-color: #3b4f7d; }
+.lc-ingestion      { --lc-color: #6886bb; }
+.lc-stockage       { --lc-color: #00a08a; }
+.lc-transformation { --lc-color: #ec6842; }
+.lc-serving        { --lc-color: #646363; }
+.lc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--lc-color);
+  color: #fff;
+  font-size: 1.2em;
+}
+.lc-title {
+  display: block;
+  margin-top: 22px;
+  font-size: 0.7em;
+  font-weight: bold;
+  color: var(--lc-color);
+}
+.lc-en {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.5em;
+  font-style: italic;
+  color: #646363;
+}
+.lc-stage > p:last-child {
+  margin-top: 16px;
+  font-size: 0.55em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+/* flèche entre deux étapes */
+.lc-stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -29px;
+  transform: translateY(-50%);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 18px solid #bebebe;
+}
+
+/* Courants sous-jacents */
+.undercurrents {
+  margin-top: 60px;
+  background: color-mix(in srgb, #3b4f7d 6%, white);
+  border-radius: 12px;
+  padding: 30px 40px;
+  text-align: left;
+}
+.uc-title {
+  display: block;
+  font-size: 0.55em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #646363;
+  margin-bottom: 18px;
+}
+.uc-list { display: flex; flex-wrap: wrap; gap: 14px; }
+.uc-list p { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.uc-pill {
+  font-size: 0.6em;
+  font-weight: bold;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b4f7d;
+  border: 2px solid #3b4f7d;
+}
+
+/* ---------- Principes d'architecture : grille de cartes ---------- */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 40px;
+  margin-top: 45px;
+}
+.principle {
+  background: #fff;
+  border-top: 8px solid #3b4f7d;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 30px 36px;
+  text-align: left;
+}
+.principle > div { margin: 0; }
+.pr-en {
+  font-size: 0.5em;
+  font-style: italic;
+  color: #646363;
+}
+.pr-fr {
+  margin: 6px 0 12px 0;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #3b4f7d;
+}
+.pr-desc {
+  font-size: 0.62em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+.pr-siasp {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed #bebebe;
+  font-size: 0.58em;
+  line-height: 1.45;
+  color: #00a08a;
+}
+
+/* ---------- DataOps : trois colonnes ---------- */
+.dataops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 50px;
+}
+.dataops-col {
+  background: #fff;
+  border-top: 8px solid var(--dc-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 40px 40px;
+  text-align: left;
+}
+.dataops-col > p { margin: 0; }
+.dc-tests { --dc-color: #00a08a; }
+.dc-obs   { --dc-color: #6886bb; }
+.dc-ver   { --dc-color: #3b4f7d; }
+.dc-icon {
+  display: block;
+  font-size: 2.2em;
+  color: var(--dc-color);
+}
+.dc-title {
+  display: block;
+  margin: 18px 0 14px 0;
+  font-size: 0.95em;
+  font-weight: bold;
+  color: var(--dc-color);
+}
+.dataops-col > p:last-child {
+  font-size: 0.7em;
+  line-height: 1.5;
+  color: #373a3c;
+}
+
+/* Conclusion DataOps */
+.de-takeaway {
+  width: fit-content;
+  max-width: 85%;
+  margin: 55px auto 0 auto;
+  padding: 24px 40px;
+  background: #fff;
+  border-left: 12px solid #ec6842;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #3b4f7d;
+  text-align: left;
+}
+.de-takeaway p { margin: 0; }
