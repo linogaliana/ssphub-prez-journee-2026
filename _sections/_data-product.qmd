@@ -11,25 +11,25 @@
 ::: {.pd-term .pd-t1 .fragment}
 **Faire vivre**
 
-Concilier évolution en continu des sources, des outils, des besoins...
+Faire évoluer la chaîne en continu avec ses sources, ses outils et les besoins.
 :::
 
 ::: {.pd-term .pd-t2 .fragment}
 **Une application**
 
-La mise à disposition : quel type d'output, quel format (publication stat, données mises à dispo, dataviz, etc.) ?
+Choisir le type et le format de mise à disposition : publication, données, dataviz.
 :::
 
 ::: {.pd-term .pd-t3 .fragment}
 **Dans l'espace**
 
-Recueillir les retours, anticiper les besoins et les problèmes quand on ne rencontre qu'une partie de ses utilisateurs.
+Recueillir les retours et anticiper les besoins des utilisateurs qu'on ne rencontre pas.
 :::
 
 ::: {.pd-term .pd-t4 .fragment}
 **De ses utilisateurs**
 
-Des attentes différentes en précision, en calendrier, en niveau de détail.
+Concilier des attentes différentes : précision, calendrier, niveau de détail.
 :::
 
 ::::

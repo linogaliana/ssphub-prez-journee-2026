@@ -259,3 +259,46 @@
 .reveal .prod-def-slide .pd-fair > p:nth-child(3) strong { color: #ec6842; }
 .reveal .prod-def-slide .pd-fair > p:nth-child(4) strong { color: #8a5a00; }
 .reveal .prod-def-slide .pd-fair strong { font-size: 1.25em; }
+
+/* Survol : un terme de la citation et sa carte grossissent ensemble */
+.reveal .prod-def-slide .pd-quote .pd-t1,
+.reveal .prod-def-slide .pd-quote .pd-t2,
+.reveal .prod-def-slide .pd-quote .pd-t3,
+.reveal .prod-def-slide .pd-quote .pd-t4 {
+  display: inline-block;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+.reveal .prod-def-slide .pd-term {
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.reveal .prod-def-slide .pd-term:hover,
+.reveal .prod-def-slide:has(.pd-quote .pd-t1:hover) .pd-term.pd-t1,
+.reveal .prod-def-slide:has(.pd-quote .pd-t2:hover) .pd-term.pd-t2,
+.reveal .prod-def-slide:has(.pd-quote .pd-t3:hover) .pd-term.pd-t3,
+.reveal .prod-def-slide:has(.pd-quote .pd-t4:hover) .pd-term.pd-t4 {
+  transform: scale(1.08);
+  box-shadow: 0 18px 40px rgba(20, 30, 80, 0.18);
+  position: relative;
+  z-index: 2;
+}
+.reveal .prod-def-slide .pd-quote .pd-t1:hover,
+.reveal .prod-def-slide .pd-quote .pd-t2:hover,
+.reveal .prod-def-slide .pd-quote .pd-t3:hover,
+.reveal .prod-def-slide .pd-quote .pd-t4:hover,
+.reveal .prod-def-slide:has(.pd-term.pd-t1:hover) .pd-quote .pd-t1,
+.reveal .prod-def-slide:has(.pd-term.pd-t2:hover) .pd-quote .pd-t2,
+.reveal .prod-def-slide:has(.pd-term.pd-t3:hover) .pd-quote .pd-t3,
+.reveal .prod-def-slide:has(.pd-term.pd-t4:hover) .pd-quote .pd-t4 {
+  transform: scale(1.12);
+}
+
+/* Survol des pastilles FAIR */
+.reveal .prod-def-slide .pd-fair-item {
+  cursor: default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.reveal .prod-def-slide .pd-fair-item:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 20px rgba(20, 30, 80, 0.15);
+}
