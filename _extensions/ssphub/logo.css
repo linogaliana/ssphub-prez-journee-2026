@@ -5,6 +5,6 @@ body:after {
     left: 24px;
     width: 70px;
     height: 70px;
-    background: url(logo.png) no-repeat center / contain;
+    background: url(logo-insee.svg) no-repeat center / contain;
     pointer-events: none;
 }
