@@ -36,10 +36,25 @@ Des attentes différentes en précision, en calendrier, en niveau de détail.
 
 ::::
 
-::: {.pd-dataproduct .fragment}
-**Data product** · Reis & Housley, *Fundamentals of Data Engineering* (2022) : le data engineer sert des données à des utilisateurs en aval. Traiter un jeu de données comme un produit, c'est lui donner des utilisateurs identifiés, un contrat, un responsable et un cycle de vie.
+:::: {.pd-dataproduct .fragment}
+
+::: {.pd-dp-text}
+**Data product** · un actif de données réutilisable et standardisé, conçu pour apporter de la valeur à ses utilisateurs et géré comme un produit : métadonnées, contrats de données, responsable identifié, évolution continue.
+
+[Wikipedia, *Data product* ; définition communautaire de Perrin et al. (2025)](https://en.wikipedia.org/wiki/Data_product){.pd-dp-source}
 :::
 
+::: {.pd-fair}
+[**F**indable]{.pd-fair-item}
+
+[**A**ccessible]{.pd-fair-item}
+
+[**I**nteroperable]{.pd-fair-item}
+
+[**R**eusable]{.pd-fair-item}
+:::
+
+::::
 
 ## Enjeux d'une chaîne de production {.data-product-slide}
 
