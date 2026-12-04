@@ -757,3 +757,81 @@
 .reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-4 .seg-value {
   font-size: 0.6em;
 }
+
+/* ------------------------------------------------------------------
+   Quiz 2 : étiquettes à glisser (FPE, FPT, FPH) sur le graphique SVG
+   ------------------------------------------------------------------ */
+
+.quiz-drag-svg {
+  touch-action: none;
+}
+
+.quiz-drag-svg .quiz-tag {
+  cursor: grab;
+  touch-action: none;
+}
+
+.quiz-tag.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+.quiz-tag:focus {
+  outline: none;
+}
+
+.quiz-tag:focus > rect {
+  stroke-width: 5;
+}
+
+.quiz-tag.is-correct > rect {
+  fill: #00a08a;
+  stroke: #00a08a;
+}
+
+.quiz-tag.is-correct > text {
+  fill: #ffffff;
+}
+
+.quiz-tag.is-wrong > rect {
+  fill: #c8102e;
+  stroke: #c8102e;
+}
+
+.quiz-tag.is-wrong > text {
+  fill: #ffffff;
+}
+
+/* Bouton « Vérifier » et message de résultat */
+.quiz-drag-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 10px;
+  font-size: 0.6em;
+}
+
+.quiz-drag-check {
+  background: #3b4f7d;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 36px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quiz-drag-check:hover {
+  background: #4a6196;
+}
+
+.quiz-drag-result.is-good {
+  color: #00a08a;
+  font-weight: bold;
+}
+
+.quiz-drag-result.is-bad {
+  color: #c8102e;
+  font-weight: bold;
+}

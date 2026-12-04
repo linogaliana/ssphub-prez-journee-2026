@@ -60,6 +60,13 @@ Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, 
 
 {{< include _sections/_quiz-salaires-svg.qmd >}}
 
+```{=html}
+<div class="quiz-drag-controls">
+  <button type="button" class="quiz-drag-check">Vérifier</button>
+  <span class="quiz-drag-result" aria-live="polite"></span>
+</div>
+```
+
 ::: {.quiz-source}
 Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
 :::
