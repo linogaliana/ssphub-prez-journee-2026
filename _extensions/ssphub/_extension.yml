@@ -7,7 +7,7 @@ contributes:
       theme: [default, ssphub.scss]
       css: [logo.css]
       header-includes: |
-        <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+        <link rel="icon" type="image/svg+xml" href="logo-insee.svg">
       email-obfuscation: javascript
       format-resources:
-        - logo.png
+        - logo-insee.svg
