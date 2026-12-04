@@ -50,5 +50,219 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  /* Quiz 2 : étiquettes FPE / FPT / FPH à glisser sur les zones du graphique SVG */
+  var dragSvgs = document.querySelectorAll('svg.quiz-drag-svg');
+
+  Array.prototype.forEach.call(dragSvgs, function (svg) {
+    var slide = svg.closest('section');
+    var zones = Array.prototype.slice.call(svg.querySelectorAll('.quiz-drop'));
+    var tags = Array.prototype.slice.call(svg.querySelectorAll('.quiz-tag'));
+    var checkBtn = slide ? slide.querySelector('.quiz-drag-check') : null;
+    var result = slide ? slide.querySelector('.quiz-drag-result') : null;
+    var homes = [];                         // position d'origine de chaque étiquette
+    var zoneTag = zones.map(function () { return null; }); // zone -> étiquette occupante
+    var tagZone = tags.map(function () { return null; });  // étiquette -> zone occupée
+    var drag = null;                        // glissement en cours
+
+    function parseTranslate(el) {
+      var m = /translate\(\s*(-?[\d.]+)[\s,]+(-?[\d.]+)\s*\)/.exec(el.getAttribute('transform') || '');
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 0, y: 0 };
+    }
+
+    function setPosition(el, x, y) {
+      el.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+    }
+
+    function rectOf(el) {
+      return {
+        x: parseFloat(el.getAttribute('x')),
+        y: parseFloat(el.getAttribute('y')),
+        w: parseFloat(el.getAttribute('width')),
+        h: parseFloat(el.getAttribute('height'))
+      };
+    }
+
+    function tagCentre(tag) {
+      var pos = parseTranslate(tag);
+      var r = tag.querySelector('rect');
+      return {
+        x: pos.x + parseFloat(r.getAttribute('width')) / 2,
+        y: pos.y + parseFloat(r.getAttribute('height')) / 2
+      };
+    }
+
+    // Zone qui contient le centre ; sinon zone dont le centre est le plus proche (90 unités max)
+    function findZone(c) {
+      var i, r, dx, dy, d;
+      for (i = 0; i < zones.length; i++) {
+        r = rectOf(zones[i]);
+        if (c.x >= r.x && c.x <= r.x + r.w && c.y >= r.y && c.y <= r.y + r.h) {
+          return i;
+        }
+      }
+      var best = null;
+      var bestDist = 90;
+      for (i = 0; i < zones.length; i++) {
+        r = rectOf(zones[i]);
+        dx = c.x - (r.x + r.w / 2);
+        dy = c.y - (r.y + r.h / 2);
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d <= bestDist) {
+          best = i;
+          bestDist = d;
+        }
+      }
+      return best;
+    }
+
+    function svgPoint(event) {
+      var pt = svg.createSVGPoint();
+      pt.x = event.clientX;
+      pt.y = event.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    // Libère la zone occupée par l'étiquette (si elle en occupe une)
+    function release(tag) {
+      var i = tags.indexOf(tag);
+      if (tagZone[i] !== null) {
+        if (zoneTag[tagZone[i]] === tag) {
+          zoneTag[tagZone[i]] = null;
+        }
+        tagZone[i] = null;
+      }
+    }
+
+    function sendHome(tag) {
+      release(tag);
+      var h = homes[tags.indexOf(tag)];
+      setPosition(tag, h.x, h.y);
+    }
+
+    // z = index de zone, ou null pour renvoyer l'étiquette à sa place d'origine
+    function placeTag(tag, z) {
+      if (z === null) {
+        sendHome(tag);
+        return;
+      }
+      release(tag);
+      var other = zoneTag[z];
+      if (other !== null && other !== tag) {
+        sendHome(other);
+      }
+      var r = rectOf(zones[z]);
+      setPosition(tag, r.x, r.y);
+      zoneTag[z] = tag;
+      tagZone[tags.indexOf(tag)] = z;
+    }
+
+    // Toute action de glisser ou de déplacer efface la vérification précédente
+    function resetState() {
+      Array.prototype.forEach.call(tags, function (tag) {
+        tag.classList.remove('is-correct', 'is-wrong');
+      });
+      if (result) {
+        result.textContent = '';
+        result.classList.remove('is-good', 'is-bad');
+      }
+    }
+
+    // Clavier : zone 1, zone 2, zone 3, place d'origine, puis zone 1...
+    function cycle(tag) {
+      var cur = tagZone[tags.indexOf(tag)];
+      var next;
+      if (cur === null) {
+        next = 0;
+      } else {
+        next = cur + 1 < zones.length ? cur + 1 : null;
+      }
+      resetState();
+      placeTag(tag, next);
+    }
+
+    Array.prototype.forEach.call(tags, function (tag, i) {
+      var pos = parseTranslate(tag);
+      homes[i] = pos;
+
+      // Ne pas laisser reveal.js naviguer quand on interagit avec une étiquette
+      Array.prototype.forEach.call(['click', 'mousedown', 'touchstart'], function (type) {
+        tag.addEventListener(type, function (event) {
+          event.stopPropagation();
+        });
+      });
+
+      tag.addEventListener('pointerdown', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        resetState();
+        svg.appendChild(tag);
+        tag.setPointerCapture(event.pointerId);
+        tag.classList.add('dragging');
+        var start = svgPoint(event);
+        var current = parseTranslate(tag);
+        drag = { tag: tag, dx: start.x - current.x, dy: start.y - current.y };
+      });
+
+      tag.addEventListener('pointermove', function (event) {
+        if (!drag || drag.tag !== tag) {
+          return;
+        }
+        var p = svgPoint(event);
+        setPosition(tag, p.x - drag.dx, p.y - drag.dy);
+      });
+
+      function endDrag(event) {
+        if (!drag || drag.tag !== tag) {
+          return;
+        }
+        drag = null;
+        tag.classList.remove('dragging');
+        if (tag.hasPointerCapture && tag.hasPointerCapture(event.pointerId)) {
+          tag.releasePointerCapture(event.pointerId);
+        }
+        placeTag(tag, findZone(tagCentre(tag)));
+      }
+
+      tag.addEventListener('pointerup', endDrag);
+      tag.addEventListener('pointercancel', endDrag);
+
+      tag.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.keyCode === 13 || event.keyCode === 32) {
+          event.preventDefault();
+          event.stopPropagation();
+          cycle(tag);
+        }
+      });
+    });
+
+    if (checkBtn) {
+      checkBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var good = 0;
+
+        Array.prototype.forEach.call(tags, function (tag, i) {
+          var z = tagZone[i];
+          var ok = z !== null && zones[z].getAttribute('data-answer') === tag.getAttribute('data-label');
+          tag.classList.remove('is-correct', 'is-wrong');
+          tag.classList.add(ok ? 'is-correct' : 'is-wrong');
+          if (ok) {
+            good++;
+          }
+        });
+
+        if (result) {
+          result.classList.remove('is-good', 'is-bad');
+          if (good === tags.length) {
+            result.textContent = 'Bravo, les trois versants sont bien placés !';
+            result.classList.add('is-good');
+          } else {
+            result.textContent = good + ' / ' + tags.length + ' bien placées';
+            result.classList.add('is-bad');
+          }
+        }
+      });
+    }
+  });
 });
 </script>
