@@ -746,3 +746,14 @@
 .reveal .quiz-slide .quiz-option.wrong > p {
   color: #fff;
 }
+
+/* Segments étroits (≈ 50 px) : valeur plus petite pour ne pas être rognée */
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-3,
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-4 {
+  padding: 0 2px;
+}
+
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-3 .seg-value,
+.reveal .quiz-slide .quiz-answer.verdict .verdict-bar .seg-4 .seg-value {
+  font-size: 0.6em;
+}
