@@ -1,0 +1,54 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var groups = document.querySelectorAll('.quiz-options');
+
+  Array.prototype.forEach.call(groups, function (group) {
+    var options = group.querySelectorAll('.quiz-option');
+    var slide = group.closest('section');
+    var feedback = slide ? slide.querySelector('.quiz-feedback') : null;
+
+    function answer(option) {
+      if (group.classList.contains('answered')) {
+        return;
+      }
+      group.classList.add('answered');
+      option.classList.add('selected');
+
+      setTimeout(function () {
+        Array.prototype.forEach.call(options, function (opt) {
+          if (opt.dataset.correct === 'true') {
+            opt.classList.add('correct');
+          }
+        });
+
+        var isCorrect = option.dataset.correct === 'true';
+        if (!isCorrect) {
+          option.classList.add('wrong');
+        }
+
+        if (feedback) {
+          feedback.classList.add(isCorrect ? 'is-good' : 'is-bad');
+        }
+      }, 1500);
+    }
+
+    Array.prototype.forEach.call(options, function (option) {
+      option.setAttribute('tabindex', '0');
+      option.setAttribute('role', 'button');
+
+      option.addEventListener('click', function (event) {
+        event.stopPropagation();
+        answer(option);
+      });
+
+      option.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.keyCode === 13 || event.keyCode === 32) {
+          event.preventDefault();
+          event.stopPropagation();
+          answer(option);
+        }
+      });
+    });
+  });
+});
+</script>
