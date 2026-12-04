@@ -18,9 +18,9 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 ::: {.de-key}
 
-- **systèmes et processus** : interfaçage de processus de données diverses dans un système d'information accessible au moment désiré
-- **information cohérente et de qualité** : enjeu d'harmonisation des sources, de contrôles automatisés (techniques et métiers) pour 
-- **usages en aval** : produire des données stables à l'usage des *data scientists* et *data analysts*
+- **systèmes et processus** Interfaçage de processus de données diverses dans un système d'information accessible au moment désiré
+- **information cohérente et de qualité** Enjeu d'harmonisation des sources, de contrôles automatisés (techniques et métiers) pour 
+- **usages en aval** Produire des données stables à l'usage des *data scientists* et *data analysts*
 
 :::
 
