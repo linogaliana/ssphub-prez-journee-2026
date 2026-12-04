@@ -343,3 +343,9 @@
     transition: none;
   }
 }
+
+/* Texte blanc une fois la réponse révélée, même sur l'option choisie */
+.reveal .quiz-slide .quiz-option.correct > p,
+.reveal .quiz-slide .quiz-option.wrong > p {
+  color: #fff;
+}
