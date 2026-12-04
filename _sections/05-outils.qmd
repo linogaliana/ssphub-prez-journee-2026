@@ -1,6 +1,181 @@
 # Les outils : une pile légère {background-color="#3b4f7d"}
 
-## Le stockage croît plus vite que le calcul {.outils}
+## Approche générale {.outils}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+![](img/outils-code-config-donnees.excalidraw.json){height="600" alt="Trois briques, Code, Données et Configuration, alimentent l'environnement d'exécution."}
+
+[Source : cours ENSAE *Mise en production des projets de data science*]{.source}
+
+:::
+
+::: {.column width="45%"}
+
+::: {.tool-cards .stack}
+
+::: {.tool-card}
+{{< fa code >}}
+
+**Code**
+
+DuckDB au cœur, R ou Python en orchestration
+:::
+
+::: {.tool-card}
+{{< fa database >}}
+
+**Données**
+
+Parquet sur S3
+:::
+
+::: {.tool-card}
+{{< fa gears >}}
+
+**Configuration**
+
+Conteneurs sur Onyxia (interne), dépendances contrôlées avec `DESCRIPTION` (R) ou `uv` (Python)
+:::
+
+:::
+
+:::
+
+::::
+
+::: notes
+- Les trois briques sont découplées : séparation code, données et configuration, vue dans le cours ENSAE.
+- Chaque brique évolue de manière indépendante, sans toucher aux deux autres.
+- L'environnement d'exécution se reconstruit à l'identique à partir de ces trois briques.
+:::
+
+## DuckDB au cœur {.outils}
+
+![Source : cours ENSAE, d'après MotherDuck](img/ensae/duckdb-intero.png){height="560" fig-align="center"}
+
+::: {.tool-cards}
+
+::: {.tool-card}
+{{< fa plug >}}
+
+**Interopérable**
+
+Utilisable depuis R ou Python
+:::
+
+::: {.tool-card}
+{{< fa book-open >}}
+
+**Lisible**
+
+Un SQL modernisé
+:::
+
+::: {.tool-card}
+{{< fa bolt >}}
+
+**Efficace**
+
+Rapide sur des millions de lignes
+:::
+
+::: {.tool-card}
+{{< fa shapes >}}
+
+**Malléable**
+
+Lit de nombreux formats (Parquet, CSV, Excel, bases SQL...)
+:::
+
+:::
+
+::: notes
+- DuckDB joue le rôle de connecteur : le même SQL lit des fichiers locaux, du Parquet sur S3 ou une base distante.
+- Il est utilisable depuis R comme depuis Python, sans serveur à administrer.
+- Le SQL reste lisible et portable d'un outil à l'autre.
+:::
+
+## DuckDB dans un pipeline sans data engineer {.outils}
+
+Une approche à la [**dbt**]{.orange} : des [**fichiers SQL ordonnancés**]{.blue2} comme étapes d'un pipeline
+
+:::: {.columns .sql-pipeline}
+
+::: {.column width="50%"}
+
+[Une règle métier = une macro]{.source}
+
+```sql
+CREATE OR REPLACE MACRO incoherence_quotite_tib(
+    ind_pop_part, domempl_empl, fp_statut_contrat,
+    duree, fp_tx_quotite_moyen, fp_indicemajore,
+    fp_trmt, point_indice := 1
+) AS (
+    ind_pop_part = ''
+        AND (
+            (domempl_empl = '1' AND fp_statut_contrat = 'TITE')
+            OR (domempl_empl = '2' AND fp_statut_contrat = 'TITT')
+            OR (domempl_empl = '3' AND fp_statut_contrat = 'TITH')
+        )
+        AND duree IS NOT NULL
+        AND fp_tx_quotite_moyen IS NOT NULL
+        AND fp_indicemajore IS NOT NULL
+        AND (
+            fp_indicemajore * point_indice * (duree / 360) * (fp_tx_quotite_moyen / 100) < 0.8 * fp_trmt
+            OR fp_indicemajore * point_indice * (duree / 360) * (fp_tx_quotite_moyen / 100) > 1.2 * fp_trmt
+        )
+);
+```
+
+:::
+
+::: {.column width="50%"}
+
+[Une étape = un fichier : `10_quotite_incoherente.sql`]{.source}
+
+```sql
+CREATE OR REPLACE TABLE {temp_base_name} AS
+WITH base_flag AS (
+    SELECT *,
+        incoherence_quotite_tib(
+            ind_pop_part, domempl_empl, fp_statut_contrat,
+            duree, fp_tx_quotite_moyen, fp_indicemajore,
+            fp_trmt, {point_indice}
+        ) AS ind_incoherence_quotite_tib
+    FROM {table_source}
+)
+SELECT
+    * EXCLUDE (fp_tx_quotite_moyen, ind_incoherence_quotite_tib, ind_regles_metier),
+    CASE WHEN ind_incoherence_quotite_tib
+        THEN NULL
+        ELSE fp_tx_quotite_moyen
+    END AS fp_tx_quotite_moyen,
+    CASE WHEN ind_incoherence_quotite_tib
+        THEN ind_regles_metier || ', incoherence_tib'
+        ELSE ind_regles_metier
+    END AS ind_regles_metier
+FROM base_flag;
+```
+
+:::
+
+::::
+
+::: notes
+- La macro porte la règle métier : traitement indiciaire théorique contre traitement observé, tolérance de ±20 %.
+- Une macro se réutilise d'une étape à l'autre du pipeline.
+- Le préfixe numéroté donne l'ordre d'exécution.
+- `{temp_base_name}`, `{table_source}` et `{point_indice}` sont renseignés par l'orchestrateur en R.
+- L'étape neutralise la quotité incohérente et trace la règle dans `ind_regles_metier`.
+- `* EXCLUDE` illustre la syntaxe SQL modernisée de DuckDB.
+:::
+
+# OLD
+
+## Parquet et DuckDB au coeur {.outils}
 
 - Années 2010 : les infrastructures Hadoop [**co-localisent**]{.orange} stockage et calcul
 - J. Tigani, [*Big Data is dead*](https://motherduck.com/blog/big-data-is-dead/) : besoins de [***storage***]{.blue2} ≫ besoins de [***compute***]{.blue2}
