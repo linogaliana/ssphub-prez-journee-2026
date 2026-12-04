@@ -56,8 +56,11 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 
 ::::
 
-## Quiz 2 · Quelle courbe pour quel versant ?
+## Quiz 2 · Quelle courbe pour quel versant ? {.quiz2-slide}
 
+::::: {.quiz2-layout}
+
+:::: {.quiz2-chart}
 Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
 
 {{< include _sections/_quiz-salaires-svg.qmd >}}
@@ -72,17 +75,18 @@ Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, 
 ::: {.quiz-source}
 Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
 :::
+::::
 
-::: {.verdict-side}
-[Enjeu pour la production]{.verdict-kicker}
+::: {.enjeu-card .fragment data-fragment-index="3"}
+[Enjeu pour la production]{.enjeu-kicker}
 
 * Avoir des concepts et résultats qui ne souffrent pas de changements de sources
 * Permettre à d'autres acteurs de construire des analyses complémentaires aux cadrages initiaux
 :::
 
-## Que produit-on ? 
+:::::
 
-
+{{< include _sections/_data-product.qmd >}}
 
 ## Une base, trois exigences
 
