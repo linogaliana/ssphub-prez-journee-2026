@@ -54,10 +54,6 @@ Concilier des attentes différentes : précision, calendrier, niveau de détail.
 
 ## Enjeux d'une chaîne de production {.data-product-slide}
 
-::: {.dp-lead}
-Avant le code : définir le produit de données, ses utilisateurs et ses garanties.
-:::
-
 :::: {.dp-grid}
 
 ::: {.dp-card}

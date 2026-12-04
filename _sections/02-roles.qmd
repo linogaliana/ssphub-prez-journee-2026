@@ -1,10 +1,9 @@
-# Le chargé de production, un métier à plusieurs casquettes {background-color="#3b4f7d"}
+# Enjeux d'une production statistique {background-color="#3b4f7d"}
 
-::: notes
-Après les trois usages de SIASP, on change de point de vue : qui fait vivre cette base au quotidien, et avec quelles casquettes ?
-:::
+{{< include _sections/_data-product.qmd >}}
 
-## Les casquettes du chargé de production
+
+## Quels rôles ?
 
 ::: {#ticket-siasp .ticket}
 

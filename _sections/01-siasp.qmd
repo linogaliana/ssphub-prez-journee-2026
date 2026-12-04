@@ -86,42 +86,4 @@ Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; so
 
 :::::
 
-{{< include _sections/_data-product.qmd >}}
 
-## Une base, trois exigences
-
-::: {.usages}
-
-::: {.usage}
-{{< fa chart-column >}}
-
-**Publier**
-
-Insee Première : des **définitions** stables (statut, versant), un **champ** explicite, des niveaux au 31 décembre.
-:::
-
-::: {.usage}
-{{< fa chart-line >}}
-
-**Suivre**
-
-Rapport annuel DGAFP : des **séries longues comparables** (euros constants, EQTP), des ruptures de série neutralisées.
-:::
-
-::: {.usage}
-{{< fa scale-balanced >}}
-
-**Évaluer**
-
-Cour des comptes, chercheurs : des **ventilations fines**, des données **traçables** et reproductibles pour projeter.
-:::
-
-:::
-
-::: {.usages-banner .fragment}
-La finalité guide la technique : chaque usage impose des contraintes au pipeline.
-:::
-
-::: notes
-Les trois usages reposent sur la même base, mais leurs exigences diffèrent : publier suppose des définitions stables, suivre suppose des séries comparables dans le temps, évaluer suppose des données traçables. C'est ce qui justifie les choix techniques de la suite de la présentation.
-:::
