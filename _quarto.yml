@@ -42,7 +42,7 @@ code-copy: true
 width: 1920
 height: 1080
 
-css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css]
+css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css]
 
 include-after-body:
   - _quiz-script.html
