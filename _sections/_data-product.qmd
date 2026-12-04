@@ -11,25 +11,25 @@ La mise en production est entendue, de manière abstraite, comme une manière de
 ::: {.pd-term .pd-t1 .fragment}
 **Faire vivre**
 
-Pas un livrable unique : un millésime chaque année, des révisions, une source brute qui change (2021). Le code doit être maintenu et rejouable.
+Métadonnées et documentation. Une chaîne qui évolue en continu avec ses sources.
 :::
 
 ::: {.pd-term .pd-t2 .fragment}
 **Une application**
 
-Ici, pas de site web : des tables, des séries, des publications. Un produit avec un schéma, des définitions (statut, versant, EQTP) et une documentation.
+La mise à disposition : quel type d'output, quel format (publication, tables, séries) ?
 :::
 
 ::: {.pd-term .pd-t3 .fragment}
 **Dans l'espace**
 
-Là où sont les utilisateurs : Insee.fr, rapport annuel, accès sécurisé pour les chercheurs. Passer de l'environnement de développement à la production.
+Recueillir les retours, anticiper les besoins quand on ne rencontre qu'une partie de ses utilisateurs.
 :::
 
 ::: {.pd-term .pd-t4 .fragment}
 **De ses utilisateurs**
 
-Des besoins différents : publier, suivre, évaluer. L'approche technique répond d'abord à un besoin.
+Des attentes différentes en précision, en calendrier, en niveau de détail.
 :::
 
 ::::
@@ -40,7 +40,7 @@ Des besoins différents : publier, suivre, évaluer. L'approche technique répon
 
 ::: notes
 - Définition reprise du cours ENSAE de mise en production : volontairement abstraite, elle rappelle que la technique répond à un besoin.
-- Chaque terme pose un enjeu pour Siasp : la durée (faire vivre), la nature du produit (une application), le lieu de diffusion (l'espace), la diversité des usages (les utilisateurs).
+- Chaque terme pose un enjeu : faire vivre (métadonnées, documentation, évolution continue avec les sources), une application (mise à disposition, type et format d'output), dans l'espace (retours et besoins, alors qu'on ne rencontre qu'une partie des utilisateurs), de ses utilisateurs (attentes différentes en précision et en calendrier).
 - Le cours parle de l'environnement de production comme d'un environnement conçu pour délivrer des « data products » : d'où le détour par la notion de data product.
 :::
 
