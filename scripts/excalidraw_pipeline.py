@@ -134,6 +134,9 @@ ACTEURS = {
     "SSM": ("#00a08a", "🏛️"),
     "Externe": ("#646363", "📥"),
     "Extérieur": ("#ec6842", "👥"),
+    # Détail de l'agrégation : type de traitement
+    "Application (Java)": ("#b07219", "☕"),
+    "Chaîne stat (R)": ("#276dc3", "📈"),
 }
 
 # Dimensions des badges de type shield
@@ -400,14 +403,14 @@ def construire_detail_agregation():
 
     text_el(0, 0, "Agrégation : les étapes", 34, bleu, align="left")
 
-    # Nom de l'outil, acteur (badge shield au-dessus), description
+    # Nom de l'outil, type de traitement (badge shield au-dessus), description
     etapes = [
-        ("Diane", "Insee (DSI)", "annualisation et\nrestructuration\ndes données"),
-        ("Arc-CTS", "Insee (DSI)", "standardisation"),
-        ("Thésée", "Insee (DSI)", "déduplication avec\nle secteur privé"),
-        ("Imputations", "Insee (métier)", "correction des temps\nde travail aberrants"),
-        ("Thésée", "Insee (DSI)", "déduplication avec\nle secteur privé"),
-        ("Postprod", "Insee (métier)", "finalisation de la base\net correctifs aval"),
+        ("Diane", "Application (Java)", "annualisation et\nrestructuration\ndes données"),
+        ("Arc-CTS", "Application (Java)", "standardisation"),
+        ("Thésée", "Application (Java)", "déduplication avec\nle secteur privé"),
+        ("Imputations", "Chaîne stat (R)", "correction des temps\nde travail aberrants"),
+        ("Thésée", "Application (Java)", "déduplication avec\nle secteur privé"),
+        ("Postprod", "Chaîne stat (R)", "finalisation de la base\net correctifs aval"),
     ]
     rectangles = []
     for i, (nom, acteur, description) in enumerate(etapes):
