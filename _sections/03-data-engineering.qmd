@@ -7,6 +7,8 @@ Pour cadrer la casquette data engineer, on s'appuie sur un ouvrage de référenc
 ## Qu'est-ce que le data engineering ?
 
 ::: {.de-quote}
+![](img/fundamentals-data-engineering.jpg){.de-cover alt="Couverture de Fundamentals of Data Engineering (O'Reilly)"}
+
 > Data engineering is the development, implementation, and maintenance of systems and processes that take in raw data and produce high-quality, consistent information that supports downstream use cases, such as analysis and machine learning.
 
 ::: {.de-cite}
@@ -16,15 +18,36 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 ::: {.de-key}
 
-- **systèmes et processus** : pas des scripts isolés
-- **information cohérente et de qualité** : pas seulement des fichiers qui sortent
-- **usages en aval** : la finalité guide la technique
+- **systèmes et processus** Relier des sources et des traitements divers dans un système d'information, disponible au moment voulu.
+- **information cohérente et de qualité** Harmoniser les sources et automatiser les contrôles, techniques et métiers, pour des données fiables d'un millésime à l'autre.
+- **usages en aval** Fournir des données stables, prêtes à l'emploi pour les *data scientists* et les *data analysts*.
 
 :::
 
-::: notes
-La définition insiste sur trois mots. Des systèmes et des processus, donc pas des scripts isolés. Une information cohérente et de qualité. Et des usages en aval : c'est la finalité qui guide la technique, comme on l'a vu avec les trois usages de SIASP.
+
+::: {.de-banner .fragment}
+Au cœur de l'approche des *data engineers* : le *pipeline* [(on y revient plus loin)]{.de-banner-note}
 :::
+
+<!-- Bandeau ETL / ELT, masqué pour le moment
+::: {.de-etl}
+
+::: {.etl-row}
+[ETL]{.etl-name}
+[Extract]{.etl-step .etl-e}[Transform]{.etl-step .etl-t}[Load]{.etl-step .etl-l}
+[on transforme avant de stocker : seul le résultat final est conservé]{.etl-desc}
+:::
+
+::: {.etl-row}
+[ELT]{.etl-name}
+[Extract]{.etl-step .etl-e}[Load]{.etl-step .etl-l}[Transform]{.etl-step .etl-t}
+[on stocke le brut, on transforme ensuite : la chaîne se rejoue quand les règles changent]{.etl-desc}
+:::
+
+:::
+-->
+
+
 
 ## Le cycle de vie du data engineering
 
@@ -35,7 +58,13 @@ La définition insiste sur trois mots. Des systèmes et des processus, donc pas 
 
 [Génération]{.lc-title}
 
+::: {.lc-default}
 DSN, paie de l'État
+:::
+
+::: {.lc-detail}
+Gérée par les logiciels de paie et des structurateurs (GIP-MDS et CISIRH). Envois mensuels à l'Insee.
+:::
 :::
 
 ::: {.lc-stage .lc-ingestion}
@@ -43,7 +72,13 @@ DSN, paie de l'État
 
 [Ingestion]{.lc-title}
 
+::: {.lc-default}
 Réception et contrôles des fichiers
+:::
+
+::: {.lc-detail}
+Automatisée par les canaux Insee. Sources brutes (XML ou formats textuels) transformées en base PostgreSQL.
+:::
 :::
 
 ::: {.lc-stage .lc-stockage}
@@ -51,7 +86,13 @@ Réception et contrôles des fichiers
 
 [Stockage]{.lc-title}
 
-Fichiers Parquet sur stockage objet
+::: {.lc-default}
+Fichiers Parquet sur stockage objet (S3)
+:::
+
+::: {.lc-detail}
+Base PostgreSQL ou fichiers Parquet sur stockage objet (S3).
+:::
 :::
 
 ::: {.lc-stage .lc-transformation}
@@ -59,7 +100,13 @@ Fichiers Parquet sur stockage objet
 
 [Transformation]{.lc-title}
 
-Règles de gestion, statut, EQTP, euros constants
+::: {.lc-default}
+Règles de gestion, mise en oeuvre des concepts...
+:::
+
+::: {.lc-detail}
+Mise en œuvre par le métier. Un corpus important de transformations, qui dérive vers un patchwork.
+:::
 :::
 
 ::: {.lc-stage .lc-serving}
@@ -69,23 +116,43 @@ Règles de gestion, statut, EQTP, euros constants
 
 [serving]{.lc-en}
 
-Publications, fichiers CASD, tableaux DGAFP
+::: {.lc-default}
+Publications, fichiers partagés (Insee, SSM, CASD), dataviz...
+:::
+
+::: {.lc-detail}
+Produits asynchrones. Pas d'API.
+:::
 :::
 
 :::
 
 ::: {.undercurrents}
 
-[Courants sous-jacents]{.uc-title}
+[Domaines de compétence, à la croisée de toutes les étapes]{.uc-title}
 
 ::: {.uc-list}
-[Sécurité]{.uc-pill} [Gestion des données]{.uc-pill} [DataOps]{.uc-pill} [Architecture]{.uc-pill} [Orchestration]{.uc-pill} [Génie logiciel]{.uc-pill}
+[Sécurité]{.uc-pill} [Gestion des données]{.uc-pill} [DataOps]{.uc-pill} [Architecture]{.uc-pill} [Orchestration]{.uc-pill} [Développement logiciel]{.uc-pill}
 :::
 
 :::
+
+::: {.de-source}
+D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 2 « The Data Engineering Lifecycle »
+:::
+
+```{=html}
+<script>
+// Un clic sur une étape du cycle de vie bascule entre résumé et détail Siasp
+document.addEventListener('click', function (e) {
+  var etape = e.target.closest('.lc-stage');
+  if (etape) etape.classList.toggle('is-open');
+});
+</script>
+```
 
 ::: notes
-Le livre décrit un cycle de vie en étapes successives. Les courants sous-jacents, eux, traversent toutes les étapes : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
+Le livre de Reis et Housley décrit un cycle de vie en étapes successives. En dessous, des domaines de compétence se croisent à chaque étape : la sécurité ou la documentation ne se rajoutent pas en fin de chaîne.
 :::
 
 ## Principes d'une bonne architecture
@@ -100,10 +167,10 @@ Plan for failure
 Prévoir l'échec
 :::
 ::: {.pr-desc}
-Une étape qui plante doit pouvoir être relancée sans effet de bord (idempotence).
+Une étape qui plante doit pouvoir être relancée sans effet de bord.
 :::
 ::: {.pr-siasp}
-Pour SIASP : un import interrompu doit pouvoir se relancer sans créer de doublons.
+Pour SIASP : Un échec de processus (erreur, ressources dépassées...) doit pouvoir se relancer sans créer de problèmes potentiels de doublons par raboutage.
 :::
 :::
 
@@ -118,7 +185,7 @@ Découpler
 Des étapes indépendantes, reliées par des formats d'échange stables.
 :::
 ::: {.pr-siasp}
-Pour SIASP : imputations et exploitations lisent une même table intermédiaire, sans dépendre du code l'une de l'autre.
+Pour SIASP : Exports en BDD ou Parquet (mieux!) permettent de développer / recetter sans dépendre de la bonne exécution des étapes antérieures.
 :::
 :::
 
@@ -169,86 +236,10 @@ Pour SIASP : chaque campagne doit laisser une chaîne plus propre que la précé
 
 :::
 
+::: {.de-source}
+D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 3 « Designing Good Data Architecture »
+:::
+
 ::: notes
 Le livre compte neuf principes. On en retient cinq, les plus utiles pour une production statistique. Les quatre autres concernent la scalabilité, le leadership d'architecture, la sécurité et le FinOps.
-:::
-
-## DataOps : tester, observer, versionner
-
-::: {.dataops}
-
-::: {.dataops-col .dc-tests}
-[{{< fa vial >}}]{.dc-icon}
-
-[Tests automatisés]{.dc-title}
-
-Contrôles à chaque étape : unicité des identifiants, effectifs par versant, valeurs manquantes.
-:::
-
-::: {.dataops-col .dc-obs}
-[{{< fa eye >}}]{.dc-icon}
-
-[Observabilité]{.dc-title}
-
-Savoir où et pourquoi une étape a échoué, mesurer les volumes à chaque étape.
-:::
-
-::: {.dataops-col .dc-ver}
-[{{< fa code-compare >}}]{.dc-icon}
-
-[Versionnage]{.dc-title}
-
-Code et règles sous Git, revue de code, comparaison entre deux versions de la base.
-:::
-
-:::
-
-::: {.de-takeaway .fragment}
-Détecter les incohérences tôt, pas en fin de phase.
-:::
-
-::: notes
-Le DataOps reprend les pratiques du logiciel pour la donnée. Tester à chaque étape, observer ce qui se passe, versionner le code et les règles. L'objectif : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
-:::
-
-## Des principes aux propriétés d'une chaîne de production
-
-::: {.axes}
-
-::: {.axe .axe-evolutive}
-[{{< fa code-branch >}}]{.axe-icon}
-
-[Évolutive]{.axe-title}
-
-Servie par le découplage et les décisions réversibles
-:::
-
-::: {.axe .axe-robuste}
-[{{< fa shield-halved >}}]{.axe-icon}
-
-[Robuste]{.axe-title}
-
-Servie par la prévention des échecs et l'orchestration
-:::
-
-::: {.axe .axe-controlable}
-[{{< fa magnifying-glass >}}]{.axe-icon}
-
-[Contrôlable]{.axe-title}
-
-Servie par le DataOps : tests et observabilité
-:::
-
-::: {.axe .axe-partagee}
-[{{< fa people-group >}}]{.axe-icon}
-
-[Partagée]{.axe-title}
-
-Servie par la gestion des données (documentation, lignage) et Git
-:::
-
-:::
-
-::: notes
-Ces quatre propriétés reprennent la grille de lecture vue plus tôt. Chacune s'appuie sur des principes précis : la chaîne n'est pas évolutive ou robuste par hasard, c'est le résultat de choix d'architecture.
 :::

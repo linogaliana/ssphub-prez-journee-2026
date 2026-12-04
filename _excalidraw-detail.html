@@ -1,0 +1,120 @@
+<style>
+/* Overlay de détail d'un schéma Excalidraw (masqué par défaut) */
+.excalidraw-detail {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 70px 60px 40px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(20, 30, 80, 0.25);
+}
+
+.excalidraw-detail.is-open {
+  display: block;
+}
+
+.excalidraw-detail-close {
+  position: absolute;
+  top: 14px;
+  right: 24px;
+  font-size: 48px;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: #3b4f7d;
+  cursor: pointer;
+}
+
+/* Liens cliquables vers un détail dans le schéma SVG */
+.excalidraw-embed a[href^="#detail-"] {
+  cursor: pointer;
+}
+
+.excalidraw-embed a[href^="#detail-"]:hover rect,
+.excalidraw-embed a[href^="#detail-"]:hover path {
+  filter: drop-shadow(0 0 6px rgba(59, 79, 125, 0.6));
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  // Ouvre le détail dont l'identifiant est donné, en fermant les autres
+  function open(id) {
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains('excalidraw-detail')) {
+      return;
+    }
+    closeAll();
+    el.classList.add('is-open');
+    var closeBtn = el.querySelector('.excalidraw-detail-close');
+    if (closeBtn) {
+      closeBtn.focus();
+    }
+  }
+
+  // Ferme tous les overlays de détail
+  function closeAll() {
+    var overlays = document.querySelectorAll('.excalidraw-detail');
+    for (var i = 0; i < overlays.length; i++) {
+      overlays[i].classList.remove('is-open');
+    }
+  }
+
+  // Au chargement : branchement des écouteurs
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // Clic sur un lien vers un détail (phase de capture pour devancer reveal.js)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a || !a.closest('.excalidraw-embed')) {
+        return;
+      }
+      // Les ancres SVG n'ont pas forcément de href HTML : on lit l'attribut directement
+      var href = a.getAttribute('href') || a.getAttribute('xlink:href') || '';
+      if (href.indexOf('#detail-') === 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        open(href.slice(1));
+      }
+    }, true);
+
+    // Clic sur le bouton de fermeture
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.excalidraw-detail-close')) {
+        e.stopPropagation();
+        closeAll();
+      }
+    });
+
+    // Clic sur le fond de l'overlay (et non sur son contenu) : fermeture
+    document.addEventListener('click', function (e) {
+      if (e.target.classList && e.target.classList.contains('excalidraw-detail')) {
+        closeAll();
+      }
+    });
+
+    // Clavier (phase de capture) : Échap ferme, les autres touches ne vont pas à reveal.js
+    document.addEventListener('keydown', function (e) {
+      if (!document.querySelector('.excalidraw-detail.is-open')) {
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAll();
+        return;
+      }
+      e.stopPropagation();
+    }, true);
+  });
+
+  // Fermeture automatique lors d'un changement de diapositive
+  if (window.Reveal) {
+    Reveal.on('slidechanged', closeAll);
+  }
+})();
+</script>

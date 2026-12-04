@@ -5,6 +5,10 @@ Source des données : Insee, Siasp, figure 2 des Insee Premières n° 2100 (FPE)
 2101 (FPT) et 2102 (FPH), mai 2026. Salaire net mensuel moyen en EQTP, en euros
 constants 2024 ; champ France hors Mayotte, hors militaires, apprentis et internes.
 
+Annotations permanentes : changement de source brute en 2021 et forte inflation
+en 2022 ; étiquettes FPE, FPT, FPH à glisser sur les courbes (glisser-déposer) ;
+repère du Ségur de la santé affiché au clic.
+
 Usage, depuis la racine du dépôt :
     python3 scripts/quiz_salaires.py
 
@@ -37,10 +41,14 @@ COURBES = [
 ANNEE_AVANT_SEGUR = 2019
 ANNEE_SEGUR = 2020
 
+# Repères permanents : changement de source brute et année de forte inflation
+ANNEE_CHANGEMENT_SOURCE = 2021
+ANNEE_INFLATION = 2022
+
 # --- Géométrie du SVG ---------------------------------------------------------
 
-LARGEUR, HAUTEUR = 1600, 720
-MARGE_GAUCHE, MARGE_DROITE, MARGE_HAUT, MARGE_BAS = 120, 220, 30, 70
+LARGEUR, HAUTEUR = 1600, 730
+MARGE_GAUCHE, MARGE_DROITE, MARGE_HAUT, MARGE_BAS = 120, 220, 30, 76
 X0, X1 = MARGE_GAUCHE, LARGEUR - MARGE_DROITE
 Y0, Y1 = MARGE_HAUT, HAUTEUR - MARGE_BAS
 
@@ -69,7 +77,7 @@ def y_de(valeur: float) -> float:
 
 def formate_euros(valeur: int) -> str:
     # Séparateur de milliers : espace fine insécable
-    return f"{valeur:,}".replace(",", " ") + " €"
+    return f"{valeur:,}".replace(",", " ") + " €"
 
 
 def points_courbe(serie: list[int]) -> list[tuple[float, float]]:
@@ -104,14 +112,50 @@ def grille_et_graduations() -> list[str]:
             f'  <text x="{X0 - 16}" y="{y + 9:.1f}" text-anchor="end" font-size="26" '
             f'fill="{COULEUR_GRADUATIONS}">{formate_euros(valeur)}</text>'
         )
-    # Une année sur deux (impaires) plus la dernière année
-    annees_graduees = [a for a in YEARS if a % 2 == 1] + [YEARS[-1]]
-    for annee in annees_graduees:
+    # Toutes les années, en deux rangées alternées : paires en haut, impaires en bas
+    for i, annee in enumerate(YEARS):
+        x = x_de(annee)
         lignes.append(
-            f'  <text x="{x_de(annee):.1f}" y="{Y1 + 40}" text-anchor="middle" font-size="26" '
+            f'  <line x1="{x:.1f}" y1="{Y1}" x2="{x:.1f}" y2="{Y1 + 6}" '
+            f'stroke="{COULEUR_GRADUATIONS}" stroke-width="2"/>'
+        )
+        if i % 2 == 1:
+            # Rappel discret reliant l'année à son libellé bas
+            lignes.append(
+                f'  <line x1="{x:.1f}" y1="{Y1 + 6}" x2="{x:.1f}" y2="{Y1 + 42}" '
+                f'stroke="{COULEUR_GRILLE}" stroke-width="1"/>'
+            )
+            y_libelle = Y1 + 66
+        else:
+            y_libelle = Y1 + 34
+        lignes.append(
+            f'  <text x="{x:.1f}" y="{y_libelle}" text-anchor="middle" font-size="24" '
             f'fill="{COULEUR_GRADUATIONS}">{annee}</text>'
         )
     return lignes
+
+
+def repere_inflation() -> list[str]:
+    """Bande claire centrée sur 2022, année de forte inflation (toujours visible)."""
+    x_gauche = x_de(ANNEE_INFLATION - 0.5)
+    x_droite = x_de(ANNEE_INFLATION + 0.5)
+    return [
+        f'  <rect x="{x_gauche:.1f}" y="{Y0}" width="{x_droite - x_gauche:.1f}" '
+        f'height="{Y1 - Y0}" fill="#ec6842" fill-opacity="0.10"/>',
+        f'  <text x="{x_de(ANNEE_INFLATION):.1f}" y="{Y0 + 26}" text-anchor="middle" font-size="24" '
+        f'font-style="italic" fill="#b4441f">Forte inflation</text>',
+    ]
+
+
+def repere_changement_source() -> list[str]:
+    """Ligne pointillée en 2021 : changement de source brute (toujours visible)."""
+    x = x_de(ANNEE_CHANGEMENT_SOURCE)
+    return [
+        f'  <line x1="{x:.1f}" y1="{Y0}" x2="{x:.1f}" y2="{Y1}" stroke="#8a5a00" stroke-width="2" '
+        'stroke-dasharray="2 6" stroke-linecap="round"/>',
+        f'  <text x="{x - 10:.1f}" y="{Y1 - 18}" text-anchor="end" font-size="24" '
+        'font-style="italic" fill="#8a5a00">Changement de source brute</text>',
+    ]
 
 
 def courbes() -> list[str]:
@@ -142,20 +186,8 @@ def lettres_fin(etiquettes: list[dict]) -> list[str]:
     return lignes
 
 
-def couche_versants(etiquettes: list[dict]) -> list[str]:
-    """Premier clic : noms des versants à côté des lettres."""
-    lignes = ['  <g class="fragment" data-fragment-index="1">']
-    for e in etiquettes:
-        lignes.append(
-            f'    <text x="{X1 + 96}" y="{e["y"] + 10:.1f}" font-size="30" '
-            f'fill="{COULEUR_TEXTE}">{e["versant"]}</text>'
-        )
-    lignes.append("  </g>")
-    return lignes
-
-
 def couche_segur() -> list[str]:
-    """Deuxième clic : repère du saut 2019 -> 2020 de la FPH."""
+    """Clic : repère du saut 2019 -> 2020 de la FPH."""
     fph = SALAIRES["FPH"]
     i_avant = YEARS.index(ANNEE_AVANT_SEGUR)
     i_apres = YEARS.index(ANNEE_SEGUR)
@@ -184,23 +216,47 @@ def couche_segur() -> list[str]:
     ]
 
 
+def couche_glisser(etiquettes: list[dict]) -> list[str]:
+    """Glisser-déposer : zones de dépôt à droite des lettres, puis étiquettes FPE, FPT, FPH."""
+    x = X1 + 82
+    lignes = []
+    for e in etiquettes:
+        lignes.append(
+            f'  <rect class="quiz-drop" data-answer="{e["versant"]}" x="{x}" y="{e["y"] - 26:.1f}" '
+            f'width="128" height="52" rx="10" fill="none" stroke="{COULEUR_GRADUATIONS}" '
+            'stroke-width="2" stroke-dasharray="8 6"/>'
+        )
+    for i, versant in enumerate(["FPE", "FPT", "FPH"]):
+        lignes += [
+            f'  <g class="quiz-tag" data-label="{versant}" tabindex="0" transform="translate({x},{260 + 80 * i})">',
+            '    <rect width="128" height="52" rx="10" fill="#ffffff" stroke="#3b4f7d" stroke-width="3"/>',
+            f'    <text x="64" y="36" text-anchor="middle" font-size="30" font-weight="bold" '
+            f'fill="#3b4f7d">{versant}</text>',
+            "  </g>",
+        ]
+    return lignes
+
+
 def build_svg() -> str:
     etiquettes = etiquettes_fin()
     lignes = [
-        f'<svg viewBox="0 0 {LARGEUR} {HAUTEUR}" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" '
+        f'<svg class="quiz-drag-svg" viewBox="0 0 {LARGEUR} {HAUTEUR}" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" '
         'aria-labelledby="quiz-salaires-titre quiz-salaires-desc" '
         'xmlns="http://www.w3.org/2000/svg">',
         '  <title id="quiz-salaires-titre">Salaire net mensuel moyen dans la fonction publique, 2011-2024</title>',
-        '  <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024 : '
-        "A pour la FPH, B pour la FPE, C pour la FPT. La courbe de la FPH progresse "
-        "nettement en 2020, avec le Ségur de la santé. Les noms des versants et "
-        "l'annotation du Ségur apparaissent au clic.</desc>",
+        '  <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024, notées A, B et C. '
+        "Une ligne pointillée marque le changement de source brute en 2021 et une bande colorée "
+        "marque l'année de forte inflation, 2022. Le public associe chaque courbe à son versant "
+        "en faisant glisser les étiquettes FPE, FPT et FPH ; l'annotation du Ségur apparaît au clic. "
+        "L'une des courbes progresse nettement en 2020.</desc>",
     ]
     lignes += grille_et_graduations()
+    lignes += repere_inflation()
+    lignes += repere_changement_source()
     lignes += courbes()
     lignes += lettres_fin(etiquettes)
-    lignes += couche_versants(etiquettes)
     lignes += couche_segur()
+    lignes += couche_glisser(etiquettes)
     lignes.append("</svg>")
     return "\n".join(lignes)
 

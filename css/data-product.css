@@ -1,0 +1,304 @@
+/* Diapositive « Que produit-on ? » : mise en page en grille de cartes */
+
+/* Phrase d'introduction sous le titre */
+.reveal .data-product-slide .dp-lead {
+  font-size: 0.8em;
+  color: #646363;
+  margin: 0 0 48px;
+  text-align: left;
+}
+
+/* Grille de six cartes sur trois colonnes */
+.reveal .data-product-slide .dp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 40px;
+}
+
+/* Carte : fond blanc, bordure fine, ombre légère */
+.reveal .data-product-slide .dp-card {
+  background: #ffffff;
+  border: 1px solid #d7dbe8;
+  border-radius: 6px;
+  padding: 26px 30px;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.35;
+  color: #373a3c;
+  box-shadow: 0 10px 26px rgba(20, 30, 80, 0.08);
+  position: relative;
+}
+
+/* Barre d'accent en haut de carte, colorée par colonne */
+.reveal .data-product-slide .dp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 6px 6px 0 0;
+}
+.reveal .data-product-slide .dp-card:nth-child(3n+1)::before { background: #3b4f7d; }
+.reveal .data-product-slide .dp-card:nth-child(3n+2)::before { background: #00a08a; }
+.reveal .data-product-slide .dp-card:nth-child(3n)::before { background: #ec6842; }
+
+/* Icône : premier paragraphe de la carte, couleur de la colonne */
+.reveal .data-product-slide .dp-card > p:first-child {
+  font-size: 1.6em;
+  color: #3b4f7d;
+  margin: 0 0 6px;
+}
+.reveal .data-product-slide .dp-card:nth-child(3n+2) > p:first-child { color: #00a08a; }
+.reveal .data-product-slide .dp-card:nth-child(3n) > p:first-child { color: #ec6842; }
+
+/* Titre de la question */
+.reveal .data-product-slide .dp-card > p:nth-child(2) {
+  margin: 0 0 10px;
+  font-size: 1.2em;
+}
+.reveal .data-product-slide .dp-card > p:nth-child(2) strong {
+  color: #1f2a4d;
+}
+
+/* Sous-questions : liste sans puces par défaut, puces rondes personnalisées */
+.reveal .data-product-slide .dp-card ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.reveal .data-product-slide .dp-card li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+}
+.reveal .data-product-slide .dp-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c3c9dc;
+}
+
+/* Bandeau de conclusion */
+.reveal .data-product-slide .dp-banner {
+  margin-top: 50px;
+  text-align: center;
+  background: #3b4f7d;
+  color: #fff;
+  border-radius: 6px;
+  padding: 20px 30px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+/* Diapositive « Que produit-on ? » : définition et enjeux par terme */
+
+/* Citation de définition, avec un terme souligné par couleur */
+.reveal .prod-def-slide .pd-quote {
+  text-align: left;
+  font-size: 1em;
+  line-height: 1.4;
+  color: #373a3c;
+  border-left: 8px solid #3b4f7d;
+  padding: 10px 0 10px 36px;
+  margin: 20px 0 56px;
+}
+
+.reveal .prod-def-slide .pd-quote > p:first-child {
+  font-style: normal;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t1 {
+  font-weight: 700;
+  color: #3b4f7d;
+  border-bottom: 4px solid #3b4f7d;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t2 {
+  font-weight: 700;
+  color: #00a08a;
+  border-bottom: 4px solid #00a08a;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t3 {
+  font-weight: 700;
+  color: #ec6842;
+  border-bottom: 4px solid #ec6842;
+  padding-bottom: 2px;
+}
+
+.reveal .prod-def-slide .pd-quote .pd-t4 {
+  font-weight: 700;
+  color: #8a5a00;
+  border-bottom: 4px solid #8a5a00;
+  padding-bottom: 2px;
+}
+
+/* Source de la définition */
+.reveal .prod-def-slide .pd-quote a.pd-source,
+.reveal .prod-def-slide .pd-quote .pd-source {
+  display: block;
+  font-size: 0.6em;
+  color: #646363;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+/* Grille de quatre termes */
+.reveal .prod-def-slide .pd-terms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.reveal .prod-def-slide .pd-term {
+  background: #fff;
+  border: 1px solid #d7dbe8;
+  border-top: 6px solid;
+  border-radius: 6px;
+  padding: 24px 26px;
+  text-align: left;
+  font-size: 0.8em;
+  line-height: 1.3;
+  color: #373a3c;
+  box-shadow: 0 10px 26px rgba(20, 30, 80, 0.08);
+}
+
+.reveal .prod-def-slide .pd-term.pd-t1 {
+  border-top-color: #3b4f7d;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t2 {
+  border-top-color: #00a08a;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t3 {
+  border-top-color: #ec6842;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t4 {
+  border-top-color: #8a5a00;
+}
+
+.reveal .prod-def-slide .pd-term > p:first-child {
+  margin: 0 0 12px;
+  font-size: 1.15em;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t1 > p:first-child strong {
+  color: #3b4f7d;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t2 > p:first-child strong {
+  color: #00a08a;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t3 > p:first-child strong {
+  color: #ec6842;
+}
+
+.reveal .prod-def-slide .pd-term.pd-t4 > p:first-child strong {
+  color: #8a5a00;
+}
+
+.reveal .prod-def-slide .pd-term > p:last-child {
+  margin: 0;
+}
+
+/* Encadré data product en pied de diapositive */
+.reveal .prod-def-slide .pd-dataproduct {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
+  align-items: center;
+  margin-top: 56px;
+  text-align: left;
+  background: #f3f5fa;
+  border-left: 8px solid #1f2a4d;
+  border-radius: 6px;
+  padding: 18px 28px;
+  font-size: 0.72em;
+  color: #373a3c;
+  line-height: 1.4;
+}
+
+/* Texte de l'encart data product et sa source */
+.reveal .prod-def-slide .pd-dp-text > p { margin: 0; }
+.reveal .prod-def-slide .pd-dp-text a.pd-dp-source,
+.reveal .prod-def-slide .pd-dp-text .pd-dp-source {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.75em;
+  color: #646363;
+  text-decoration: none;
+}
+
+/* Principes FAIR : quatre pastilles en grille 2 x 2, initiale en couleur */
+.reveal .prod-def-slide .pd-fair {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 14px;
+}
+.reveal .prod-def-slide .pd-fair > p { margin: 0; }
+.reveal .prod-def-slide .pd-fair-item {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #d7dbe8;
+  border-radius: 999px;
+  padding: 6px 18px;
+  white-space: nowrap;
+}
+.reveal .prod-def-slide .pd-fair > p:nth-child(1) strong { color: #3b4f7d; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(2) strong { color: #00a08a; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(3) strong { color: #ec6842; }
+.reveal .prod-def-slide .pd-fair > p:nth-child(4) strong { color: #8a5a00; }
+.reveal .prod-def-slide .pd-fair strong { font-size: 1.25em; }
+
+/* Survol : un terme de la citation et sa carte grossissent ensemble */
+.reveal .prod-def-slide .pd-quote .pd-t1,
+.reveal .prod-def-slide .pd-quote .pd-t2,
+.reveal .prod-def-slide .pd-quote .pd-t3,
+.reveal .prod-def-slide .pd-quote .pd-t4 {
+  display: inline-block;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+.reveal .prod-def-slide .pd-term {
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.reveal .prod-def-slide .pd-term:hover,
+.reveal .prod-def-slide:has(.pd-quote .pd-t1:hover) .pd-term.pd-t1,
+.reveal .prod-def-slide:has(.pd-quote .pd-t2:hover) .pd-term.pd-t2,
+.reveal .prod-def-slide:has(.pd-quote .pd-t3:hover) .pd-term.pd-t3,
+.reveal .prod-def-slide:has(.pd-quote .pd-t4:hover) .pd-term.pd-t4 {
+  transform: scale(1.08);
+  box-shadow: 0 18px 40px rgba(20, 30, 80, 0.18);
+  position: relative;
+  z-index: 2;
+}
+.reveal .prod-def-slide .pd-quote .pd-t1:hover,
+.reveal .prod-def-slide .pd-quote .pd-t2:hover,
+.reveal .prod-def-slide .pd-quote .pd-t3:hover,
+.reveal .prod-def-slide .pd-quote .pd-t4:hover,
+.reveal .prod-def-slide:has(.pd-term.pd-t1:hover) .pd-quote .pd-t1,
+.reveal .prod-def-slide:has(.pd-term.pd-t2:hover) .pd-quote .pd-t2,
+.reveal .prod-def-slide:has(.pd-term.pd-t3:hover) .pd-quote .pd-t3,
+.reveal .prod-def-slide:has(.pd-term.pd-t4:hover) .pd-quote .pd-t4 {
+  transform: scale(1.12);
+}
+
+/* Survol des pastilles FAIR */
+.reveal .prod-def-slide .pd-fair-item {
+  cursor: default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.reveal .prod-def-slide .pd-fair-item:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 20px rgba(20, 30, 80, 0.15);
+}

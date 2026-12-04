@@ -5,6 +5,7 @@ project:
     - "_extensions/"
     - "css/"
     - "img/"
+    - "audio/"
     - "*.html"
     - "*_files/"
   render:
@@ -41,9 +42,17 @@ code-copy: true
 width: 1920
 height: 1080
 
-css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css]
+css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css]
 
-include-after-body: _quiz-script.html
+include-after-body:
+  - _quiz-script.html
+  - _quiz-audio.html
+  - _excalidraw-detail.html
 
 revealjs-plugins:
   - pointer
+
+filters:
+  # Schémas Excalidraw interactifs (extension reprise du cours ENSAE de mise en production)
+  - path: _extensions/linogaliana/excalidraw/excalidraw.lua
+    at: post-quarto

@@ -47,6 +47,14 @@
   color: var(--st-color);
   margin-bottom: 16px;
 }
+/* Clic : le résumé laisse place au détail Siasp */
+.lc-stage { cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.lc-stage:hover { transform: translateY(-4px); }
+.lc-detail { display: none; }
+.lc-stage.is-open { background: color-mix(in srgb, var(--lc-color) 8%, white); }
+.lc-stage.is-open .lc-default { display: none; }
+.lc-stage.is-open .lc-detail { display: block; }
+
 /* flèche entre deux étapes */
 .de-step:not(:last-child)::after {
   content: "";
@@ -62,7 +70,7 @@
 /* ---------- Citation de la définition ---------- */
 .de-quote {
   max-width: 85%;
-  margin: 50px auto 0 auto;
+  margin: 30px auto 0 auto;
   background: #fff;
   border-left: 12px solid #6886bb;
   border-radius: 12px;
@@ -72,6 +80,21 @@
   line-height: 1.45;
   color: #373a3c;
   text-align: left;
+}
+/* Couverture du livre à gauche de la citation */
+.de-quote {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 50px;
+  align-items: center;
+}
+.de-quote > :first-child { grid-row: 1 / span 2; margin: 0; }
+.de-quote img.de-cover {
+  height: 260px;
+  width: auto;
+  margin: 0;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 .de-quote blockquote {
   margin: 0;
@@ -89,7 +112,7 @@
 }
 
 /* Clé de lecture en français */
-.de-key { margin: 45px auto 0 auto; max-width: 85%; }
+.de-key { margin: 35px auto 0 auto; max-width: 85%; }
 .de-key ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -113,9 +136,12 @@
   display: block;
   color: #3b4f7d;
   font-size: 1.15em;
-  background: linear-gradient(transparent 62%, #7fe3d3 62%);
-  margin-bottom: 10px;
-  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: #7fe3d3;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+  margin-bottom: 14px;
 }
 
 /* ---------- Cycle de vie : 5 étapes sur une ligne ---------- */
@@ -170,7 +196,7 @@
   font-style: italic;
   color: #646363;
 }
-.lc-stage > p:last-child {
+.lc-default, .lc-detail {
   margin-top: 16px;
   font-size: 0.55em;
   line-height: 1.45;
@@ -217,6 +243,14 @@
   border: 2px solid #3b4f7d;
 }
 
+/* Source : le livre de Reis & Housley */
+.de-source {
+  margin-top: 18px;
+  font-size: 0.45em;
+  color: #646363;
+  text-align: right;
+}
+
 /* ---------- Principes d'architecture : grille de cartes ---------- */
 .principles {
   display: grid;
@@ -258,56 +292,73 @@
   color: #00a08a;
 }
 
-/* ---------- DataOps : trois colonnes ---------- */
-.dataops {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin-top: 50px;
-}
-.dataops-col {
-  background: #fff;
-  border-top: 8px solid var(--dc-color);
+/* Bandeau de conclusion sous les mots-clés */
+.de-banner {
+  max-width: 85%;
+  margin: 30px auto 0 auto;
+  padding: 18px 30px;
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
-  padding: 40px 40px;
-  text-align: left;
+  background: #3b4f7d;
+  color: #fff;
+  font-size: 0.65em;
+  font-weight: 700;
+  text-align: center;
 }
-.dataops-col > p { margin: 0; }
-.dc-tests { --dc-color: #00a08a; }
-.dc-obs   { --dc-color: #6886bb; }
-.dc-ver   { --dc-color: #3b4f7d; }
-.dc-icon {
-  display: block;
-  font-size: 2.2em;
-  color: var(--dc-color);
-}
-.dc-title {
-  display: block;
-  margin: 18px 0 14px 0;
-  font-size: 0.95em;
-  font-weight: bold;
-  color: var(--dc-color);
-}
-.dataops-col > p:last-child {
-  font-size: 0.7em;
-  line-height: 1.5;
-  color: #373a3c;
+.de-banner p { margin: 0; }
+.de-banner em { color: #7fe3d3; }
+.de-banner-note {
+  font-weight: 400;
+  font-size: 0.8em;
+  opacity: 0.8;
 }
 
-/* Conclusion DataOps */
-.de-takeaway {
-  width: fit-content;
+/* ETL / ELT : deux ordres possibles des mêmes étapes */
+.de-etl {
   max-width: 85%;
-  margin: 55px auto 0 auto;
-  padding: 24px 40px;
-  background: #fff;
-  border-left: 12px solid #ec6842;
-  border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  font-size: 0.85em;
-  font-weight: bold;
+  margin: 35px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.de-etl .etl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.6em;
+  color: #373a3c;
+}
+.de-etl .etl-row p { margin: 0; display: contents; }
+.de-etl .etl-name {
+  font-weight: 700;
   color: #3b4f7d;
+  width: 80px;
   text-align: left;
 }
-.de-takeaway p { margin: 0; }
+.de-etl .etl-step {
+  padding: 6px 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  width: 130px;
+  text-align: center;
+}
+.de-etl .etl-step { position: relative; }
+.de-etl .etl-step + .etl-step { margin-left: 26px; }
+.de-etl .etl-step + .etl-step::before {
+  content: "→";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #646363;
+  font-weight: 400;
+}
+.de-etl .etl-e { background: #6886bb; }
+.de-etl .etl-l { background: #00a08a; }
+.de-etl .etl-t { background: #ec6842; }
+.de-etl .etl-desc {
+  margin-left: 20px;
+  text-align: left;
+  font-style: italic;
+  color: #646363;
+}

@@ -1,6 +1,6 @@
 # Contrôle surprise !!! {background-color="#3b4f7d"}
 
-## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.quiz-slide background-color="#060b3a"}
+## Quiz 1 · Combien de fonctionnaires fin 2024 ? {.quiz-slide background-color="#060b3a" background-gradient="radial-gradient(ellipse at 50% 35%, rgba(70, 95, 220, 0.55) 0%, rgba(20, 28, 95, 0) 65%), radial-gradient(ellipse at 50% 120%, rgba(40, 60, 170, 0.35) 0%, rgba(6, 11, 58, 0) 60%), #060b3a" data-jingle="audio/jingle.mp3"}
 
 ::: {.quiz-source}
 Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024 », 10 février 2026.
@@ -21,10 +21,12 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 :::
 
 ::: {.quiz-option}
-[D]{.quiz-letter} 1,4 million
+[D]{.quiz-letter} 68,4 millions
 :::
 
 :::
+
+<br>
 
 ```{=html}
 <div class="quiz-feedback" aria-live="polite">
@@ -33,144 +35,55 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 </div>
 ```
 
-::: {.quiz-answer .fragment}
-**5,9 millions d'agents publics** mais tous ne sont pas fonctionnaires.
+:::: {.quiz-answer .verdict .fragment}
 
-Fonctionnaires civils : 63,8 %, soit ≈ 3,75 millions. Le reste : contractuels 24 % (≈ 1,4 M), militaires 5,3 % (≈ 0,3 M), autres statuts 6,5 %.
+::: {.verdict-main}
+[La réponse]{.verdict-kicker}
 
-Enjeu pour la production: 
+[**5,9 millions d'agents publics** mais tous ne sont pas fonctionnaires.]{.verdict-headline}
 
-* Pouvoir facilement définir le périmètre de *"statuts"* qui n'existent pas tels quels dans la source brute
-* Anticiper les besoins de regroupement utiles au débat public 
+[[[Fonctionnaires civils]{.seg-label}[63,8 % · ≈ 3,75 M]{.seg-value}]{.seg .seg-1 style="flex: 63.8"}[[Contractuels]{.seg-label}[24 % · ≈ 1,4 M]{.seg-value}]{.seg .seg-2 style="flex: 24"}[[5,3 %]{.seg-value}]{.seg .seg-3 style="flex: 5.3"}[[6,5 %]{.seg-value}]{.seg .seg-4 style="flex: 6.5"}]{.verdict-bar}
 
+[[Militaires]{.legend-item .seg-3} [Autres statuts]{.legend-item .seg-4}]{.verdict-legend}
 :::
 
-## Quiz 2 · Quelle courbe pour quel versant ?
+::: {.verdict-side}
+[Enjeu pour la production]{.verdict-kicker}
 
+* Pouvoir **construire des champs finaux qui n'existent pas tels quels** dans la source brute
+* Anticiper les besoins de regroupement utiles au débat public
+:::
+
+::::
+
+## Quiz 2 · Quelle courbe pour quel versant ? {.quiz2-slide}
+
+::::: {.quiz2-layout}
+
+:::: {.quiz2-chart}
 Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
 
 {{< include _sections/_quiz-salaires-svg.qmd >}}
 
-::: {.quiz-source}
-Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
-:::
-
-::: {.quiz-answer .quiz-answer-compact .fragment data-fragment-index="3"}
-**B = FPE** (plus de cadres) · **C = FPT** (≈ 3/4 de catégorie C) · **A = FPH** (Ségur 2020). Euros constants, EQTP, champ, chaînage des évolutions : **chaque courbe est un choix de traitement.**
-:::
-
-::: notes
-Tableau des données (salaire net mensuel moyen en EQTP, euros constants 2024) :
-
-| Année | FPE | FPT | FPH |
-|---|---|---|---|
-| 2011 | 3 027 | 2 284 | 2 700 |
-| 2012 | 3 003 | 2 273 | 2 692 |
-| 2013 | 2 982 | 2 270 | 2 684 |
-| 2014 | 2 976 | 2 289 | 2 687 |
-| 2015 | 2 988 | 2 307 | 2 708 |
-| 2016 | 2 994 | 2 316 | 2 719 |
-| 2017 | 3 024 | 2 339 | 2 727 |
-| 2018 | 2 988 | 2 318 | 2 700 |
-| 2019 | 2 985 | 2 327 | 2 678 |
-| 2020 | 3 014 | 2 346 | 2 836 |
-| 2021 | 3 020 | 2 334 | 2 916 |
-| 2022 | 2 954 | 2 309 | 2 904 |
-| 2023 | 2 941 | 2 287 | 2 877 |
-| 2024 | 3 018 | 2 317 | 2 896 |
-
-Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
-
-- Le saut de la FPH en 2020 est l'effet des accords du Ségur de la santé, pas une dynamique salariale générale.
-- Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
-:::
-
-## Quiz 3 · Contractuels : quelle part en 2033 ? {.quiz-slide background-color="#060b3a"}
-
-::: {.quiz-source}
-Source : Cour des comptes, rapport public thématique « La montée en puissance des agents contractuels : une fonction publique en mutation (2019-2024) », juin 2026.
-:::
-
-::: {.quiz-question}
-Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
-:::
-
-::: {.quiz-options}
-
-::: {.quiz-option}
-[A]{.quiz-letter} 20 %
-:::
-
-::: {.quiz-option}
-[B]{.quiz-letter} 24 %
-:::
-
-::: {.quiz-option data-correct="true"}
-[C]{.quiz-letter} au moins un tiers
-:::
-
-::: {.quiz-option}
-[D]{.quiz-letter} la moitié
-:::
-
-:::
-
 ```{=html}
-<div class="quiz-feedback" aria-live="polite">
-  <img class="quiz-feedback-good" src="img/quiz/dumbledore.png" alt="Dumbledore : 100 points pour le SSPHub">
-  <img class="quiz-feedback-bad" src="img/quiz/rogue.png" alt="Rogue : on n'a pas lu les publications ?">
+<div class="quiz-drag-controls">
+  <button type="button" class="quiz-drag-check">Vérifier</button>
+  <span class="quiz-drag-result" aria-live="polite"></span>
 </div>
 ```
 
-::: {.quiz-answer .fragment}
-24 % de contractuels en 2024 (17 % fin 2011). Entre 2011 et 2022, +36,6 % de contractuels quand le nombre de fonctionnaires baissait de 0,6 %.
+::: {.quiz-source}
+Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
+:::
+::::
 
-La projection de la Cour de 2020 (20 %) est déjà dépassée.
+::: {.enjeu-card .fragment data-fragment-index="3"}
+[Enjeu pour la production]{.enjeu-kicker}
 
-Le rapport s'appuie sur les publications Insee/DGAFP issues de Siasp, dont l'Insee Première du quiz 1.
+* Avoir des concepts et résultats qui ne souffrent pas de changements de sources
+* Permettre à d'autres acteurs de construire des analyses complémentaires aux cadrages initiaux
 :::
 
-::: notes
-La chaîne de production de l'information est la suivante : même base Siasp, puis Insee Première, puis rapport annuel DGAFP, puis Cour des comptes.
+:::::
 
-- Un même fichier de gestion alimente l'Insee, la DGAFP et la Cour des comptes.
-- Une projection n'est fiable que si les séries sont comparables dans le temps : d'où l'importance des définitions du quiz 1 et des ruptures de série du quiz 2.
-:::
 
-## Une base, trois exigences
-
-::: {.usages}
-
-::: {.usage}
-{{< fa chart-column >}}
-
-**Publier**
-
-Insee Première : des **définitions** stables (statut, versant), un **champ** explicite, des niveaux au 31 décembre.
-:::
-
-::: {.usage}
-{{< fa chart-line >}}
-
-**Suivre**
-
-Rapport annuel DGAFP : des **séries longues comparables** (euros constants, EQTP), des ruptures de série neutralisées.
-:::
-
-::: {.usage}
-{{< fa scale-balanced >}}
-
-**Évaluer**
-
-Cour des comptes, chercheurs : des **ventilations fines**, des données **traçables** et reproductibles pour projeter.
-:::
-
-:::
-
-::: {.usages-banner .fragment}
-La finalité guide la technique : chaque usage impose des contraintes au pipeline.
-:::
-
-::: notes
-Les trois usages reposent sur la même base, mais leurs exigences diffèrent : publier suppose des définitions stables, suivre suppose des séries comparables dans le temps, évaluer suppose des données traçables. C'est ce qui justifie les choix techniques de la suite de la présentation.
-:::

@@ -12,14 +12,21 @@ fig-cap-location: bottom
 embed-resources: false
 ---
 
+
+
+
 {{< include _sections/01-siasp.qmd >}}
 
 {{< include _sections/02-roles.qmd >}}
 
 {{< include _sections/03-data-engineering.qmd >}}
 
-{{< include _sections/04-outils.qmd >}}
+{{< include _sections/04-dataops.qmd >}}
 
-{{< include _sections/05-conclusion.qmd >}}
+{{< include _sections/05-outils.qmd >}}
+
+{{< include _sections/06-conclusion.qmd >}}
 
 {{< include _signature.qmd >}}
+
+

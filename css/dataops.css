@@ -1,0 +1,267 @@
+/* ==================== Partie DataOps ==================== */
+
+/* ---------- Vue d'ensemble : quatre bulles cliquables ---------- */
+.dataops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  margin-top: 60px;
+}
+.dataops-col {
+  position: relative;
+  background: #fff;
+  border-top: 8px solid var(--dc-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  padding: 50px 30px 44px 30px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dataops-col:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+.dataops-col > p { margin: 0; }
+.dc-tests { --dc-color: #00a08a; }
+.dc-obs   { --dc-color: #6886bb; }
+.dc-ver   { --dc-color: #3b4f7d; }
+.dc-doc   { --dc-color: #ec6842; }
+.dc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--dc-color);
+  color: #fff;
+  font-size: 1.8em;
+}
+.dc-title {
+  display: block;
+  margin: 28px 0 16px 0;
+  font-size: 1.05em;
+  font-weight: bold;
+}
+/* Le titre est un lien ; sa zone cliquable couvre toute la bulle */
+.reveal .dc-title a {
+  color: var(--dc-color);
+  text-decoration: none;
+}
+.reveal .dc-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dataops-col > p:last-child {
+  font-size: 0.62em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+
+/* Conclusion de la vue d'ensemble */
+.de-takeaway {
+  width: fit-content;
+  max-width: 85%;
+  margin: 55px auto 0 auto;
+  padding: 24px 40px;
+  background: #fff;
+  border-left: 12px solid #ec6842;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #3b4f7d;
+  text-align: left;
+}
+.de-takeaway p { margin: 0; }
+
+/* ---------- Pages de détail ---------- */
+
+/* Retour vers la vue d'ensemble, en haut à droite */
+.reveal .dataops-back {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 0.5em;
+  color: #646363;
+  text-decoration: none;
+}
+.reveal .dataops-back:hover { color: #3b4f7d; }
+
+.do-card {
+  background: #fff;
+  border-left: 10px solid var(--dc-color);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 24px 30px;
+  margin-bottom: 28px;
+  text-align: left;
+  font-size: 0.65em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+.do-card p { margin: 0; }
+.do-card ul { margin: 8px 0 0 0; padding-left: 1.1em; }
+.do-card li { margin: 4px 0; }
+.do-card-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--dc-color);
+}
+
+/* Constat : encore peu de tests */
+.do-alert {
+  background: color-mix(in srgb, #ec6842 10%, white);
+  border-left: 10px solid #ec6842;
+  border-radius: 10px;
+  padding: 22px 30px;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.45;
+  color: #373a3c;
+}
+.do-alert p { margin: 0; }
+
+/* Légende de l'exemple, au-dessus du code ou de la capture */
+.do-example {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #646363;
+  text-align: left;
+}
+
+/* Code : police lisible (le thème réduit déjà pre à .55em, on ne la réduit pas une 2e fois) */
+.reveal section.dataops-slide pre {
+  font-size: 0.6em;
+  line-height: 1.4;
+  margin: 0;
+  background: #f5f7fb;
+  border-left: 8px solid #3b4f7d;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.reveal section.dataops-slide pre code {
+  font-size: inherit;
+  max-height: 800px;
+  padding: 24px 28px;
+  background: transparent;
+}
+
+/* Captures : grandes, et agrandies au clic */
+.reveal img.do-screenshot {
+  max-height: 800px;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.reveal img.do-zoom { cursor: zoom-in; }
+.reveal img.do-zoom.is-zoomed {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 96%;
+  max-height: 96%;
+  z-index: 100;
+  cursor: zoom-out;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Documenter : métadonnées JSON → documentation générée ---------- */
+.do-lead {
+  max-width: 90%;
+  margin: 10px auto 30px auto;
+  font-size: 0.65em;
+  color: #373a3c;
+  text-align: center;
+}
+.do-lead p { margin: 0; }
+.do-dico {
+  display: grid;
+  grid-template-columns: 44fr 60px 56fr;
+  align-items: stretch;
+  text-align: left;
+}
+.do-dico-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 740px;
+  background: #fff;
+  border-radius: 12px;
+  border-top: 8px solid var(--dc-color, #ec6842);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px 26px;
+}
+.do-dico-meta { --dc-color: #3b4f7d; background: #f5f7fb; }
+.do-dico-doc  { --dc-color: #ec6842; }
+.do-dico-head {
+  font-size: 0.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dc-color);
+  margin-bottom: 12px;
+}
+.do-dico-head span {
+  margin-left: 8px;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #646363;
+}
+.do-dico-arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 1.4em;
+  color: #bebebe;
+}
+.do-dico-tabs { display: flex; gap: 10px; margin-bottom: 12px; }
+.do-dico-tabs button {
+  font-family: var(--r-code-font);
+  font-size: 0.42em;
+  padding: 6px 14px;
+  border: 2px solid #3b4f7d;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b4f7d;
+  cursor: pointer;
+}
+.do-dico-tabs button.is-active { background: #3b4f7d; color: #fff; }
+.reveal .do-dico pre.do-dico-json {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  overflow: auto;
+  box-shadow: none;
+  background: transparent;
+  font-size: 0.36em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  color: #373a3c;
+}
+.do-dico-json .j-key { color: #3b4f7d; font-weight: bold; }
+.do-dico-json .j-str { color: #00806e; }
+.do-dico-json .j-lit { color: #ec6842; }
+
+/* Capture de la documentation générée, dans le panneau de droite */
+.reveal .do-dico-doc img.do-screenshot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: top;
+  box-shadow: none;
+}
+.reveal .do-dico-doc img.do-zoom.is-zoomed {
+  width: auto;
+  object-fit: initial;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+}

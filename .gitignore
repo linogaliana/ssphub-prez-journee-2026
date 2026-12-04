@@ -7,6 +7,8 @@
 *.html
 !_extensions/insee-clair/*.html
 !_quiz-script.html
+!_quiz-audio.html
+!_excalidraw-detail.html
 *_files/
 *.tex
 *.pdf
@@ -20,3 +22,6 @@ _output/
 **/*.quarto_ipynb
 __pycache__/
 /.luarc.json
+
+
+audio/
