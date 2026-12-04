@@ -85,3 +85,4 @@ Cinq rôles, une même base. Le chargé de production les porte tous à la fois 
 ## La production de SIASP: organisation actuelle
 
 
+{{< include _sections/_pipeline-siasp.qmd >}}
