@@ -12,8 +12,6 @@
 **Faire vivre**
 
 Concilier évolution en continu des sources, des outils, des besoins...
-
-Exemple: enjeu des métadonnées, de la documentation...
 :::
 
 ::: {.pd-term .pd-t2 .fragment}
@@ -39,9 +37,7 @@ Des attentes différentes en précision, en calendrier, en niveau de détail.
 :::: {.pd-dataproduct .fragment}
 
 ::: {.pd-dp-text}
-**Data product** · un actif de données réutilisable et standardisé, conçu pour apporter de la valeur à ses utilisateurs et géré comme un produit : métadonnées, contrats de données, responsable identifié, évolution continue.
-
-[Wikipedia, *Data product* ; définition communautaire de Perrin et al. (2025)](https://en.wikipedia.org/wiki/Data_product){.pd-dp-source}
+[**Data product**](https://en.wikipedia.org/wiki/Data_product): ensemble réutilisable et autonome qui combine des données, des métadonnées, de la sémantique et des produits dérivés (tableaux de bord, rapports, modèles de ML...) afin de prendre en charge divers cas d’utilisation métier.
 :::
 
 ::: {.pd-fair}
