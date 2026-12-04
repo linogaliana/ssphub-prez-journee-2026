@@ -1,7 +1,7 @@
 ```{=html}
-<svg viewBox="0 0 1600 720" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" aria-labelledby="quiz-salaires-titre quiz-salaires-desc" xmlns="http://www.w3.org/2000/svg">
+<svg class="quiz-drag-svg" viewBox="0 0 1600 720" width="100%" style="max-height: 540px; display: block; margin: 0 auto;" role="img" aria-labelledby="quiz-salaires-titre quiz-salaires-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="quiz-salaires-titre">Salaire net mensuel moyen dans la fonction publique, 2011-2024</title>
-  <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024 : A pour la FPH, B pour la FPE, C pour la FPT. La courbe de la FPH progresse nettement en 2020, avec le Ségur de la santé. Les noms des versants et l'annotation du Ségur apparaissent au clic.</desc>
+  <desc id="quiz-salaires-desc">Trois courbes en euros constants 2024, notées A, B et C. Le public associe chaque courbe à son versant en faisant glisser les étiquettes FPE, FPT et FPH ; l'annotation du Ségur apparaît au clic. L'une des courbes progresse nettement en 2020.</desc>
   <line x1="120" y1="650.0" x2="1380" y2="650.0" stroke="#e0e0e0" stroke-width="1"/>
   <text x="104" y="659.0" text-anchor="end" font-size="26" fill="#646363">2 200 €</text>
   <line x1="120" y1="581.1" x2="1380" y2="581.1" stroke="#e0e0e0" stroke-width="1"/>
@@ -81,15 +81,25 @@
   <text x="1436" y="182.5" font-size="34" font-weight="bold" fill="#373a3c">A</text>
   <circle cx="1410" cy="569.4" r="12" fill="#00a08a"/>
   <text x="1436" y="581.4" font-size="34" font-weight="bold" fill="#373a3c">C</text>
-  <g class="fragment" data-fragment-index="1">
-    <text x="1476" y="96.5" font-size="30" fill="#373a3c">FPE</text>
-    <text x="1476" y="180.5" font-size="30" fill="#373a3c">FPH</text>
-    <text x="1476" y="579.4" font-size="30" fill="#373a3c">FPT</text>
-  </g>
   <g class="fragment" data-fragment-index="2">
     <line x1="992.3" y1="30" x2="992.3" y2="650" stroke="#646363" stroke-width="2" stroke-dasharray="8 8"/>
     <line x1="790.0" y1="486.4" x2="968.1" y2="239.1" stroke="#373a3c" stroke-width="2"/>
     <text x="362.3" y="498.4" font-size="28" fill="#373a3c">Ségur de la santé (+5,9 %)</text>
+  </g>
+  <rect class="quiz-drop" data-answer="FPE" x="1462" y="60.5" width="128" height="52" rx="10" fill="none" stroke="#646363" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect class="quiz-drop" data-answer="FPH" x="1462" y="144.5" width="128" height="52" rx="10" fill="none" stroke="#646363" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect class="quiz-drop" data-answer="FPT" x="1462" y="543.4" width="128" height="52" rx="10" fill="none" stroke="#646363" stroke-width="2" stroke-dasharray="8 6"/>
+  <g class="quiz-tag" data-label="FPE" tabindex="0" transform="translate(1462,260)">
+    <rect width="128" height="52" rx="10" fill="#ffffff" stroke="#3b4f7d" stroke-width="3"/>
+    <text x="64" y="36" text-anchor="middle" font-size="30" font-weight="bold" fill="#3b4f7d">FPE</text>
+  </g>
+  <g class="quiz-tag" data-label="FPT" tabindex="0" transform="translate(1462,340)">
+    <rect width="128" height="52" rx="10" fill="#ffffff" stroke="#3b4f7d" stroke-width="3"/>
+    <text x="64" y="36" text-anchor="middle" font-size="30" font-weight="bold" fill="#3b4f7d">FPT</text>
+  </g>
+  <g class="quiz-tag" data-label="FPH" tabindex="0" transform="translate(1462,420)">
+    <rect width="128" height="52" rx="10" fill="#ffffff" stroke="#3b4f7d" stroke-width="3"/>
+    <text x="64" y="36" text-anchor="middle" font-size="30" font-weight="bold" fill="#3b4f7d">FPH</text>
   </g>
 </svg>
 ```
