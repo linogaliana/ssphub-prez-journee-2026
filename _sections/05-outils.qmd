@@ -1,27 +1,25 @@
-# Les outils : une pile légère {background-color="#3b4f7d"}
+# Les outils : une *stack* légère avant tout {background-color="#3b4f7d"}
 
-## Approche générale {.outils}
+## Approche générale: bonnes pratiques dans le *cloud* {.outils}
 
-:::: {.columns}
+::::: {.approche-grid}
 
-::: {.column width="55%"}
+::: {.approche-fig}
 
-![](img/outils-code-config-donnees.excalidraw.json){height="600" alt="Trois briques, Code, Données et Configuration, alimentent l'environnement d'exécution."}
+![](img/outils-code-config-donnees.excalidraw.json){height="560" alt="Trois briques, Code, Données et Configuration, alimentent l'environnement d'exécution, qui produit les outputs."}
 
 [Source : cours ENSAE *Mise en production des projets de data science*]{.source}
 
 :::
 
-::: {.column width="45%"}
-
-::: {.tool-cards .stack}
+:::: {.tool-cards .stack}
 
 ::: {.tool-card}
 {{< fa code >}}
 
 **Code**
 
-DuckDB au cœur, R ou Python en orchestration
+DuckDB au coeur, R ou Python en orchestration
 :::
 
 ::: {.tool-card}
@@ -37,19 +35,18 @@ Parquet sur S3
 
 **Configuration**
 
-Conteneurs sur Onyxia (interne), dépendances contrôlées avec `DESCRIPTION` (R) ou `uv` (Python)
-:::
-
-:::
-
+Conteneurs (Onyxia) et environnements virtuels
 :::
 
 ::::
 
+:::::
+
 ::: notes
 - Les trois briques sont découplées : séparation code, données et configuration, vue dans le cours ENSAE.
 - Chaque brique évolue de manière indépendante, sans toucher aux deux autres.
-- L'environnement d'exécution se reconstruit à l'identique à partir de ces trois briques.
+- L'environnement d'exécution se reconstruit à l'identique à partir de ces trois briques et produit les outputs.
+- Configuration : conteneurs sur Onyxia, dépendances figées avec `DESCRIPTION` (R) ou `uv` (Python).
 :::
 
 ## DuckDB au cœur {.outils}
@@ -87,7 +84,7 @@ Rapide sur des millions de lignes
 
 **Malléable**
 
-Lit de nombreux formats (Parquet, CSV, Excel, bases SQL...)
+Lit de nombreux formats (Parquet, CSV, Excel, bases PostgreSQL...)
 :::
 
 :::
