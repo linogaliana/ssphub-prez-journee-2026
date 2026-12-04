@@ -144,6 +144,57 @@ BADGE_GAP = 10
 ROW_GAP = 8
 
 
+def largeur_badge(name):
+    """Largeur d'un badge shield : pastille d'icône, nom et marges."""
+    tw = len(name) * BADGE_FONT * 0.55
+    return ICON_W + tw + 20
+
+
+def badge(x, y, name):
+    """Dessine un badge shield (icône + nom) en (x, y). Retourne sa largeur."""
+    colour, icon = ACTEURS.get(name, ("#646363", "•"))
+    w = largeur_badge(name)
+    # Identifiant de groupe unique : les deux morceaux du badge sont groupés
+    g = f"badge{next_id()}"
+
+    # a. partie droite : badge complet, nom centré à droite de l'icône
+    fond = base(
+        "rectangle",
+        x,
+        y,
+        w,
+        BADGE_H,
+        strokeColor=colour,
+        backgroundColor="#ffffff",
+        strokeWidth=2,
+        roundness={"type": 3},
+        groupIds=[g],
+    )
+    texte = text_el(0, 0, name, BADGE_FONT, colour, container=fond)
+    texte["x"] = x + ICON_W + (w - ICON_W - texte["width"]) / 2
+    texte["groupIds"] = [g]
+
+    # b. partie gauche : pastille de l'icône
+    icone_fond = base(
+        "rectangle",
+        x,
+        y,
+        ICON_W,
+        BADGE_H,
+        strokeColor=colour,
+        backgroundColor=colour,
+        strokeWidth=2,
+        roundness={"type": 3},
+        groupIds=[g],
+    )
+    icone = text_el(0, 0, icon, 18, "#ffffff", container=icone_fond)
+    icone["width"] = 20
+    icone["x"] = x + (ICON_W - 20) / 2
+    icone["groupIds"] = [g]
+
+    return w
+
+
 def badges(shape, names):
     """Badges de type shield (icône + nom) sous la forme, sur plusieurs rangées.
 
@@ -154,51 +205,12 @@ def badges(shape, names):
     largeur_max = max(shape["width"], 390)
     x, y = x0, y0
     for name in names:
-        colour, icon = ACTEURS.get(name, ("#646363", "•"))
-        tw = len(name) * BADGE_FONT * 0.55
-        w = ICON_W + tw + 20
+        w = largeur_badge(name)
         # Retour à la ligne si le badge dépasse la largeur max (sauf en début de rangée)
         if x + w > x0 + largeur_max and x > x0:
             x = x0
             y += BADGE_H + ROW_GAP
-        # Identifiant de groupe unique : les deux morceaux du badge sont groupés
-        g = f"badge{next_id()}"
-
-        # a. partie droite : badge complet, nom centré à droite de l'icône
-        fond = base(
-            "rectangle",
-            x,
-            y,
-            w,
-            BADGE_H,
-            strokeColor=colour,
-            backgroundColor="#ffffff",
-            strokeWidth=2,
-            roundness={"type": 3},
-            groupIds=[g],
-        )
-        texte = text_el(0, 0, name, BADGE_FONT, colour, container=fond)
-        texte["x"] = x + ICON_W + (w - ICON_W - texte["width"]) / 2
-        texte["groupIds"] = [g]
-
-        # b. partie gauche : pastille de l'icône
-        icone_fond = base(
-            "rectangle",
-            x,
-            y,
-            ICON_W,
-            BADGE_H,
-            strokeColor=colour,
-            backgroundColor=colour,
-            strokeWidth=2,
-            roundness={"type": 3},
-            groupIds=[g],
-        )
-        icone = text_el(0, 0, icon, 18, "#ffffff", container=icone_fond)
-        icone["width"] = 20
-        icone["x"] = x + (ICON_W - 20) / 2
-        icone["groupIds"] = [g]
-
+        w = badge(x, y, name)
         x += w + BADGE_GAP
     return y + BADGE_H
 
@@ -276,7 +288,7 @@ def construire_schema():
         "rectangle",
         -30,
         -90,
-        380,
+        420,
         710,
         strokeColor="#646363",
         strokeStyle="dashed",
@@ -299,7 +311,7 @@ def construire_schema():
         gris,
         gris_clair,
     )
-    badges(bases, ["Insee (externe)", "Externe", "SSM"])
+    badges(bases, ["Insee (externe)", "Insee (gestion)", "Externe", "SSM"])
 
     # Étapes de la chaîne
     bleu = "#3b4f7d"
@@ -349,7 +361,7 @@ def construire_schema():
         agreg,
         "right",
         "top",
-        start=(356, -60),
+        start=(396, -60),
         via=[(880, -60)],
         end=(880, 164),
     )
@@ -381,23 +393,24 @@ def ecrire_scene(nom_fichier, construire, files=None):
 
 
 def construire_detail_agregation():
-    """Construit la scène détaillée de l'agrégation : cinq étapes de gauche à droite."""
+    """Construit la scène détaillée de l'agrégation : six étapes de gauche à droite."""
     bleu = "#3b4f7d"
     bleu_clair = "#e8ecf5"
     gris = "#646363"
 
     text_el(0, 0, "Agrégation : les étapes", 34, bleu, align="left")
 
-    # Nom de l'outil, type d'outil (application ou libre service R), description
+    # Nom de l'outil, acteur (badge shield au-dessus), description
     etapes = [
-        ("Diane", "Application", "annualisation et\nrestructuration\ndes données"),
-        ("Arc-CTS", "Application", "standardisation"),
-        ("Thésée", "Application", "déduplication avec\nle secteur privé"),
-        ("Imputations", "Libre service R", "correction des temps\nde travail aberrants"),
-        ("Postprod", "Application", "finalisation de la base\net correctifs aval"),
+        ("Diane", "Insee (DSI)", "annualisation et\nrestructuration\ndes données"),
+        ("Arc-CTS", "Insee (DSI)", "standardisation"),
+        ("Thésée", "Insee (DSI)", "déduplication avec\nle secteur privé"),
+        ("Imputations", "Insee (métier)", "correction des temps\nde travail aberrants"),
+        ("Thésée", "Insee (DSI)", "déduplication avec\nle secteur privé"),
+        ("Postprod", "Insee (métier)", "finalisation de la base\net correctifs aval"),
     ]
     rectangles = []
-    for i, (nom, genre, description) in enumerate(etapes):
+    for i, (nom, acteur, description) in enumerate(etapes):
         x = i * 380
         rect = box(x, 120, 300, 90, nom, bleu, bleu_clair, size=28)
         rectangles.append(rect)
@@ -406,21 +419,21 @@ def construire_detail_agregation():
         texte = text_el(0, 230, description, 20, "#373a3c", align="center")
         texte["x"] = x + 150 - texte["width"] / 2
 
-        # Étiquette du type, au-dessus de la boîte (plus large pour le logo R)
-        largeur_tag = len(genre) * 16 * 0.55 + 28
-        if genre == "Libre service R":
-            largeur_tag += 50
-        box(x, 70, largeur_tag, 36, genre, gris, "#ffffff", size=16, text_color=gris)
-        # Le texte lié de l'étiquette vient d'être ajouté en dernier
-        texte_tag = elements[-1]
+        # Acteur de l'étape, au-dessus de la boîte
+        badge(x, 70, acteur)
 
-        if genre == "Libre service R":
+        if nom == "Imputations":
+            # Étiquette « Libre service R » sous la description (plus large pour le logo R)
+            libelle = "Libre service R"
+            largeur_tag = len(libelle) * 16 * 0.55 + 28 + 50
+            box(x, 300, largeur_tag, 36, libelle, gris, "#ffffff", size=16, text_color=gris)
+            # Le texte lié de l'étiquette vient d'être ajouté en dernier
+            elements[-1]["x"] += 22
             # Logo R à gauche de l'étiquette, texte décalé vers la droite
-            texte_tag["x"] += 22
             base(
                 "image",
                 x + 8,
-                74,
+                304,
                 36,
                 28,
                 fileId="rlogo",
