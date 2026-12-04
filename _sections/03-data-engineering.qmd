@@ -16,14 +16,14 @@ Reis & Housley, *Fundamentals of Data Engineering* (2022)
 
 ::: {.de-key}
 
-- **systèmes et processus** : pas des scripts isolés
-- **information cohérente et de qualité** : pas seulement des fichiers qui sortent
-- **usages en aval** : la finalité guide la technique
+- **systèmes et processus** : une chaîne outillée et rejouable, qui ne dépend pas de la personne qui l'a écrite
+- **information cohérente et de qualité** : des contrôles automatiques et des concepts stables d'un millésime à l'autre
+- **usages en aval** : partir des besoins de la publication, des études et de la diffusion
 
 :::
 
 ::: notes
-La définition insiste sur trois mots. Des systèmes et des processus, donc pas des scripts isolés. Une information cohérente et de qualité. Et des usages en aval : c'est la finalité qui guide la technique, comme on l'a vu avec les trois usages de SIASP.
+La définition insiste sur trois mots. Des systèmes et des processus : une chaîne qu'on peut rejouer et reprendre, même quand son auteur est parti. Une information cohérente et de qualité : des contrôles automatiques, des concepts qui ne bougent pas d'un millésime à l'autre. Et des usages en aval : on part de ce dont ont besoin la publication, les études et la diffusion, comme on l'a vu avec les trois usages de SIASP.
 :::
 
 ## Le cycle de vie du data engineering
