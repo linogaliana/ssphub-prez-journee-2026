@@ -48,7 +48,7 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 ::: {.verdict-side}
 [Enjeu pour la production]{.verdict-kicker}
 
-* Pouvoir facilement définir le périmètre de *« statuts »* qui n'existent pas tels quels dans la source brute
+* Pouvoir **construire des champs finaux qui n'existent pas tels quels** dans la source brute
 * Anticiper les besoins de regroupement utiles au débat public
 :::
 
