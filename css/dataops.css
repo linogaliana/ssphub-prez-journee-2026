@@ -174,7 +174,7 @@
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
 }
 
-/* ---------- Documenter : métadonnées JSON → fiche générée ---------- */
+/* ---------- Documenter : métadonnées JSON → documentation générée ---------- */
 .do-lead {
   max-width: 90%;
   margin: 10px auto 30px auto;
@@ -251,31 +251,17 @@
 .do-dico-json .j-str { color: #00806e; }
 .do-dico-json .j-lit { color: #ec6842; }
 
-.do-dico-fiche { flex: 1; overflow: auto; font-size: 0.45em; line-height: 1.4; color: #373a3c; }
-.do-dico-fiche .f-titre { font-size: 1.25em; font-weight: bold; color: #3b4f7d; }
-.do-dico-fiche code {
-  background: #fff3b0;
-  color: #373a3c;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 0.9em;
+/* Capture de la documentation générée, dans le panneau de droite */
+.reveal .do-dico-doc img.do-screenshot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: top;
+  box-shadow: none;
 }
-.do-dico-fiche .f-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px 0; }
-.do-dico-fiche .f-badges span {
-  padding: 2px 12px;
-  border-radius: 999px;
-  border: 1.5px solid #6886bb;
-  color: #3b4f7d;
-  font-size: 0.85em;
+.reveal .do-dico-doc img.do-zoom.is-zoomed {
+  width: auto;
+  object-fit: initial;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
 }
-.do-dico-fiche .f-badges .f-ok { border-color: #00a08a; color: #00806e; }
-.do-dico-fiche .f-badges .f-ko { border-color: #ec6842; color: #ec6842; }
-.do-dico-fiche .f-desc { margin: 0 0 8px 0; }
-.do-dico-fiche table.f-modalites { width: 100%; margin: 6px 0 0 0; border-collapse: collapse; font-size: 0.9em; }
-.do-dico-fiche .f-modalites td { padding: 3px 8px; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
-.do-dico-fiche .f-modalites td:first-child { width: 1%; white-space: nowrap; }
-.do-dico-fiche .f-pied { margin-top: 12px; font-size: 0.85em; color: #646363; }
-
-/* Documentation en ligne : capture centrée */
-.do-online { text-align: center; }
-.do-online .do-example { text-align: center; }

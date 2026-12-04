@@ -224,28 +224,14 @@ Une seule source, les **métadonnées**, pilote les variables diffusées, les fo
 </div>
 <div class="do-dico-arrow">→</div>
 <div class="do-dico-pane do-dico-doc">
-<div class="do-dico-head">Documentation générée</div>
-<div class="do-dico-fiche"></div>
+<div class="do-dico-head">Documentation générée <span>cliquer pour agrandir</span></div>
+<img src="img/dataops/documentation-siasp.png" class="do-screenshot do-zoom" alt="Documentation technique de SIASP générée à partir des métadonnées : dictionnaire des variables, guide utilisateur, release notes et outil de recherche">
 </div>
 </div>
 ```
 
 ::: notes
-Les métadonnées sont au cœur du processus. À gauche, un extrait du dictionnaire des variables tel qu'il est stocké. À droite, la fiche de documentation qui en est générée automatiquement. Les mêmes métadonnées servent à gérer les variables diffusées et les formats.
-:::
-
-## Documenter : la documentation en ligne {.dataops-slide}
-
-[← Quatre pratiques](#dataops){.dataops-back}
-
-::: {.do-online}
-[Exemple : la documentation technique de SIASP · cliquer pour agrandir]{.do-example}
-
-![](img/dataops/documentation-siasp.png){.do-screenshot .do-zoom alt="Documentation technique de SIASP : dictionnaire des variables, guide utilisateur, release notes et outil de recherche"}
-:::
-
-::: notes
-Le résultat en ligne : dictionnaire des variables, guide utilisateur, release notes et un outil de recherche, tous construits à partir des mêmes métadonnées.
+Les métadonnées sont au cœur du processus. À gauche, un extrait du dictionnaire des variables tel qu'il est stocké. À droite, la documentation technique générée automatiquement à partir de ces métadonnées : dictionnaire des variables, guide utilisateur, release notes, outil de recherche. Les mêmes métadonnées servent à gérer les variables diffusées et les formats.
 :::
 
 ```{=html}
@@ -266,7 +252,7 @@ document.addEventListener('keydown', function (e) {
 
 ```{=html}
 <script>
-// Documenter : la fiche de droite est générée à partir des métadonnées JSON de gauche
+// Documenter : métadonnées JSON affichées par variable, avec coloration
 (function () {
   var bloc = document.querySelector('.do-dico');
   if (!bloc) return;
@@ -274,7 +260,6 @@ document.addEventListener('keydown', function (e) {
   var noms = Object.keys(dico);
   var onglets = bloc.querySelector('.do-dico-tabs');
   var vueJson = bloc.querySelector('.do-dico-json');
-  var fiche = bloc.querySelector('.do-dico-fiche');
 
   function esc(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -289,35 +274,11 @@ document.addEventListener('keydown', function (e) {
   }
 
   function afficher(nom) {
-    var v = dico[nom];
     onglets.querySelectorAll('button').forEach(function (b) {
       b.classList.toggle('is-active', b.dataset.nom === nom);
     });
-    var o = {}; o[nom] = v;
+    var o = {}; o[nom] = dico[nom];
     vueJson.innerHTML = jsonColore(o);
-
-    var html = '<div class="f-titre"><code>' + esc(nom) + '</code> ' + esc(v.libelle) + '</div>';
-    html += '<div class="f-badges">' +
-      '<span>' + esc(v.type) + '</span>' +
-      '<span>' + esc(v.origine) + '</span>' +
-      '<span>' + esc(v.format) + '</span>' +
-      '<span class="' + (v.diffusion ? 'f-ok' : 'f-ko') + '">' +
-      (v.diffusion ? '✅ diffusée' : '⛔ non diffusée') + '</span></div>';
-    html += v.description.split(/\n\n+/).map(function (p) {
-      return '<p class="f-desc">' + esc(p) + '</p>';
-    }).join('');
-    if (v.modalites) {
-      html += '<table class="f-modalites"><tbody>' +
-        Object.keys(v.modalites).map(function (k) {
-          return '<tr><td><code>' + esc(k) + '</code></td><td>' + esc(v.modalites[k]) + '</td></tr>';
-        }).join('') + '</tbody></table>';
-    }
-    var pied = [];
-    if (v.reference) pied.push('Rubrique DSN : <code>' + esc(v.reference) + '</code>');
-    if (v.nomenclature) pied.push('Nomenclature : ' + esc(v.nomenclature));
-    if (v.publication) pied.push('Publication : ' + esc(v.publication));
-    if (pied.length) html += '<div class="f-pied">' + pied.join(' · ') + '</div>';
-    fiche.innerHTML = html;
   }
 
   noms.forEach(function (nom) {
