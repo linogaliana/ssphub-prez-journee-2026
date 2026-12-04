@@ -21,10 +21,12 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 :::
 
 ::: {.quiz-option}
-[D]{.quiz-letter} 1,4 million
+[D]{.quiz-letter} 68,4 millions
 :::
 
 :::
+
+<br>
 
 ```{=html}
 <div class="quiz-feedback" aria-live="polite">
@@ -71,101 +73,16 @@ Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, 
 Sources : Insee Premières n° 2100 (FPE), 2101 (FPT), 2102 (FPH), mai 2026 ; source Siasp, Insee. Champ : France hors Mayotte, hors militaires, apprentis et internes.
 :::
 
-::: {.quiz-answer .quiz-answer-compact .fragment data-fragment-index="3"}
-**B = FPE** (plus de cadres) · **C = FPT** (≈ 3/4 de catégorie C) · **A = FPH** (Ségur 2020). Euros constants, EQTP, champ, chaînage des évolutions : **chaque courbe est un choix de traitement.**
-:::
-
-::: notes
-Tableau des données (salaire net mensuel moyen en EQTP, euros constants 2024) :
-
-| Année | FPE | FPT | FPH |
-|---|---|---|---|
-| 2011 | 3 027 | 2 284 | 2 700 |
-| 2012 | 3 003 | 2 273 | 2 692 |
-| 2013 | 2 982 | 2 270 | 2 684 |
-| 2014 | 2 976 | 2 289 | 2 687 |
-| 2015 | 2 988 | 2 307 | 2 708 |
-| 2016 | 2 994 | 2 316 | 2 719 |
-| 2017 | 3 024 | 2 339 | 2 727 |
-| 2018 | 2 988 | 2 318 | 2 700 |
-| 2019 | 2 985 | 2 327 | 2 678 |
-| 2020 | 3 014 | 2 346 | 2 836 |
-| 2021 | 3 020 | 2 334 | 2 916 |
-| 2022 | 2 954 | 2 309 | 2 904 |
-| 2023 | 2 941 | 2 287 | 2 877 |
-| 2024 | 3 018 | 2 317 | 2 896 |
-
-Source : Insee, Siasp, figure 2 des Insee Premières n° 2100, 2101 et 2102.
-
-- Le saut de la FPH en 2020 est l'effet des accords du Ségur de la santé, pas une dynamique salariale générale.
-- Les niveaux sont recalculés en chaînant les évolutions annuelles : le choix de cette méthode est un choix de traitement, à documenter.
-:::
-
-## Quiz 3 · Contractuels : quelle part en 2033 ? {.quiz-slide background-color="#060b3a" background-gradient="radial-gradient(ellipse at 50% 35%, rgba(70, 95, 220, 0.55) 0%, rgba(20, 28, 95, 0) 65%), radial-gradient(ellipse at 50% 120%, rgba(40, 60, 170, 0.35) 0%, rgba(6, 11, 58, 0) 60%), #060b3a"}
-
-::: {.quiz-source}
-Source : Cour des comptes, rapport public thématique « La montée en puissance des agents contractuels : une fonction publique en mutation (2019-2024) », juin 2026.
-:::
-
-::: {.quiz-question}
-Au rythme actuel, quelle part des agents publics seront contractuels en 2033 ?
-:::
-
-::: {.quiz-options}
-
-::: {.quiz-option}
-[A]{.quiz-letter} 20 %
-:::
-
-::: {.quiz-option}
-[B]{.quiz-letter} 24 %
-:::
-
-::: {.quiz-option data-correct="true"}
-[C]{.quiz-letter} au moins un tiers
-:::
-
-::: {.quiz-option}
-[D]{.quiz-letter} la moitié
-:::
-
-:::
-
-```{=html}
-<div class="quiz-feedback" aria-live="polite">
-  <img class="quiz-feedback-good" src="img/quiz/dumbledore.png" alt="Dumbledore : 100 points pour le SSPHub">
-  <img class="quiz-feedback-bad" src="img/quiz/rogue.png" alt="Rogue : on n'a pas lu les publications ?">
-</div>
-```
-
-:::: {.quiz-answer .verdict .fragment}
-
-::: {.verdict-main}
-[La réponse]{.verdict-kicker}
-
-[**Au moins un tiers** de contractuels en 2033, au rythme actuel.]{.verdict-headline}
-
-[[[17 %]{.mark-value}[fin 2011]{.mark-label}]{.mark .mark-below style="left: 23.3%"}[[20 %]{.mark-value}[projection Cour 2020, déjà dépassée]{.mark-label}]{.mark .mark-above .mark-muted style="left: 33.3%"}[[24 %]{.mark-value}[2024]{.mark-label}]{.mark .mark-below style="left: 46.7%"}[[≥ 33 %]{.mark-value}[2033]{.mark-label}]{.mark .mark-above .mark-target style="left: 76.7%"}]{.verdict-scale}
-:::
-
 ::: {.verdict-side}
-[Entre 2011 et 2022]{.verdict-kicker}
+[Enjeu pour la production]{.verdict-kicker}
 
-[[+36,6 %]{.figure-value}[contractuels]{.figure-label}]{.verdict-figure .is-up}
-
-[[−0,6 %]{.figure-value}[fonctionnaires]{.figure-label}]{.verdict-figure .is-down}
+* Avoir des concepts et résultats qui ne souffrent pas de changements de sources
+* Permettre à d'autres acteurs de construire des analyses complémentaires aux cadrages initiaux
 :::
 
-[Le rapport s'appuie sur les publications Insee/DGAFP issues de Siasp, dont l'Insee Première du quiz 1.]{.verdict-footnote}
+## Que produit-on ? 
 
-::::
 
-::: notes
-La chaîne de production de l'information est la suivante : même base Siasp, puis Insee Première, puis rapport annuel DGAFP, puis Cour des comptes.
-
-- Un même fichier de gestion alimente l'Insee, la DGAFP et la Cour des comptes.
-- Une projection n'est fiable que si les séries sont comparables dans le temps : d'où l'importance des définitions du quiz 1 et des ruptures de série du quiz 2.
-:::
 
 ## Une base, trois exigences
 

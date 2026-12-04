@@ -21,3 +21,6 @@ _output/
 **/*.quarto_ipynb
 __pycache__/
 /.luarc.json
+
+
+audio/
