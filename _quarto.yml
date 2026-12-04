@@ -5,6 +5,7 @@ project:
     - "_extensions/"
     - "css/"
     - "img/"
+    - "audio/"
     - "*.html"
     - "*_files/"
   render:
@@ -43,7 +44,9 @@ height: 1080
 
 css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css]
 
-include-after-body: _quiz-script.html
+include-after-body:
+  - _quiz-script.html
+  - _quiz-audio.html
 
 revealjs-plugins:
   - pointer
