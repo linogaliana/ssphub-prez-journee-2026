@@ -139,7 +139,7 @@ Deux niveaux. Le recettage systématique vérifie chaque évolution de la chaîn
 ::: {.do-card .dc-obs}
 [Du *logging* partout]{.do-card-title}
 
-Dans toute la chaîne métier : `logger` en R, `logging` en Python.
+Dans toute la chaîne métier : {{< fa brands r-project >}} `logger`, {{< fa brands python >}} `logging`.
 :::
 
 ::: {.do-card .dc-obs}
