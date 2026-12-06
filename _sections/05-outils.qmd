@@ -1,5 +1,76 @@
 # Les outils : une *stack* légère avant tout {background-color="#3b4f7d"}
 
+## De 2013 à 2026 : la *stack* a fondu {.outils .gta-slide}
+
+::::: {.gta}
+
+![](img/outils/gta-2013.jpg){.gta-img alt="Logo de GTA V, sorti en 2013"}
+
+:::: {.gta-panel .gta-2013}
+[2013]{.gta-year}
+
+::: {.landscape}
+
+::: {.ls-box}
+[Stockage]{.ls-title}
+
+HDFS · HBase · Cassandra · MongoDB
+:::
+
+::: {.ls-box}
+[Calcul]{.ls-title}
+
+Hadoop MapReduce · YARN · Pig · Hive · Impala · Spark
+:::
+
+::: {.ls-box}
+[Ingestion]{.ls-title}
+
+Sqoop · Flume · Kafka · Storm
+:::
+
+::: {.ls-box}
+[Orchestration]{.ls-title}
+
+Oozie · ZooKeeper · Ambari · Cron
+:::
+
+::: {.ls-box}
+[Analyse]{.ls-title}
+
+Python · pandas · R · Mahout · SAS
+:::
+
+::: {.ls-box}
+[Infrastructure]{.ls-title}
+
+Clusters sur site · Cloudera · Hortonworks · MapR
+:::
+
+:::
+
+[D'après le *Big Data Landscape* de Matt Turck et Shivon Zilis]{.gta-source}
+::::
+
+![](img/outils/gta-2026.jpg){.gta-img alt="Logo de GTA VI, sorti en 2026"}
+
+:::: {.gta-panel .gta-2026}
+[2026]{.gta-year}
+
+::: {.stack-2026}
+[{{< fa brands linux >}} Linux]{.stack-item}
+[{{< fa brands docker >}} Docker]{.stack-item}
+[{{< fa brands python >}} Python]{.stack-item}
+[[🦆]{.stack-emoji} DuckDB]{.stack-item}
+:::
+::::
+
+:::::
+
+::: notes
+En 2013, faire du *big data* voulait dire assembler un écosystème entier : stockage distribué, moteurs de calcul, outils d'ingestion, d'orchestration. En 2026, pour des volumes comme ceux de SIASP, un Linux, Docker, Python et DuckDB suffisent.
+:::
+
 ## Approche générale: bonnes pratiques dans le *cloud* {.outils}
 
 ::::: {.approche-grid}
