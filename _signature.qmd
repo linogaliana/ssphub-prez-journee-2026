@@ -14,8 +14,6 @@
 
 ::: {.merci-questions}
 ![](img/merci/chat-questions.png){.merci-chat alt="Un chat installé sur son arbre à chat : « Any questions? »"}
-
-[Des questions ?]{.merci-cta}
 :::
 
 :::
