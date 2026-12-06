@@ -264,7 +264,7 @@
 .reveal .merci-github:hover { color: #3b4f7d; }
 
 /**************** Slide de titre : profil GitHub ****************/
-/* Portrait rond à droite du titre */
+/* Mème rond à droite du titre */
 .reveal #title-slide::before {
   content: "";
   position: absolute;
@@ -274,9 +274,10 @@
   height: 380px;
   transform: translateY(-50%);
   border-radius: 50%;
-  border: 8px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  background: url("../img/merci/profil.png") center / cover no-repeat;
+  /* Rouge repris du fond du mème, en anneau et en halo sur le bleu */
+  border: 10px solid #db3a23;
+  box-shadow: 0 0 0 10px rgba(219, 58, 35, 0.25), 0 0 80px 20px rgba(219, 58, 35, 0.35);
+  background: url("../img/titre/crying-jordan.jpg") center 30% / cover no-repeat;
 }
 /* Le nom renvoie vers GitHub ; l'identifiant s'affiche discrètement dessous */
 .reveal #title-slide .quarto-title-author-name a {
