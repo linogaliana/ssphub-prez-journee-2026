@@ -1,4 +1,16 @@
 <script>
+// Zoom ouvert (code ou capture) : un clic hors de l'élément agrandi le referme,
+// sans déclencher l'action de ce qui se trouve dessous
+document.addEventListener('click', function (e) {
+  var ouverts = document.querySelectorAll('.reveal .is-zoomed');
+  if (!ouverts.length) return;
+  var dedans = Array.prototype.some.call(ouverts, function (el) { return el.contains(e.target); });
+  if (dedans) return;
+  ouverts.forEach(function (el) { el.classList.remove('is-zoomed'); });
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+
 // Clic sur un bloc de code : agrandi sur toute la diapositive ; clic ou Échap pour refermer
 // (le bouton de copie est ignoré pour ne pas déclencher le zoom)
 document.addEventListener('click', function (e) {
