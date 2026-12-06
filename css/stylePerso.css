@@ -259,3 +259,33 @@
   font-weight: bold;
   color: #ec6842;
 }
+
+/**************** Slide de titre : profil GitHub ****************/
+/* Portrait rond à droite du titre */
+.reveal #title-slide::before {
+  content: "";
+  position: absolute;
+  right: 160px;
+  top: 50%;
+  width: 380px;
+  height: 380px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: url("../img/merci/profil.png") center / cover no-repeat;
+}
+/* Le nom renvoie vers GitHub ; l'identifiant s'affiche discrètement dessous */
+.reveal #title-slide .quarto-title-author-name a {
+  color: #ffffff;
+  text-decoration: none;
+}
+.reveal #title-slide .quarto-title-author-name a::after {
+  content: "\f09b  linogaliana";
+  display: block;
+  margin-top: 8px;
+  font-family: "Font Awesome 6 Brands", "Open Sans", sans-serif;
+  font-size: 0.7em;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.7);
+}
