@@ -43,7 +43,8 @@ Partir des métadonnées pour tout générer
 :::
 
 ::: {.de-takeaway .fragment}
-Détecter les incohérences le plus tôt possible, pas à la fin de la chaîne. Être en mesure de comprendre le moment et le lieu de l'introduction d'une régression.
+Détecter les incohérences le plus tôt possible, pas à la fin de la chaîne.\
+Être en mesure de comprendre le moment et le lieu de l'introduction d'une régression ou l'endroit idéal pour proposer un correctif.
 :::
 
 ::: notes
