@@ -61,6 +61,7 @@ Clusters sur site · Cloudera · Hortonworks · MapR
 [{{< fa brands linux >}} Linux]{.stack-item}
 [{{< fa brands docker >}} Docker]{.stack-item}
 [{{< fa brands python >}} Python]{.stack-item}
+[{{< fa brands r-project >}} R]{.stack-item}
 [{{< iconify vscode-icons:file-type-duckdb >}} DuckDB]{.stack-item}
 :::
 ::::
@@ -68,7 +69,7 @@ Clusters sur site · Cloudera · Hortonworks · MapR
 :::::
 
 ::: notes
-En 2013, faire du *big data* voulait dire assembler un écosystème entier : stockage distribué, moteurs de calcul, outils d'ingestion, d'orchestration. En 2026, pour des volumes comme ceux de SIASP, un Linux, Docker, Python et DuckDB suffisent.
+En 2013, faire du *big data* voulait dire assembler un écosystème entier : stockage distribué, moteurs de calcul, outils d'ingestion, d'orchestration. En 2026, pour des volumes comme ceux de SIASP, un Linux, Docker, Python ou R et DuckDB suffisent.
 :::
 
 ## Approche générale: bonnes pratiques dans le *cloud* {.outils}
