@@ -1,0 +1,40 @@
+/* ==================== Blocs de code (fences ```python / ```sql) ==================== */
+/* Fond sombre et zoom au clic. Ce fichier est chargé en dernier : il surcharge
+   .reveal section.dataops-slide pre (dataops.css) et .reveal section.outils pre code (outils.css).
+   Sélecteurs limités à div.sourceCode : pre.do-dico-json n'est pas concerné. */
+
+/* ---------- État normal : fond sombre ---------- */
+.reveal section div.sourceCode,
+.reveal section div.sourceCode pre.sourceCode {
+  background: #0d1117;
+  color: #e6edf3;
+  border-left: none;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: zoom-in;
+}
+.reveal section div.sourceCode pre.sourceCode {
+  margin: 0;
+}
+.reveal section div.sourceCode pre.sourceCode code {
+  background: transparent;
+  color: #e6edf3;
+}
+
+/* ---------- État zoomé : bloc agrandi sur la diapositive ---------- */
+.reveal div.sourceCode.is-zoomed {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 90%;
+  height: fit-content;
+  max-height: 92%;
+  overflow: auto;
+  z-index: 100;
+  cursor: zoom-out;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+}
+.reveal section div.sourceCode.is-zoomed pre.sourceCode code {
+  font-size: 1.1em;
+  max-height: none;
+}

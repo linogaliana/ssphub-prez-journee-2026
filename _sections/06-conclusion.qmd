@@ -1,37 +1,13 @@
 # Conclusion {background-color="#3b4f7d"}
 
-## La finalité guide la technique
+> "Citius, Altius, Fortius"
 
-::: {.takeaways}
+* Le *data engineering* offre une approche et des outils pertinents pour nos chaînes de production
+* Extension des apports du *software engineering* aux chaînes *data*
+* Nécessaire pour nourrir de manière transparente le reste de la chaine de valeur *data* (*data scientists* et *data analysts* notamment)
 
-::: {.takeaway .fragment}
-[1]{.takeaway-num}
+::: {.callout-note}
+## Un bémol
 
-**Partir des usages**
-
-Une définition, une série longue ou une projection imposent chacune leurs contraintes au pipeline.
-:::
-
-::: {.takeaway .fragment}
-[2]{.takeaway-num}
-
-**Penser cycle de vie**
-
-Des étapes découplées, relançables, testées et documentées.
-:::
-
-::: {.takeaway .fragment}
-[3]{.takeaway-num}
-
-**Outiller simplement**
-
-Stockage objet + Parquet, DuckDB, SQL versionné, un orchestrateur léger en R ou Python.
-:::
-
-:::
-
-::: notes
-- Retour aux trois usages de SIASP : c'est la finalité qui dicte la technique, pas l'inverse.
-- Le cycle de vie et les principes d'ingénierie de données rendent la chaîne reproductible et contrôlable.
-- Merci. Je vous invite maintenant à poser vos questions.
+Nous traitons la partie « facile » du *data engineering* : pas d'ingestion en temps réel, pas de contrainte de latence sur la mise à disposition du produit.
 :::

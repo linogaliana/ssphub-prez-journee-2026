@@ -51,7 +51,7 @@ Conteneurs (Onyxia) et environnements virtuels
 
 ## DuckDB au cœur {.outils}
 
-![Source : cours ENSAE, d'après MotherDuck](img/ensae/duckdb-intero.png){height="560" fig-align="center"}
+![Source : [cours de mise en production (ENSAE / ENSAI)](https://ensae-reproductibilite.github.io/)](img/ensae/duckdb-intero.png){height="560" fig-align="center"}
 
 ::: {.tool-cards}
 
