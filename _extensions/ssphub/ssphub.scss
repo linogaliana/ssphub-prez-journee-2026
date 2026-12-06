@@ -71,10 +71,10 @@ $dark-bg-code-color: $ssphub-turquoise !default;
     height: 8px;
     margin-top: 30px;
     border-radius: 4px;
-    background-color: #00a08a;
+    background-color: #ec6842;
 }
 .reveal #title-slide .subtitle {
-    color: #7fe3d3;
+    color: #e3eaf7;
     font-size: 1.3em;
     font-weight: normal;
     max-width: 1400px;
@@ -87,6 +87,11 @@ $dark-bg-code-color: $ssphub-turquoise !default;
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+}
+.reveal #title-slide .quarto-title-author,
+.reveal #title-slide .quarto-title-author-name {
+    padding-left: 0;
+    margin-left: 0;
 }
 .reveal #title-slide .quarto-title-author-name {
     color: #ffffff;
@@ -106,4 +111,11 @@ $dark-bg-code-color: $ssphub-turquoise !default;
 }
 .reveal .slide-number {
     color: #6886bb;
+}
+// Slides à fond sombre (titre, sections) : pied de page et numéro lisibles
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .footer a,
+.reveal.has-dark-background .slide-number,
+.reveal.has-dark-background .slide-number a {
+    color: rgba(255, 255, 255, 0.85);
 }
