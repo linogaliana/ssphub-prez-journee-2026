@@ -1,5 +1,21 @@
-## Merci ! {.unnumbered}
+## Merci ! {.unnumbered .merci-slide}
 
-Lino Galiana · <siasp@insee.fr>
+::: {.merci}
 
-Pour aller plus loin : [ensae-reproductibilite.github.io](https://ensae-reproductibilite.github.io/website/) · [ssphub.fr](https://ssphub.fr)
+::: {.merci-auteur}
+![](img/merci/profil.png){.merci-photo alt="Portrait dessiné de Lino Galiana"}
+
+[Lino Galiana]{.merci-nom}
+
+[*Data scientist*, Insee]{.merci-role}
+
+[{{< fa brands github >}} linogaliana](https://github.com/linogaliana){.merci-github}
+:::
+
+::: {.merci-questions}
+![](img/merci/chat-questions.png){.merci-chat alt="Un chat installé sur son arbre à chat : « Any questions? »"}
+
+[Des questions ?]{.merci-cta}
+:::
+
+:::

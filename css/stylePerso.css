@@ -205,3 +205,57 @@
 .reveal .slides section > h2 {
   margin-bottom: 55px;
 }
+
+/**************** Slide « Merci ! » ****************/
+.merci {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 40px;
+}
+.merci p { margin: 0; }
+.merci-auteur { text-align: center; }
+.reveal img.merci-photo {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  margin: 0 auto 30px auto;
+}
+.merci-nom {
+  display: block;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #3b4f7d;
+}
+.merci-role {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8em;
+  color: #646363;
+}
+.reveal .merci-github {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 0.55em;
+  color: #9a9a9a;
+  text-decoration: none;
+}
+.reveal .merci-github:hover { color: #3b4f7d; }
+.merci-questions { text-align: center; }
+.reveal img.merci-chat {
+  max-height: 620px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+}
+.merci-cta {
+  display: block;
+  margin-top: 24px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #ec6842;
+}
