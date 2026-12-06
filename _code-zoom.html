@@ -1,0 +1,23 @@
+<script>
+// Clic sur un bloc de code : agrandi sur toute la diapositive ; clic ou Échap pour refermer
+// (le bouton de copie est ignoré pour ne pas déclencher le zoom)
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.code-copy-button')) return;
+  var bloc = e.target.closest('.reveal div.sourceCode');
+  if (bloc) bloc.classList.toggle('is-zoomed');
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.reveal div.sourceCode.is-zoomed').forEach(function (bloc) {
+    bloc.classList.remove('is-zoomed');
+  });
+}, true);
+// Changement de diapositive : refermer tout bloc resté agrandi
+if (window.Reveal) {
+  Reveal.on('slidechanged', function () {
+    document.querySelectorAll('.reveal div.sourceCode.is-zoomed').forEach(function (bloc) {
+      bloc.classList.remove('is-zoomed');
+    });
+  });
+}
+</script>

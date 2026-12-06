@@ -42,12 +42,15 @@ code-copy: true
 width: 1920
 height: 1080
 
-css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css]
+css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css, css/code.css]
+
+highlight-style: github-dark
 
 include-after-body:
   - _quiz-script.html
   - _quiz-audio.html
   - _excalidraw-detail.html
+  - _code-zoom.html
 
 revealjs-plugins:
   - pointer
