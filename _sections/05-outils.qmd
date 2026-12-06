@@ -61,7 +61,7 @@ Clusters sur site · Cloudera · Hortonworks · MapR
 [{{< fa brands linux >}} Linux]{.stack-item}
 [{{< fa brands docker >}} Docker]{.stack-item}
 [{{< fa brands python >}} Python]{.stack-item}
-[[🦆]{.stack-emoji} DuckDB]{.stack-item}
+[{{< iconify vscode-icons:file-type-duckdb >}} DuckDB]{.stack-item}
 :::
 ::::
 
