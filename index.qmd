@@ -3,6 +3,8 @@ title: "Le data engineer en conditions réelles"
 subtitle: "Dompter un pipeline de production statistique"
 author: "Lino Galiana"
 date: "2026-12-03"
+title-slide-attributes:
+  data-background-color: "#3b4f7d"
 slide-tone: false # for blind readers
 chalkboard: false # press the B key to toggle chalkboard
 jump-to-slide: true # press "g" to jump and the number of slide

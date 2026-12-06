@@ -27,6 +27,14 @@
   color: #373a3c;
   box-shadow: 0 10px 26px rgba(20, 30, 80, 0.08);
   position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Survol : la carte grossit légèrement et passe au-dessus de ses voisines */
+.reveal .data-product-slide .dp-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 18px 40px rgba(20, 30, 80, 0.18);
+  z-index: 2;
 }
 
 /* Barre d'accent en haut de carte, colorée par colonne */
