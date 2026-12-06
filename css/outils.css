@@ -167,15 +167,34 @@
 
 .reveal .conclusion-devise {
   display: block;
-  margin-top: 40px;
-  font-size: 1.3em;
+  margin-top: 10px;
+  font-size: 0.8em;
   font-style: italic;
-  color: #7fe3d3;
+  color: #00a08a;
+}
+
+.takeaways .takeaway {
+  padding: 30px 36px;
+  text-align: center;
 }
 
 .takeaways .takeaway p {
   margin: 0;
   line-height: 1.45;
+}
+
+.takeaways .takeaway-num {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  font-size: 1.6em;
+}
+
+.takeaways .takeaway strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.1em;
+  color: #3b4f7d;
 }
 
 .conclusion-bemol {
