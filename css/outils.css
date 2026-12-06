@@ -162,3 +162,47 @@
   grid-row: span 2;
   text-align: center;
 }
+
+/****************Conclusion : devise et bémol*********************/
+
+.reveal .conclusion-devise {
+  display: block;
+  margin-top: 40px;
+  font-size: 1.3em;
+  font-style: italic;
+  color: #7fe3d3;
+}
+
+.takeaways .takeaway p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.conclusion-bemol {
+  width: fit-content;
+  max-width: 85%;
+  margin: 60px auto 0 auto;
+  padding: 24px 40px;
+  background: #ffffff;
+  border-left: 12px solid #ec6842;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 0.7em;
+  line-height: 1.45;
+  color: #373a3c;
+  text-align: left;
+}
+
+.conclusion-bemol p {
+  margin: 0;
+}
+
+.conclusion-bemol .bemol-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ec6842;
+}
