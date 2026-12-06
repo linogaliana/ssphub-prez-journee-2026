@@ -8,7 +8,7 @@
 
 ![](img/outils-code-config-donnees.excalidraw.json){height="560" alt="Trois briques, Code, Données et Configuration, alimentent l'environnement d'exécution, qui produit les outputs."}
 
-[Source : cours ENSAE *Mise en production des projets de data science*]{.source}
+[Source : cours ENSAE *Mise en production des projets de data science* (Lino Galiana, Romain Avouac et Nathan Randriamanana)]{.source}
 
 :::
 
@@ -51,7 +51,7 @@ Conteneurs (Onyxia) et environnements virtuels
 
 ## DuckDB au cœur {.outils}
 
-![Source : [cours de mise en production (ENSAE / ENSAI)](https://ensae-reproductibilite.github.io/)](img/ensae/duckdb-intero.png){height="560" fig-align="center"}
+![Source : [cours de mise en production (ENSAE / ENSAI)](https://ensae-reproductibilite.github.io/), Lino Galiana, Romain Avouac et Nathan Randriamanana](img/ensae/duckdb-intero.png){height="560" fig-align="center"}
 
 ::: {.tool-cards}
 

@@ -3,7 +3,7 @@
 ::: {.pd-quote}
 *"La mise en production est entendue, de manière abstraite, comme une manière de [faire vivre]{.pd-t1} [une application]{.pd-t2} [dans l'espace]{.pd-t3} [de ses utilisateurs]{.pd-t4}"*.
 
-[*Mise en production des projets de data science*, cours à l'ENSAE et l'ENSAI](https://ensae-reproductibilite.github.io/website/chapters/introduction.html){.pd-source}
+[*Mise en production des projets de data science*, cours à l'ENSAE et l'ENSAI (Lino Galiana, Romain Avouac et Nathan Randriamanana)](https://ensae-reproductibilite.github.io/website/chapters/introduction.html){.pd-source}
 :::
 
 :::: {.pd-terms}
