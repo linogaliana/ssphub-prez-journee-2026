@@ -207,58 +207,61 @@
 }
 
 /**************** Slide « Merci ! » ****************/
-.merci {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  margin-top: 40px;
-}
+/* Le chat occupe la slide ; le profil reste discret en haut à droite */
+.merci { margin-top: 10px; }
 .merci p { margin: 0; }
-.merci-auteur { text-align: center; }
-.reveal img.merci-photo {
-  width: 320px;
-  height: 320px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 8px solid #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  margin: 0 auto 30px auto;
-}
-.merci-nom {
-  display: block;
-  font-size: 1.2em;
-  font-weight: bold;
-  color: #3b4f7d;
-}
-.merci-role {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.8em;
-  color: #646363;
-}
-.reveal .merci-github {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 0.55em;
-  color: #9a9a9a;
-  text-decoration: none;
-}
-.reveal .merci-github:hover { color: #3b4f7d; }
 .merci-questions { text-align: center; }
 .reveal img.merci-chat {
-  max-height: 620px;
+  max-height: 760px;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   margin: 0 auto;
 }
 .merci-cta {
   display: block;
-  margin-top: 24px;
-  font-size: 1.1em;
+  margin-top: 20px;
+  font-size: 1em;
   font-weight: bold;
   color: #ec6842;
 }
+.merci-auteur {
+  position: absolute;
+  top: 0;
+  right: 40px;
+  display: grid;
+  grid-template-columns: 120px auto;
+  column-gap: 22px;
+  align-items: center;
+  text-align: left;
+}
+.reveal img.merci-photo {
+  grid-row: span 3;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin: 0;
+}
+.merci-auteur > p:first-child { grid-row: span 3; }
+.merci-nom {
+  display: block;
+  font-size: 0.6em;
+  font-weight: bold;
+  color: #3b4f7d;
+}
+.merci-role {
+  display: block;
+  font-size: 0.45em;
+  color: #646363;
+}
+.reveal .merci-github {
+  font-size: 0.42em;
+  color: #9a9a9a;
+  text-decoration: none;
+}
+.reveal .merci-github:hover { color: #3b4f7d; }
 
 /**************** Slide de titre : profil GitHub ****************/
 /* Portrait rond à droite du titre */
@@ -281,10 +284,9 @@
   text-decoration: none;
 }
 .reveal #title-slide .quarto-title-author-name a::after {
-  content: "\f09b  linogaliana";
+  content: "github.com/linogaliana";
   display: block;
   margin-top: 8px;
-  font-family: "Font Awesome 6 Brands", "Open Sans", sans-serif;
   font-size: 0.7em;
   font-weight: normal;
   color: rgba(255, 255, 255, 0.7);
