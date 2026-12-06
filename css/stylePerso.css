@@ -277,9 +277,24 @@
   /* Rouge repris du fond du mème, en anneau et en halo sur le bleu */
   border: 10px solid #db3a23;
   box-shadow: 0 0 0 10px rgba(219, 58, 35, 0.25), 0 0 80px 20px rgba(219, 58, 35, 0.35);
-  background: url("../img/titre/crying-jordan.jpg") center 30% / cover no-repeat;
+  background: url("../img/titre/crying-jordan.jpg") 56% 36% / 175% auto no-repeat;
+  background-color: #db3a23;
 }
-/* Le nom renvoie vers GitHub ; l'identifiant s'affiche discrètement dessous */
+/* Le nom renvoie vers linogaliana.fr ; l'identifiant GitHub s'affiche discrètement dessous */
+.reveal #title-slide .quarto-title-author-name {
+  position: relative;
+}
+/* Logo GitHub, aligné sur la ligne de l'identifiant */
+.reveal #title-slide .quarto-title-author-name::before {
+  content: "\f09b";
+  position: absolute;
+  left: 0;
+  bottom: 0.18em;
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+  font-size: 0.75em;
+  color: rgba(255, 255, 255, 0.7);
+}
 .reveal #title-slide .quarto-title-author-name a {
   color: #ffffff;
   text-decoration: none;
@@ -288,6 +303,8 @@
   content: "github.com/linogaliana";
   display: block;
   margin-top: 8px;
+  padding-left: 1.6em;
+  font-family: var(--r-code-font);
   font-size: 0.7em;
   font-weight: normal;
   color: rgba(255, 255, 255, 0.7);

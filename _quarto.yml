@@ -31,7 +31,7 @@ transition-speed: slow
 number-sections: false
 from: markdown+emoji
 
-footer: "Le data engineer en conditions réelles, journée du SSPHub (décembre 2026)"
+footer: "[Lino Galiana](https://linogaliana.fr) · Le data engineer en conditions réelles, journée du SSPHub (décembre 2026)"
 
 link-external-newwindow: true
 
