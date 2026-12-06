@@ -241,6 +241,8 @@
   margin: 0;
   overflow: auto;
   box-shadow: none;
+  border-left: none;
+  border-radius: 0;
   background: transparent;
   font-size: 0.36em;
   line-height: 1.4;
