@@ -56,12 +56,12 @@ Source : Insee Première n° 2094, « L'emploi dans la fonction publique en 2024
 
 ::::
 
-## Quiz 2 · Quelle courbe pour quel versant ? {.quiz2-slide}
+## Quiz 2 · Quelle dynamique salariale pour quel versant ? {.quiz2-slide}
 
 ::::: {.quiz2-layout}
 
 :::: {.quiz2-chart}
-Salaire net mensuel moyen en EQTP, en euros constants 2024. A, B, C = FPE, FPT, FPH ?
+*Salaire net mensuel moyen en EQTP, en euros constants 2024*
 
 {{< include _sections/_quiz-salaires-svg.qmd >}}
 

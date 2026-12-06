@@ -1,8 +1,8 @@
 /*-- scss:defaults --*/
 
 // Fonts
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-$ssphub-font: 'Source Sans 3', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+$ssphub-font: 'Open Sans', sans-serif;
 $font-family-sans-serif: $ssphub-font !default;
 $presentation-font-family: $ssphub-font !default;
 $presentation-heading-font-family: $ssphub-font !default;
@@ -44,15 +44,65 @@ $dark-bg-code-color: $ssphub-turquoise !default;
     padding-bottom: 8px;
 }
 
-#title-slide .title {
-    color: #3b4f7d;
+// Title slide
+.reveal #title-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    box-sizing: border-box;
+    padding-left: 120px;
+    padding-right: 120px;
 }
-#title-slide .subtitle {
-    color: #6886bb;
+.reveal #title-slide .title {
+    color: #ffffff;
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 1100px;
+    margin: 0;
+    text-align: left;
 }
-.quarto-title-author-name {
-    color: #ec6842;
+.reveal #title-slide .title::after {
+    content: "";
+    display: block;
+    width: 160px;
+    height: 8px;
+    margin-top: 30px;
+    border-radius: 4px;
+    background-color: #db3a23;
+}
+.reveal #title-slide .subtitle {
+    color: #ffffff;
+    font-size: 1.3em;
+    font-weight: normal;
+    max-width: 1100px;
+    margin: 30px 0 0 0;
+    text-align: left;
+}
+.reveal #title-slide .quarto-title-authors {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+.reveal #title-slide .quarto-title-author,
+.reveal #title-slide .quarto-title-author-name {
+    padding-left: 0;
+    margin-left: 0;
+}
+.reveal #title-slide .quarto-title-author-name {
+    color: #ffffff;
     font-weight: bold;
+    font-size: 0.9em;
+}
+.reveal #title-slide .date {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.7em;
+    margin: 12px 0 0 0;
+    text-align: left;
 }
 
 .reveal .footer {
@@ -61,4 +111,11 @@ $dark-bg-code-color: $ssphub-turquoise !default;
 }
 .reveal .slide-number {
     color: #6886bb;
+}
+// Slides à fond sombre (titre, sections) : pied de page et numéro lisibles
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .footer a,
+.reveal.has-dark-background .slide-number,
+.reveal.has-dark-background .slide-number a {
+    color: rgba(255, 255, 255, 0.85);
 }

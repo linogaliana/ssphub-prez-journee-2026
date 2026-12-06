@@ -1,37 +1,37 @@
-# Conclusion {background-color="#3b4f7d"}
+## Conclusion
 
-## La finalité guide la technique
+[« Citius, Altius, Fortius »]{.conclusion-devise}
 
 ::: {.takeaways}
 
-::: {.takeaway .fragment}
+::: {.takeaway}
 [1]{.takeaway-num}
 
-**Partir des usages**
+**Une approche pertinente**
 
-Une définition, une série longue ou une projection imposent chacune leurs contraintes au pipeline.
+Des méthodes et des outils adaptés à nos chaînes de production
 :::
 
-::: {.takeaway .fragment}
+::: {.takeaway}
 [2]{.takeaway-num}
 
-**Penser cycle de vie**
+**L'héritage du *software engineering***
 
-Des étapes découplées, relançables, testées et documentées.
+Ses apports étendus aux chaînes *data*
 :::
 
-::: {.takeaway .fragment}
+::: {.takeaway}
 [3]{.takeaway-num}
 
-**Outiller simplement**
+**Au service de la chaîne de valeur**
 
-Stockage objet + Parquet, DuckDB, SQL versionné, un orchestrateur léger en R ou Python.
+Nourrir de manière transparente *data scientists* et *data analysts*
 :::
 
 :::
 
-::: notes
-- Retour aux trois usages de SIASP : c'est la finalité qui dicte la technique, pas l'inverse.
-- Le cycle de vie et les principes d'ingénierie de données rendent la chaîne reproductible et contrôlable.
-- Merci. Je vous invite maintenant à poser vos questions.
+::: {.conclusion-bemol .fragment}
+[Un bémol]{.bemol-label}
+
+Nous traitons la partie « facile » du *data engineering* : pas d'ingestion en temps réel, pas de contrainte de latence sur la mise à disposition du produit.
 :::

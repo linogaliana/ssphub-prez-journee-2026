@@ -31,7 +31,7 @@ transition-speed: slow
 number-sections: false
 from: markdown+emoji
 
-footer: "Le data engineer en conditions réelles · [ssphub.fr](https://ssphub.fr)"
+footer: "[Lino Galiana](https://linogaliana.fr) · Le data engineer en conditions réelles, journée du SSPHub (décembre 2026)"
 
 link-external-newwindow: true
 
@@ -42,12 +42,15 @@ code-copy: true
 width: 1920
 height: 1080
 
-css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css]
+css: [css/stylePerso.css, css/quiz.css, css/de.css, css/outils.css, css/data-product.css, css/dataops.css, css/code.css]
+
+highlight-style: github-dark
 
 include-after-body:
   - _quiz-script.html
   - _quiz-audio.html
   - _excalidraw-detail.html
+  - _code-zoom.html
 
 revealjs-plugins:
   - pointer

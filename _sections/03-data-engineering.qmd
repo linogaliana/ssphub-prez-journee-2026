@@ -143,7 +143,8 @@ D'après Reis & Housley, *Fundamentals of Data Engineering* (2022), chap. 2 « T
 
 ```{=html}
 <script>
-// Un clic sur une étape du cycle de vie bascule entre résumé et détail Siasp
+// Un clic sur une étape du cycle de vie bascule la classe is-open, qui affiche
+// le détail Siasp sous le résumé (le survol fait la même chose via le CSS)
 document.addEventListener('click', function (e) {
   var etape = e.target.closest('.lc-stage');
   if (etape) etape.classList.toggle('is-open');

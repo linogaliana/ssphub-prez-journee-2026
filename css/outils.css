@@ -31,6 +31,7 @@
 .avant-apres {
   font-size: 0.65em;
   color: #373a3c;
+  margin-bottom: 50px;
 }
 
 .avant-apres table {
@@ -160,4 +161,156 @@
 .reveal .approche-grid .tool-card > p:first-child {
   grid-row: span 2;
   text-align: center;
+}
+
+/****************Conclusion : devise et bémol*********************/
+
+.reveal .conclusion-devise {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.8em;
+  font-style: italic;
+  color: #00a08a;
+}
+
+.takeaways .takeaway {
+  padding: 30px 36px;
+  text-align: center;
+}
+
+.takeaways .takeaway p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.takeaways .takeaway-num {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  font-size: 1.6em;
+}
+
+.takeaways .takeaway strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.1em;
+  color: #3b4f7d;
+}
+
+.conclusion-bemol {
+  width: fit-content;
+  max-width: 85%;
+  margin: 60px auto 0 auto;
+  padding: 24px 40px;
+  background: #ffffff;
+  border-left: 12px solid #ec6842;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 0.7em;
+  line-height: 1.45;
+  color: #373a3c;
+  text-align: left;
+}
+
+.conclusion-bemol p {
+  margin: 0;
+}
+
+.conclusion-bemol .bemol-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ec6842;
+}
+
+/****************Slide « De 2013 à 2026 » (mème GTA)*********************/
+
+.reveal .gta {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px 40px;
+  height: 840px;
+  margin-top: 20px;
+}
+.reveal .gta > p { margin: 0; height: 100%; min-height: 0; }
+.reveal .gta img.gta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  margin: 0;
+}
+.gta-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.gta-panel p { margin: 0; }
+.gta-year {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #bebebe;
+}
+
+/* 2013 : un paysage chargé, façon Big Data Landscape */
+.landscape {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.ls-box {
+  border: 3px dashed #ec6842;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 0.5em;
+  line-height: 1.35;
+  color: #373a3c;
+}
+.ls-title {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: #ec6842;
+  text-decoration: underline;
+}
+.gta-source {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.4em;
+  color: #646363;
+}
+
+/* 2026 : quatre briques, et c'est tout */
+.stack-2026 {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+}
+.stack-2026 p {
+  display: contents;
+}
+.stack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #3b4f7d;
+}
+.stack-item i,
+.stack-item iconify-icon {
+  font-size: 2.2em;
+  color: #3b4f7d;
 }

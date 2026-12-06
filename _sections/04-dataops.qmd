@@ -4,7 +4,7 @@
 Après la théorie, la pratique. Le DataOps reprend les pratiques du développement logiciel pour la donnée. On les passe en revue une par une, avec des exemples tirés de la chaîne SIASP.
 :::
 
-## Quatre pratiques DataOps {#dataops .dataops-slide}
+## Quatre principes DataOps {#dataops .dataops-slide}
 
 ::: {.dataops}
 
@@ -43,16 +43,29 @@ Partir des métadonnées pour tout générer
 :::
 
 ::: {.de-takeaway .fragment}
-Détecter les incohérences tôt, pas en fin de chaîne.
+Détecter les incohérences le plus tôt possible, pas à la fin de la chaîne.\
+Être en mesure de comprendre le moment et le lieu de l'introduction d'une régression ou l'endroit idéal pour proposer un correctif.
 :::
 
 ::: notes
-Quatre pratiques : tester, observer, versionner, documenter. Chaque bulle mène à un exemple concret. L'objectif commun : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
+Quatre principes : tester, observer, versionner, documenter. Chaque bulle mène à un exemple concret. L'objectif commun : voir une incohérence au moment où elle apparaît, pas au moment de la publication.
 :::
+
+```{=html}
+<script>
+// Clic n'importe où sur une bulle DataOps : suit le lien de son titre
+document.addEventListener('click', function (e) {
+  var bulle = e.target.closest('.dataops-col');
+  if (!bulle || e.target.closest('a')) return;
+  var lien = bulle.querySelector('.dc-title a');
+  if (lien) lien.click();
+});
+</script>
+```
 
 ## Tester : deux niveaux de tests automatisés {#dataops-tests .dataops-slide}
 
-[← Quatre pratiques](#dataops){.dataops-back}
+[← Quatre principes](#dataops){.dataops-back}
 
 :::: {.columns}
 
@@ -117,7 +130,7 @@ Deux niveaux. Le recettage systématique vérifie chaque évolution de la chaîn
 
 ## Observer : journaliser chaque étape {#dataops-observabilite .dataops-slide}
 
-[← Quatre pratiques](#dataops){.dataops-back}
+[← Quatre principes](#dataops){.dataops-back}
 
 :::: {.columns}
 
@@ -126,7 +139,7 @@ Deux niveaux. Le recettage systématique vérifie chaque évolution de la chaîn
 ::: {.do-card .dc-obs}
 [Du *logging* partout]{.do-card-title}
 
-Dans toute la chaîne métier : `logger` en R, `logging` en Python.
+Dans toute la chaîne métier : {{< fa brands r-project >}} `logger`, {{< fa brands python >}} `logging`.
 :::
 
 ::: {.do-card .dc-obs}
@@ -170,7 +183,7 @@ On utilise le logging partout dans la chaîne métier : le package logger en R, 
 
 ## Versionner : le code et les données {#dataops-versionnage .dataops-slide}
 
-[← Quatre pratiques](#dataops){.dataops-back}
+[← Quatre principes](#dataops){.dataops-back}
 
 :::: {.columns}
 
@@ -206,7 +219,7 @@ Les différents jalons sont gérés par un versionnage associé du code, avec de
 
 ## Documenter : les métadonnées au cœur {#dataops-documentation .dataops-slide}
 
-[← Quatre pratiques](#dataops){.dataops-back}
+[← Quatre principes](#dataops){.dataops-back}
 
 ::: {.do-lead}
 Une seule source, les **métadonnées**, pilote les variables diffusées, les formats et la documentation, générée automatiquement.
