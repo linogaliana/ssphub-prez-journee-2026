@@ -5,18 +5,19 @@
 ::: {.takeaway}
 [1]{.takeaway-num}
 
-**Une approche pertinente**
+**Du *software* au *data engineering***
 
-Des méthodes et des outils adaptés à nos chaînes de production
+L'enjeu de concilier développement et production étendu aux chaînes *data*
 :::
 
 ::: {.takeaway}
 [2]{.takeaway-num}
 
-**L'héritage du *software engineering***
+**Une approche pertinente**
 
-Ses apports étendus aux chaînes *data*
+Des méthodes et des outils adaptés à nos chaînes de production
 :::
+
 
 ::: {.takeaway}
 [3]{.takeaway-num}
