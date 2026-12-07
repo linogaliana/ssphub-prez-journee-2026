@@ -209,13 +209,65 @@
 /**************** Slide « Merci ! » ****************/
 /* Le chat occupe la slide ; le profil reste discret en haut à droite */
 .merci { margin-top: 10px; }
+/* Titre plus près du contenu pour laisser la hauteur au chat */
+.reveal .slides section.merci-slide > h2 { margin-bottom: 10px; }
 .merci p { margin: 0; }
-.merci-questions { text-align: center; }
+/* Chat à gauche, zone de QR codes éparpillés à droite (faux bordel volontaire) */
+.merci-questions {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  text-align: center;
+}
+.merci-questions > p:first-child { flex: 0 0 auto; }
 .reveal img.merci-chat {
-  max-height: 760px;
+  max-height: 940px;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   margin: 0 auto;
+}
+/* Zone de QR codes : cartes positionnées en absolu, légèrement tournées */
+.merci-qrcodes {
+  position: relative;
+  flex: 1;
+  height: 940px;
+}
+.merci-qr {
+  position: absolute;
+  width: 260px;
+  background: #fff;
+  padding: 14px 14px 10px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s;
+}
+.merci-qr p { margin: 0; }
+/* Positions et rotations de chaque carte (ordre des cartes dans le QMD) */
+.merci-qr:nth-child(1) { left: 10px; top: 0; transform: rotate(-6deg); }
+.merci-qr:nth-child(2) { left: 370px; top: 50px; transform: rotate(4deg); }
+.merci-qr:nth-child(3) { left: 720px; top: 10px; transform: rotate(-3deg); }
+.merci-qr:nth-child(4) { left: 40px; top: 500px; transform: rotate(5deg); }
+.merci-qr:nth-child(5) { left: 400px; top: 540px; transform: rotate(-5deg); }
+.merci-qr:nth-child(6) { left: 740px; top: 480px; transform: rotate(3deg); }
+/* Placée après les positions : même spécificité, elle doit l'emporter au survol */
+.merci-qr:hover {
+  transform: rotate(0deg) scale(1.08);
+  z-index: 10;
+}
+.reveal img.merci-qr-img {
+  width: 230px;
+  height: 230px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+.merci-qr-legende {
+  display: block;
+  font-size: 0.42em;
+  color: #646363;
+  line-height: 1.2;
+  margin-top: 8px;
+  text-align: center;
 }
 .merci-cta {
   display: block;

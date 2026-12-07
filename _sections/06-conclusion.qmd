@@ -1,7 +1,5 @@
 ## Conclusion
 
-[« Citius, Altius, Fortius »]{.conclusion-devise}
-
 ::: {.takeaways}
 
 ::: {.takeaway}

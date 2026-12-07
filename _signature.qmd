@@ -14,6 +14,46 @@
 
 ::: {.merci-questions}
 ![](img/merci/chat-questions.png){.merci-chat alt="Un chat installé sur son arbre à chat : « Any questions? »"}
+
+::: {.merci-qrcodes}
+
+::: {.merci-qr}
+[![](img/qrcode/qr-salaires-fpe.svg){.merci-qr-img alt="QR code vers l'Insee Première sur les salaires dans la fonction publique de l'État en 2024"}](https://www.insee.fr/fr/statistiques/8986474)
+
+[Les salaires dans la fonction publique de l'État en 2024]{.merci-qr-legende}
+:::
+
+::: {.merci-qr}
+[![](img/qrcode/qr-insee.svg){.merci-qr-img alt="QR code vers l'Insee Première sur les effectifs de la fonction publique en 2024"}](https://www.insee.fr/fr/statistiques/8732435)
+
+[Les effectifs de la fonction publique en 2024]{.merci-qr-legende}
+:::
+
+::: {.merci-qr}
+[![](img/qrcode/qr-depp.svg){.merci-qr-img alt="QR code vers le panorama des personnels de l'enseignement scolaire (DEPP)"}](https://www.education.gouv.fr/depp/panorama-statistique-des-personnels-de-l-enseignement-scolaire-2024-2025-452859)
+
+[Panorama des personnels de l'enseignement scolaire (DEPP)]{.merci-qr-legende}
+:::
+
+::: {.merci-qr}
+[![](img/qrcode/qr-salaires-fph.svg){.merci-qr-img alt="QR code vers l'Insee Première sur les salaires dans la fonction publique hospitalière en 2024"}](https://www.insee.fr/fr/statistiques/8986438)
+
+[Les salaires dans la fonction publique hospitalière en 2024]{.merci-qr-legende}
+:::
+
+::: {.merci-qr}
+[![](img/qrcode/qr-fonction-publique.svg){.merci-qr-img alt="QR code vers le rapport annuel sur l'état de la fonction publique 2026"}](https://www.fonction-publique.gouv.fr/toutes-les-publications/rapport-annuel-sur-letat-de-la-fonction-publique-edition-2026)
+
+[Rapport annuel sur l'état de la fonction publique 2026]{.merci-qr-legende}
+:::
+
+::: {.merci-qr}
+[![](img/qrcode/qr-salaires-fpt.svg){.merci-qr-img alt="QR code vers l'Insee Première sur les salaires dans la fonction publique territoriale en 2024"}](https://www.insee.fr/fr/statistiques/8984823)
+
+[Les salaires dans la fonction publique territoriale en 2024]{.merci-qr-legende}
+:::
+
+:::
 :::
 
 :::
